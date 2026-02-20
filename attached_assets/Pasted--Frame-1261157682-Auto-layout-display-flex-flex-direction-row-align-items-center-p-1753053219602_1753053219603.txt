@@ -1,0 +1,233 @@
+/* Frame 1261157682 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+position: absolute;
+width: 632px;
+height: 60px;
+left: calc(50% - 632px/2);
+top: 811px;
+
+
+
+/* line-md:chevron-left */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 37.5%;
+top: 20.83%;
+bottom: 20.83%;
+
+border: 2px solid rgba(42, 42, 42, 0.6);
+
+
+/* Frame 1261157678 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 16px 18px;
+gap: 10px;
+
+width: 127px;
+height: 60px;
+
+background: rgba(217, 217, 217, 0.25);
+opacity: 0.4;
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* 8:45 AM */
+
+width: 91px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157679 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 16px 18px;
+gap: 10px;
+
+width: 127px;
+height: 60px;
+
+background: rgba(255, 99, 233, 0.1);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* 9:00 AM */
+
+width: 91px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+
+color: #FF63E9;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157680 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 16px 18px;
+gap: 10px;
+
+width: 127px;
+height: 60px;
+
+background: rgba(217, 217, 217, 0.25);
+opacity: 0.4;
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* 9:15 AM */
+
+width: 91px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157681 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 16px 18px;
+gap: 10px;
+
+width: 127px;
+height: 60px;
+
+background: rgba(217, 217, 217, 0.25);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* 9:30 AM */
+
+width: 91px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* line-md:chevron-left */
+
+width: 32px;
+height: 32px;
+
+transform: rotate(180deg);
+
+/* Inside auto layout */
+flex: none;
+order: 5;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 37.5%;
+right: 33.33%;
+top: 20.83%;
+bottom: 20.83%;
+
+border: 2px solid rgba(42, 42, 42, 0.6);
+transform: rotate(180deg);

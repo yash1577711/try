@@ -1,0 +1,250 @@
+/* Frame 1261157653 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 18px;
+
+position: absolute;
+width: 321px;
+height: 32px;
+left: calc(50% - 321px/2 + 0.5px);
+top: 611px;
+
+
+
+/* Frame 1261157650 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 94px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* iconoir:hand-cash */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 18.75%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 39.44%;
+top: 27.08%;
+bottom: 18.75%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 37.5%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 43.75%;
+right: 18.71%;
+top: 33.33%;
+bottom: 50%;
+
+border: 1.5px solid #000000;
+
+
+/* Cash */
+
+width: 46px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157651 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 117px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Screenshot 2025-05-19 at 11.26.44 AM 1 */
+
+width: 24px;
+height: 24px;
+
+background: url(Screenshot 2025-05-19 at 11.26.44 AM.png);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Interact */
+
+width: 69px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157652 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 74px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* ion:card-outline */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 18.75%;
+bottom: 18.75%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 37.5%;
+bottom: 37.5%;
+
+border: 2.8125px solid #000000;
+
+
+/* CB */
+
+width: 26px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;

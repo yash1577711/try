@@ -1,0 +1,95 @@
+Free Cancellations
+You can cancel your appointment up to 24 hours before your scheduled time without any fees.
+
+A full refund will be issued for any amount paid in advance.
+
+Refunds exclude non-refundable payment processing fees (approx. 2.9 % + $0.30 per transaction).
+
+Bookings with Deposits (Cash Payment – Free Plan Pros)
+For some Free Plan professionals accepting cash payments, a deposit is collected online at the time of booking.
+
+Cancellations made 24 hours or more before your appointment:
+
+Your deposit will be refunded in full, excluding non-refundable payment processing fees.
+
+Cancellations less than 24 hours before:
+
+Deposits are non-refundable.
+
+No-Shows:
+
+No-shows will be charged the full deposit amount, which will not be refunded.
+
+Bookings with Card Authorization (Pro Plan Pros)
+For Pro Plan professionals, your card is authorized but not charged at the time of booking.
+
+Cancellations made 24 hours or more before your appointment:
+
+No charges will apply.
+
+Cancellations less than 24 hours before:
+
+A cancellation fee equal to 30 % of the service price will be charged to your saved card.
+
+Refunds exclude non-refundable payment processing fees.
+
+No-Shows:
+
+A no-show fee equal to 30 % of the service price will be charged.
+
+20 % goes to your professional as compensation.
+
+10 % is retained by TressMee for service and processing costs.
+
+Fully Paid Bookings
+Some services require full payment upfront at the time of booking.
+
+Cancellations made 24 hours or more before your appointment:
+
+A full refund will be issued, excluding non-refundable payment processing fees.
+
+Cancellations less than 24 hours before:
+
+30 % of the service price will be retained by TressMee as a cancellation fee.
+
+The remaining 70 % will be refunded, excluding non-refundable payment processing fees.
+
+No-Shows:
+
+30 % of the service price will be retained as a no-show fee:
+
+20 % goes to your professional as compensation.
+
+10 % stays with TressMee.
+
+The remaining balance will be refunded if you paid upfront, excluding non-refundable payment processing fees.
+
+If Your Professional Doesn’t Show Up
+If your professional fails to show up for your scheduled appointment:
+
+You will receive a full refund of any amount paid, excluding non-refundable payment processing fees.
+
+Professionals who repeatedly miss appointments may be suspended from the TressMee platform.
+
+Important
+By booking on TressMee, you agree to these cancellation and no-show policies and authorize us to charge your saved payment method for any applicable fees.
+
+Refunds exclude non-refundable payment processing fees.
+
+Taxes are refunded on eligible amounts as required by law.
+
+These policies help keep TressMee fair for both clients and professionals.
+
+Short Website Version
+Cancellation & No-Show Policy
+Free cancellation up to 24h before.
+Less than 24h before:
+
+Deposits → non-refundable.
+
+Card bookings → 30 % fee.
+
+Fully paid → 30 % retained, 70 % refunded.
+No-shows → 30 % fee (20 % goes to pro).
+If your pro doesn’t show → full refund (minus Stripe fees).
+Refunds exclude non-refundable payment processing fees.

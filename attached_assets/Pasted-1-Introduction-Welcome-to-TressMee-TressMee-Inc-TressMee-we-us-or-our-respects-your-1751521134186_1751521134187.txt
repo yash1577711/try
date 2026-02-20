@@ -1,0 +1,187 @@
+1. Introduction
+Welcome to TressMee!
+
+TressMee Inc. (“TressMee,” “we,” “us,” or “our”) respects your privacy and is committed to protecting your personal information in accordance with applicable laws, including Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA) and Québec’s Act to Modernize Legislative Provisions as Regards the Protection of Personal Information (commonly known as Law 25).
+
+This Privacy Policy explains how TressMee collects, uses, discloses, stores, and protects personal information when you visit and use our website available at www.tressmee.com (the “Platform”).
+
+By accessing or using the Platform, you consent to the collection, use, and disclosure of your personal information as described in this Privacy Policy. If you do not agree with this Policy, please refrain from using the Platform.
+
+2. What Information Does TressMee Collect?
+We may collect the following types of information:
+
+a. Account Information
+Name
+
+Email address
+
+Phone number
+
+Professional biography and details (for professionals)
+
+Profile photos
+
+Business address or service area
+
+Payment details
+
+Social media links (e.g. Instagram)
+
+Identity verification documents, where required
+
+b. Booking and Transaction Information
+Services booked or offered
+
+Appointment details
+
+Payment and transaction history
+
+Stripe payment account details (for professionals)
+
+Deposits paid for bookings
+
+c. Usage Information
+Pages visited on the Platform
+
+Date and time of visits
+
+IP address
+
+Device type and browser details
+
+Log files and clickstream data
+
+d. Communication Information
+Messages exchanged through the TressMee Platform
+
+Customer service interactions
+
+Reviews and ratings
+
+e. Marketing and Preference Information
+Marketing communication preferences
+
+Responses to surveys or promotions
+
+3. How Does TressMee Use The Information It Collects?
+TressMee uses personal information for purposes including:
+
+Creating and managing your account
+
+Processing bookings and payments
+
+Facilitating communication between Clients and Professionals
+
+Providing customer service and support
+
+Verifying professional identity and eligibility
+
+Sending service-related updates and notifications
+
+Improving the Platform’s functionality and security
+
+Performing analytics and market research
+
+Conducting marketing, promotions, and targeted advertising (with consent where required)
+
+Complying with applicable laws and regulations
+
+4. Under What Circumstances Does TressMee Share or Disclose Information?
+TressMee may share your personal information as follows:
+
+With other Users: For example, sharing your name, booking details, and contact information between Clients and Professionals to facilitate bookings.
+
+Service Providers: We may share data with vendors who assist with Platform operations (e.g. Stripe for payments).
+
+Legal Requirements: We may disclose information if required by law, court order, or government authority.
+
+Business Transfers: In case of a merger, acquisition, or asset sale, your data may be transferred to the new entity.
+
+Marketing Partners: With your consent, for joint marketing or promotional activities.
+
+Analytics Providers: For performance measurement and service improvement.
+
+TressMee does not sell your personal information.
+
+5. Cookies and Related Technologies
+TressMee and its partners use cookies and similar technologies on our website for various purposes described in this Privacy Policy.
+
+Cookies are small text files placed on your browser or device by websites, apps, or online services. We use cookies for purposes such as:
+
+Authenticating users and managing sessions
+
+Remembering user preferences and settings
+
+Analyzing site traffic and user trends
+
+Measuring the effectiveness of our marketing campaigns
+
+Improving the overall user experience
+
+We may also allow third-party analytics and advertising services to collect information about your activities on our Platform and other websites. These third parties may use cookies, web beacons, and similar technologies to help us understand usage patterns, measure the effectiveness of ads, and deliver targeted advertisements.
+
+For more information about how we use cookies and your choices regarding cookies, please refer to our Cookie Notice.
+
+6. Third-Party Content and Links
+The Platform may contain links to third-party websites or services not operated by TressMee. We are not responsible for the privacy practices of these third parties. We encourage you to read the privacy policies of any external sites you visit.
+
+7. General Audience Platform
+The Platform is intended for users aged 18 or older. We do not knowingly collect personal information from minors under 18 years of age.
+
+8. Data Security
+TressMee takes the protection of your personal information seriously. The personal information we collect is stored in secure environments, and we have adopted appropriate technical and organizational measures to preserve the confidentiality, integrity, and availability of your personal information.
+
+These measures include, but are not limited to:
+
+Secure access to physical premises
+
+Protected access to servers and IT systems
+
+Use of password-protected data networks
+
+Confidentiality agreements with staff and contractors
+
+Internal policies on data privacy and security
+
+Procedures for handling and securing sensitive data
+
+Regular updates of our security protocols
+
+Despite our efforts, no system can guarantee absolute security. Therefore, you acknowledge that there are inherent risks in transmitting personal information online.
+
+If a confidentiality incident occurs involving your personal information, TressMee will notify you and the Commission d'accès à l'information du Québec (CAI) if required, particularly if the incident poses a risk of serious harm.
+
+9. Your Choices About The Information We Collect
+You have several rights and choices regarding your personal information:
+
+Access and Correction: You can view and update your account information through your account settings.
+
+Marketing Communications: You can opt out of marketing emails by following unsubscribe instructions in our messages or by adjusting your account preferences.
+
+Cookies: You can manage cookies through your browser settings.
+
+Account Deletion: You can request the deletion of your account by contacting us at support@tressmee.com. However, certain information may be retained for legal or legitimate business purposes.
+
+10. Consent to International Transfer of Your Information
+Your information may be stored and processed outside of Canada, in jurisdictions that may have different privacy laws. By using the Platform, you consent to this transfer, processing, and storage.
+
+11. Your Rights Under Law 25 (Québec)
+If you reside in Québec, Law 25 provides you with additional rights:
+
+Right to be informed of data collection purposes
+
+Right to access and rectify your data
+
+Right to withdraw consent for certain uses
+
+Right to request data portability
+
+Right to request deletion of certain personal data (subject to legal obligations)
+
+To exercise these rights, contact us at support@tressmee.com.
+
+12. Changes to This Privacy Policy
+TressMee may revise this Privacy Policy periodically. We will post updates on this page and, if the changes are significant, we may notify you directly (e.g. via email or in-platform notices).
+
+Your continued use of the Platform after any modifications constitutes acceptance of the revised Policy.
+

@@ -1,0 +1,176 @@
+/* Pricing_tip */
+
+position: absolute;
+width: 667px;
+height: 340px;
+left: 384px;
+top: 1450px;
+
+
+
+/* Rectangle 302 */
+
+position: absolute;
+width: 667px;
+height: 340px;
+left: calc(50% - 667px/2 - 2.5px);
+top: 1450px;
+
+background: #FFFFFF;
+box-shadow: 0px 0px 45px rgba(255, 99, 233, 0.1);
+border-radius: 16px;
+
+
+/* hugeicons:idea-01 */
+
+position: absolute;
+width: 68px;
+height: 68px;
+left: 684px;
+top: 1482px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.34%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 2px solid #FF63E9;
+
+
+/* Frame 1261157692 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+position: absolute;
+width: 651px;
+height: 94px;
+left: 392px;
+top: 1566px;
+
+
+
+/* Pricing Tip */
+
+width: 651px;
+height: 30px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 32px;
+line-height: 16px;
+/* or 50% */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(0, 0, 0, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Set prices 5-15% higher than usual to account for platform commission and processing fees. */
+
+width: 533px;
+height: 42px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* button */
+
+position: absolute;
+width: 166px;
+height: 52px;
+left: 635px;
+top: 1706px;
+
+
+
+/* Rectangle 303 */
+
+position: absolute;
+width: 163.76px;
+height: 15px;
+left: 635.99px;
+top: 1733px;
+
+background: #FF63E9;
+filter: blur(17.5px);
+
+
+/* Frame 10 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 166px;
+height: 52px;
+left: 635px;
+top: 1706px;
+
+/* pinkColor */
+background: #FF63E9;
+box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+border-radius: 6px;
+
+
+/* Got it */
+
+width: 40px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+/* whiteColor */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;

@@ -1,0 +1,798 @@
+/* potective-hairstyles-popup */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 44px 24px;
+gap: 10px;
+isolation: isolate;
+
+position: absolute;
+width: 1280px;
+height: 913px;
+left: 80px;
+top: 941px;
+
+/* whiteColor */
+background: #FFFFFF;
+box-shadow: 0px 0px 25px 5px rgba(0, 0, 0, 0.05);
+border-radius: 12px;
+
+
+/* Frame 26 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+align-items: flex-start;
+padding: 0px;
+gap: 36px;
+
+width: 1232px;
+height: 825px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+z-index: 0;
+
+
+/* Frame 20 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 16px;
+
+margin: 0 auto;
+width: 1232px;
+height: 427px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 17 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 342px;
+height: 49px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Protective Hairstyles */
+
+width: 300px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* ☂️ */
+
+width: 36px;
+height: 32px;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 32px;
+line-height: 39px;
+display: flex;
+align-items: center;
+text-align: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 19 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+width: 1232px;
+height: 362px;
+overflow-x: scroll;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 0px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+/* pinkColor */
+border: 3px solid #FF63E9;
+border-radius: 12px;
+
+
+/* image 1 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 4px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 12px;
+top: 273px;
+
+
+
+/* Braids */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 317px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 5 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 321px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 329px;
+top: 273px;
+
+
+
+/* Cornrows */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 35 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 634px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 12 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 638px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 646px;
+top: 273px;
+
+
+
+/* weave */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 951px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 11 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 955px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 963px;
+top: 273px;
+
+
+
+/* Crochet Braids */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 45 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 25 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 36px;
+
+margin: 0 auto;
+width: 598px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 0px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 6 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 4px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 12px;
+top: 273px;
+
+
+
+/* Twist (regular twists) */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 45 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 317px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 8 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 321px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 329px;
+top: 273px;
+
+
+
+/* Faux Locs */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* From 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* line-md:close */
+
+position: absolute;
+width: 48px;
+height: 48px;
+left: 1208px;
+top: 24px;
+
+background: rgba(42, 42, 42, 0.1);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+z-index: 1;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 20.83%;
+bottom: 20.83%;
+
+border: 4px solid #000000;

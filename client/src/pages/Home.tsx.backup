@@ -1,0 +1,1268 @@
+import { useState, useEffect, useRef } from "react";
+import { useLocation, Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Search, MapPin, Calendar, Users, X, ChevronDown, ChevronLeft, ChevronRight, Scissors, Home as HomeIcon, CreditCard, Star, Clock, Shield, Headphones, Award } from "lucide-react";
+import { AddressAutocomplete } from '@/components/AddressAutocomplete';
+import heroImage from "@assets/openart-image_4jzDKRDp_1752592022177_raw_1752593656366.jpg";
+import protectiveHairstylesImage from '@assets/image_1752599293130.png';
+import specialOccasionsImage from '@assets/image_1752599192160.png';
+import beSexyImage from '@assets/image_1752599359464.png';
+import inRushImage from '@assets/image_1752599394342.png';
+import makeupVibesImage from '@assets/openart-image_W3r7DX8S_1751657876791_raw_1752599528584.jpg';
+import lashUpImage from '@assets/image_1752600116950.png';
+import hairCareColorImage from '@assets/image_1752600166062.png';
+import littleOnesImage from '@assets/image_1752600228753.png';
+import sleekBlowoutImage from '@assets/image_1752600361380.png';
+import locsUniverseImage from '@assets/image_1752600498727.png';
+// New protective hairstyles images
+import braidsImage from '@assets/image_1752609108019.png';
+import cornrowsImage from '@assets/image_1752609191334.png';
+import weaveImage from '@assets/image_1752609222661.png';
+import crochetBraidsImage from '@assets/image_1752609349892.png';
+import twistsImage from '@assets/image_1752609454019.png';
+import fauxLocsImage from '@assets/image_1752609676956.png';
+// Special occasions images
+import promHairstylesImage from '@assets/image_1752612734643.png';
+import weddingHairstylesImage from '@assets/image_1752613152252.png';
+import eccentricHairstylesImage from '@assets/image_1752613505917.png';
+import knotlessBraidsImage from '@assets/image_1752621998809.png';
+import fulaniBraidsImage from '@assets/image_1752623565048.png';
+import goddessFauxLocsImage from '@assets/image_1752623613548.png';
+import swirlBraidsImage from '@assets/image_1752623981475.png';
+import goddessBraidsImage from '@assets/image_1752624033962.png';
+// In a Rush images
+import wigInstallImage from '@assets/wig-install.png';
+import bantuKnotsImage from '@assets/bantu-knots.png';
+import hairExtensionsImage from '@assets/hair-extensions.png';
+import womensHaircutsImage from '@assets/womens-haircuts.png';
+import Footer from '@/components/Footer';
+// Lash Up images
+import classicLashesImage from '@assets/image_1752633943122.png';
+import volumeLashesImage from '@assets/image_1752634008091.png';
+import lashLiftImage from '@assets/image_1752634025721.png';
+import hybridLashesImage from '@assets/image_1752634178083.png';
+import megaVolumeLashesImage from '@assets/image_1752634195931.png';
+import refillTouchUpImage from '@assets/image_1752634261367.png';
+
+const categories = [
+  {
+    id: "protective-hairstyles",
+    name: "Protective Hairstyles",
+    emoji: "☂️",
+    image: protectiveHairstylesImage,
+    subcategories: [
+      { 
+        id: "braids", 
+        name: "Braids", 
+        price: "From 50 CAD",
+        image: braidsImage
+      },
+      { 
+        id: "cornrows", 
+        name: "Cornrows", 
+        price: "From 35 CAD",
+        image: cornrowsImage
+      },
+      { 
+        id: "weaves", 
+        name: "Weave", 
+        price: "From 50 CAD",
+        image: weaveImage
+      },
+      { 
+        id: "crochet-braids", 
+        name: "Crochet Braids", 
+        price: "From 45 CAD",
+        image: crochetBraidsImage
+      },
+      { 
+        id: "twist-regular", 
+        name: "Twist (regular twists)", 
+        price: "From 45 CAD",
+        image: twistsImage
+      },
+      { 
+        id: "faux-locs", 
+        name: "Faux Locs", 
+        price: "From 50 CAD",
+        image: fauxLocsImage
+      }
+    ]
+  },
+  {
+    id: "special-occasions",
+    name: "Special Occasions",
+    emoji: "👰🏻‍♀️",
+    image: specialOccasionsImage,
+    subcategories: [
+      { 
+        id: "prom-hairstyles", 
+        name: "Prom Hairstyles", 
+        price: "From 40 CAD",
+        image: promHairstylesImage
+      },
+      { 
+        id: "wedding-hairstyles", 
+        name: "Wedding Hairstyles", 
+        price: "From 80 CAD",
+        image: weddingHairstylesImage
+      },
+      { 
+        id: "eccentric-hairstyles", 
+        name: "Eccentric Hairstyles", 
+        price: "From 80 CAD",
+        image: eccentricHairstylesImage
+      }
+    ]
+  },
+  {
+    id: "be-sexy",
+    name: "Be Sexy",
+    emoji: "🔥",
+    image: beSexyImage,
+    subcategories: [
+      { 
+        id: "knotless-braids", 
+        name: "Knotless Braids", 
+        price: "From 50 CAD",
+        image: knotlessBraidsImage
+      },
+      { 
+        id: "fulani-braids", 
+        name: "Fulani Braids", 
+        price: "From 50 CAD",
+        image: fulaniBraidsImage
+      },
+      { 
+        id: "goddess-faux-locs", 
+        name: "Goddess Faux Locs", 
+        price: "From 60 CAD",
+        image: goddessFauxLocsImage
+      },
+      { 
+        id: "goddess-braids", 
+        name: "Goddess Braids", 
+        price: "From 50 CAD",
+        image: goddessBraidsImage
+      },
+      { 
+        id: "swirl-braids", 
+        name: "Swirl Braids", 
+        price: "From 40 CAD",
+        image: swirlBraidsImage
+      },
+      { 
+        id: "lemonade-braids", 
+        name: "Lemonade Braids", 
+        price: "From 40 CAD",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=400&fit=crop&crop=face"
+      },
+      { 
+        id: "ponytails", 
+        name: "Ponytails", 
+        price: "From 40 CAD",
+        image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=300&h=400&fit=crop&crop=face"
+      },
+      { 
+        id: "senegalese-twists", 
+        name: "Senegalese Twists", 
+        price: "From 40 CAD",
+        image: "https://images.unsplash.com/photo-1508186225823-0963cf9ab0de?w=300&h=400&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "in-rush",
+    name: "In a Rush",
+    emoji: "⏰",
+    image: inRushImage,
+    subcategories: [
+      { 
+        id: "wig-install", 
+        name: "Wig Install", 
+        price: "From 40 CAD",
+        image: wigInstallImage
+      },
+      { 
+        id: "bantu-knots", 
+        name: "Bantu Knots", 
+        price: "From 40 CAD",
+        image: bantuKnotsImage
+      },
+      { 
+        id: "hair-extensions", 
+        name: "Hair Extensions", 
+        price: "From 40 CAD",
+        image: hairExtensionsImage
+      },
+      { 
+        id: "womens-haircuts", 
+        name: "Women's Haircuts", 
+        price: "From 40 CAD",
+        image: womensHaircutsImage
+      }
+    ]
+  },
+  {
+    id: "makeup",
+    name: "Makeup Vibes",
+    emoji: "💄",
+    image: makeupVibesImage,
+    subcategories: [
+      { 
+        id: "event-makeup", 
+        name: "Event Makeup", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1508186225823-0963cf9ab0de?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "traditional-makeup", 
+        name: "Traditional Makeup", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "nails",
+    name: "Nail Vibes",
+    emoji: "💅",
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=300&fit=crop",
+    subcategories: [
+      { 
+        id: "manicure", 
+        name: "Manicure", 
+        price: "Starting at 35 CAD",
+        image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "pedicure", 
+        name: "Pedicure", 
+        price: "Starting at 40 CAD",
+        image: "https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "lashes",
+    name: "Lash Up",
+    emoji: "👁️",
+    image: lashUpImage,
+    subcategories: [
+      { 
+        id: "classic", 
+        name: "Classic", 
+        price: "Starting at 50 CAD",
+        image: classicLashesImage
+      },
+      { 
+        id: "volume", 
+        name: "Volume", 
+        price: "Starting at 55 CAD",
+        image: volumeLashesImage
+      },
+      { 
+        id: "lash-lift", 
+        name: "Lash Lift", 
+        price: "Starting at 35 CAD",
+        image: lashLiftImage
+      },
+      { 
+        id: "hybrid", 
+        name: "Hybrid", 
+        price: "Starting at 60 CAD",
+        image: hybridLashesImage
+      },
+      { 
+        id: "mega-volume", 
+        name: "Mega Volume", 
+        price: "Starting at 65 CAD",
+        image: megaVolumeLashesImage
+      },
+      { 
+        id: "refill-touch-up", 
+        name: "Refill / Touch-up", 
+        price: "Starting at 30 CAD",
+        image: refillTouchUpImage
+      }
+    ]
+  },
+  {
+    id: "hair-care",
+    name: "Hair Care & Color",
+    emoji: "🎨",
+    image: hairCareColorImage,
+    subcategories: [
+      { 
+        id: "hair-relaxing", 
+        name: "Hair Relaxing", 
+        price: "Starting at 30 CAD",
+        image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "hair-treatment", 
+        name: "Hair Treatment", 
+        price: "Starting at 30 CAD",
+        image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "hair-color", 
+        name: "Hair Color", 
+        price: "Starting at 30 CAD",
+        image: "https://images.unsplash.com/photo-1549289524-06cf8837ace5?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "balayage", 
+        name: "Balayage", 
+        price: "Starting at 30 CAD",
+        image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "kids",
+    name: "For Your Little Ones",
+    emoji: "👧",
+    image: littleOnesImage,
+    subcategories: [
+      { 
+        id: "kids-haircut", 
+        name: "Kids Haircut", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "kids-braids", 
+        name: "Kids Braids", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "kids-styling", 
+        name: "Kids Styling", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "sleek",
+    name: "Sleek or Blowout",
+    emoji: "😊",
+    image: sleekBlowoutImage,
+    subcategories: [
+      { 
+        id: "haircut", 
+        name: "Haircut", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "beard-trim", 
+        name: "Beard Trim", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "straight-razor", 
+        name: "Straight Razor", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1534330207526-8e81f10ec6fc?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  },
+  {
+    id: "loc-specialist",
+    name: "Locs Universe 👩🏾‍🦱",
+    emoji: "",
+    image: locsUniverseImage,
+    subcategories: [
+      { 
+        id: "locs-maintenance", 
+        name: "Locs Maintenance", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "locs-styling", 
+        name: "Locs Styling", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&h=200&fit=crop&crop=face"
+      },
+      { 
+        id: "locs-treatment", 
+        name: "Locs Treatment", 
+        price: "Starting at 50 CAD",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=200&fit=crop&crop=face"
+      }
+    ]
+  }
+];
+
+export default function Home() {
+  const [searchLocation, setSearchLocation] = useState("");
+  const [searchDate, setSearchDate] = useState("");
+  const [searchService, setSearchService] = useState("");
+  const [searchWhere, setSearchWhere] = useState("");
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [modalCategory, setModalCategory] = useState<any>(null);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [currentCalendarMonth, setCurrentCalendarMonth] = useState(new Date());
+  const handleSeeMore = (category: any) => {
+    setModalCategory(category);
+    setShowCategoryModal(true);
+  };
+
+  const handleSubcategoryClick = (categoryId: string, subcategoryId: string) => {
+    const params = new URLSearchParams();
+    params.set("category", categoryId);
+    params.set("subcategory", subcategoryId);
+    window.location.href = `/search?${params.toString(`;
+  };
+
+  const handleDateSelect = (date: Date) => {
+    setSelectedDate(date);
+    setSearchDate(date.toISOString().split('T')[0]);
+    setShowDatePicker(false);
+  };
+
+  const formatDisplayDate = (dateStr: string) => {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-US', { 
+      weekday: 'short', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+
+  const generateCalendarDays = () => {
+    const currentMonth = currentCalendarMonth.getMonth();
+    const currentYear = currentCalendarMonth.getFullYear();
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const lastDay = new Date(currentYear, currentMonth + 1, 0);
+    const startDate = new Date(firstDay);
+    startDate.setDate(startDate.getDate() - firstDay.getDay());
+    
+    const days = [];
+    const current = new Date(startDate);
+    
+    for (let i = 0; i < 42; i++) {
+      days.push(new Date(current));
+      current.setDate(current.getDate() + 1);
+    }
+    
+    return days;
+  };
+
+  const goToPreviousMonth = () => {
+    setCurrentCalendarMonth(prev => {
+      const newDate = new Date(prev);
+      newDate.setMonth(prev.getMonth() - 1);
+      return newDate;
+    });
+  };
+
+  const goToNextMonth = () => {
+    setCurrentCalendarMonth(prev => {
+      const newDate = new Date(prev);
+      newDate.setMonth(prev.getMonth() + 1);
+      return newDate;
+    });
+  };
+
+  const getMonthYearText = () => {
+    return currentCalendarMonth.toLocaleDateString('en-US', { 
+      month: 'long', 
+      year: 'numeric' 
+    });
+  };
+
+  // Close date picker when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (showDatePicker && !target.closest('.search-field')) {
+        setShowDatePicker(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showDatePicker]);
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header with Pink Background */}
+      <div className="relative min-h-[400px] md:min-h-[714px]" style={{ background: 'rgba(255, 99, 233, 0.2)' }}>
+        {/* Hero Content */}
+        <div className="px-6 py-6 md:px-4 md:py-16">
+          <div className="max-w-7xl mx-auto">
+            {/* Mobile Layout - Full Width Content Only */}
+            <div className="md:hidden">
+              <div className="flex flex-col justify-center items-center text-center w-full pt-8">
+                <div className="w-full text-center md:text-left md:lg:pr-8 md:lg:pl-8">
+                  <h1 
+                    className="mb-2 md:mb-6 text-lg md:text-3xl lg:text-4xl text-black leading-tight"
+                    style={{
+                      maxWidth: '100%',
+                      fontFamily: 'Roboto',
+                      fontStyle: 'normal',
+                      fontWeight: '600',
+                      lineHeight: '1.1'
+                    }}
+                  >
+                    Find Your <span className="gradient-text">Perfect Beauty</span><br />
+                    Professional Near You
+                  </h1>
+                  
+                  <p className="text-gray-600 mb-2 md:mb-8 text-xs md:text-lg">
+                    Book with confidence, Shine with elegance.
+                  </p>
+
+                  {/* Search Form */}
+                  <div className="w-full max-w-full md:max-w-[500px] mx-auto md:mx-0">
+                    <div className="space-y-2 mb-4 md:mb-3">
+                      {/* All Fields Stacked Vertically on Mobile, 2x2 Grid on Desktop */}
+                      <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 md:gap-3">
+                      {/* Location Field */}
+                      <div className="search-field">
+                        <AddressAutocomplete
+                          value={searchLocation}
+                          onChange={setSearchLocation}
+                          placeholder="Enter your address"
+                          onAddressSelect={(address) => {
+                            console.log('Selected address:', address);
+                            // You can store the full address details here
+                          }}
+                        />
+                      </div>
+
+                      {/* Date Field */}
+                      <div className="search-field relative">
+                        <div 
+                          onClick={() => setShowDatePicker(!showDatePicker
+                          className="border-0 bg-transparent text-sm text-gray-900 focus:ring-0 focus:outline-none w-full h-full flex items-center cursor-pointer"
+                        >
+                          {searchDate ? formatDisplayDate(searchDate) : <span className="text-gray-400">Select a date</span>}
+                        </div>
+                        <Calendar 
+                          onClick={() => setShowDatePicker(!showDatePicker
+                          className="w-5 h-5 text-gray-400 cursor-pointer" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} 
+                        />
+                        
+                        {/* Date Picker Dropdown */}
+                        {showDatePicker && (
+                          <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 p-4">
+                            {/* Calendar Header with Navigation */}
+                            <div className="flex items-center justify-between mb-4">
+                              <button 
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  goToPreviousMonth();
+                                }}
+                                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                                title="Mois précédent"
+                              >
+                                <ChevronLeft className="w-5 h-5 text-gray-600" />
+                              </button>
+                              <h3 className="font-semibold text-gray-900 text-lg">
+                                {getMonthYearText(
+                              </h3>
+                              <button 
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  goToNextMonth();
+                                }}
+                                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                                title="Mois suivant"
+                              >
+                                <ChevronRight className="w-5 h-5 text-gray-600" />
+                              </button>
+                            </div>
+                            
+                            {/* Days of week */}
+                            <div className="grid grid-cols-7 gap-1 mb-2">
+                              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                                <div key={day} className="text-center text-xs font-medium text-gray-500 py-2">
+                                  {day}
+                                </div>
+                              )
+                            </div>
+                            
+                            {/* Calendar Days */}
+                            <div className="grid grid-cols-7 gap-1">
+                              {generateCalendarDays().map((date, index) => {
+                                const today = new Date();
+                                today.setHours(0, 0, 0, 0); // Reset time for accurate comparison
+                                const dateOnly = new Date(date);
+                                dateOnly.setHours(0, 0, 0, 0);
+                                
+                                const isToday = dateOnly.getTime() === today.getTime();
+                                const isCurrentCalendarMonth = date.getMonth() === currentCalendarMonth.getMonth() && date.getFullYear() === currentCalendarMonth.getFullYear();
+                                const isPastDate = dateOnly < today;
+                                const isSelected = searchDate === date.toISOString().split('T')[0];
+                                
+                                return (
+                                  <button
+                                    key={index}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (!isPastDate) {
+                                        handleDateSelect(date);
+                                      }
+                                    }}
+                                    disabled={isPastDate}
+                                    className={`
+                                      p-2 text-sm rounded hover:bg-gray-100 transition-colors
+                                      ${isSelected ? 'bg-pink-500 text-white hover:bg-pink-600' : ''}
+                                      ${isToday && !isSelected ? 'bg-blue-100 text-blue-600 font-medium' : ''}
+                                      ${!isCurrentCalendarMonth ? 'text-gray-300' : 'text-gray-900'}
+                                      ${isPastDate ? 'text-gray-300 cursor-not-allowed hover:bg-transparent' : 'cursor-pointer'}
+                                    `}
+                                  >
+                                    {date.getDate(
+                                  </button>
+                                );
+                              }
+                            </div>
+                          </div>
+                        
+                      </div>
+
+                      {/* Service Field */}
+                      <div className="search-field">
+                        <Input
+                          type="text"
+                          placeholder="Select a service"
+                          value={searchService}
+                          onChange={(e) => setSearchService(e.target.value
+                          className="border-0 bg-transparent text-sm placeholder:text-gray-400 focus:ring-0 focus:outline-none w-full"
+                        />
+                        
+                          <ChevronDown className="w-5 h-5 text-gray-400" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} />
+                        
+                      </div>
+
+                      {/* Price Range Field */}
+                      <div className="search-field">
+                        <Input
+                          type="text"
+                          placeholder="Select price range"
+                          value={searchWhere}
+                          onChange={(e) => setSearchWhere(e.target.value
+                          className="border-0 bg-transparent text-sm placeholder:text-gray-400 focus:ring-0 focus:outline-none w-full"
+                        />
+                        
+                          <ChevronDown className="w-5 h-5 text-gray-400" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} />
+                        
+                      </div>
+                      </div>
+                    </div>
+
+                    {/* Search Button */}
+                    <div className="mt-3">
+                      <Button 
+                        className="w-full md:w-[140px] h-12 md:h-[52px] text-white font-medium text-sm md:text-xs uppercase flex flex-row justify-center items-center px-6 md:p-0 gap-2 rounded-lg md:rounded-md shadow-sm hover:shadow-md transition-all duration-200"
+                        style={{ 
+                          backgroundColor: '#FF63E9',
+                          fontFamily: 'Roboto',
+                          fontWeight: 500,
+                          borderRadius: '8px'
+                        }}
+                      >
+                        <Search className="w-4 h-4 md:w-4 md:h-4 text-white" />
+                        <span className="text-white text-sm md:text-xs">SEARCH</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop Layout - Two Column with Image */}
+            <div className="hidden md:grid md:grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-start">
+              {/* Left Column - Content and Search */}
+              <div className="flex flex-col justify-center h-full lg:col-span-1">
+                <div className="lg:pr-8 lg:pl-8 md:text-center lg:text-left md:mx-auto lg:mx-0 md:max-w-2xl lg:max-w-none">
+                  <h1 
+                    className="mb-6 text-3xl lg:text-4xl text-black leading-tight"
+                    style={{
+                      maxWidth: '100%',
+                      fontFamily: 'Roboto',
+                      fontStyle: 'normal',
+                      fontWeight: '600',
+                      lineHeight: '1.1'
+                    }}
+                  >
+                    <span className="hidden lg:block">
+                      Find Your<br />
+                      <span className="gradient-text">Perfect Beauty</span><br />
+                      Professional Near You
+                    </span>
+                    <span className="lg:hidden">
+                      Find Your <span className="gradient-text">Perfect Beauty</span><br />
+                      Professional Near You
+                    </span>
+                  </h1>
+                  
+                  <p className="text-gray-600 mb-8 text-lg">
+                    Book with confidence, Shine with elegance.
+                  </p>
+
+                  {/* Search Form */}
+                  <div className="w-full max-w-[500px] md:mx-auto lg:mx-0">
+                    <div className="space-y-3 mb-3">
+                      {/* Top Row - Location and Date */}
+                      <div className="grid grid-cols-2 gap-3">
+                      {/* Location Field */}
+                      <div className="search-field">
+                        <AddressAutocomplete
+                          value={searchLocation}
+                          onChange={setSearchLocation}
+                          placeholder="Enter your address"
+                          onAddressSelect={(address) => {
+                            console.log('Selected address:', address);
+                          }}
+                        />
+                      </div>
+
+                      {/* Date Field */}
+                      <div className="search-field relative">
+                        <div 
+                          onClick={() => setShowDatePicker(!showDatePicker
+                          className="border-0 bg-transparent text-sm text-gray-900 focus:ring-0 focus:outline-none w-full h-full flex items-center cursor-pointer"
+                        >
+                          {searchDate ? formatDisplayDate(searchDate) : <span className="text-gray-400">Select a date</span>}
+                        </div>
+                        <Calendar 
+                          onClick={() => setShowDatePicker(!showDatePicker
+                          className="w-5 h-5 text-gray-400 cursor-pointer" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} 
+                        />
+
+                        {/* Date Picker Dropdown */}
+                        {showDatePicker && (
+                          <div className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 p-4 w-80">
+                            <div className="flex items-center justify-between mb-4">
+                              <button
+                                onClick={() => changeMonth(-1
+                                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                              >
+                                <ChevronLeft className="w-5 h-5 text-gray-600" />
+                              </button>
+                              <h3 className="text-lg font-medium text-gray-900">
+                                {getMonthYearText(
+                              </h3>
+                              <button
+                                onClick={() => changeMonth(1
+                                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                              >
+                                <ChevronRight className="w-5 h-5 text-gray-600" />
+                              </button>
+                            </div>
+                            
+                            <div className="grid grid-cols-7 gap-1 mb-2">
+                              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+                                <div key={day} className="p-2 text-center text-sm font-medium text-gray-500">
+                                  {day}
+                                </div>
+                              )
+                            </div>
+                            
+                            <div className="grid grid-cols-7 gap-1">
+                              {getCalendarDates().map((date, index) => {
+                                const isToday = date.toDateString() === new Date().toDateString();
+                                const isSelected = searchDate && date.toDateString() === searchDate.toDateString();
+                                const isCurrentCalendarMonth = date.getMonth() === currentCalendarMonth.getMonth();
+                                const isPastDate = date < new Date().setHours(0, 0, 0, 0);
+                                
+                                return (
+                                  <button
+                                    key={index}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (!isPastDate) {
+                                        handleDateSelect(date);
+                                      }
+                                    }}
+                                    disabled={isPastDate}
+                                    className={`
+                                      p-2 text-sm rounded hover:bg-gray-100 transition-colors
+                                      ${isSelected ? 'bg-pink-500 text-white hover:bg-pink-600' : ''}
+                                      ${isToday && !isSelected ? 'bg-blue-100 text-blue-600 font-medium' : ''}
+                                      ${!isCurrentCalendarMonth ? 'text-gray-300' : 'text-gray-900'}
+                                      ${isPastDate ? 'text-gray-300 cursor-not-allowed hover:bg-transparent' : 'cursor-pointer'}
+                                    `}
+                                  >
+                                    {date.getDate(
+                                  </button>
+                                );
+                              }
+                            </div>
+                          </div>
+                        
+                      </div>
+                    </div>
+
+                    {/* Bottom Row - Service and Where */}
+                    <div className="grid grid-cols-2 gap-3">
+                      {/* Service Field */}
+                      <div className="search-field">
+                        <Input
+                          type="text"
+                          placeholder="Select a service"
+                          value={searchService}
+                          onChange={(e) => setSearchService(e.target.value
+                          className="border-0 bg-transparent text-sm placeholder:text-gray-400 focus:ring-0 focus:outline-none w-full"
+                        />
+                        
+                          <ChevronDown className="w-5 h-5 text-gray-400" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} />
+                        
+                      </div>
+
+                      {/* Price Range Field */}
+                      <div className="search-field">
+                        <Input
+                          type="text"
+                          placeholder="Select price range"
+                          value={searchWhere}
+                          onChange={(e) => setSearchWhere(e.target.value
+                          className="border-0 bg-transparent text-sm placeholder:text-gray-400 focus:ring-0 focus:outline-none w-full"
+                        />
+                        
+                          <ChevronDown className="w-5 h-5 text-gray-400" style={{ position: "absolute", right: "4px", top: "50%", transform: "translateY(-50%)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }} />
+                        
+                      </div>
+                      </div>
+                    </div>
+
+                    {/* Search Button */}
+                    <div className="md:flex md:justify-center lg:justify-start">
+                      <Button 
+                        className="w-[140px] h-[52px] text-white font-medium text-xs uppercase flex flex-row justify-center items-center gap-2 rounded-md shadow-lg hover:shadow-xl transition-all duration-200"
+                        style={{ 
+                          backgroundColor: '#FF63E9',
+                          fontFamily: 'Roboto',
+                          fontWeight: 500,
+                          borderRadius: '6px'
+                        }}
+                      >
+                        <Search className="w-4 h-4 text-white" />
+                        <span className="text-white text-xs">SEARCH</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column - Hero Image */}
+              <div className="hidden lg:flex justify-center items-start lg:pr-8">
+                <img
+                  src={heroImage}
+                  alt="Beauty professional styling hair"
+                  className="max-w-full h-auto rounded-lg shadow-lg object-cover"
+                  style={{ maxHeight: '500px', maxWidth: '600px' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      {/* Categories Section */}
+      <div className="relative overflow-hidden">
+        {/* Elegant gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-50/50 via-white to-purple-50/30"></div>
+        
+        {/* Soft decorative blurs */}
+        <div className="absolute inset-0">
+          <div className="absolute top-20 right-10 w-96 h-96 bg-pink-200/10 rounded-full blur-3xl transform rotate-12"></div>
+          <div className="absolute bottom-20 left-10 w-80 h-80 bg-purple-200/10 rounded-full blur-3xl transform -rotate-12"></div>
+        </div>
+        
+        <div className="relative px-2 md:px-4 py-8 md:py-16">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6 md:mb-12">
+            <h2 className="text-lg md:text-3xl font-bold text-gray-900 mb-2 md:mb-4">Browse by Service Category</h2>
+            <p className="text-sm md:text-base text-gray-600 max-w-2xl mx-auto px-2">Find skilled beauty professionals across Canada for all your styling needs.</p>
+          </div>
+          
+          {/* Display first 6 categories or all if showAllCategories is true */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 px-4 lg:px-0">
+            {(showAllCategories ? categories : categories.slice(0, 6)).map((category) => (
+              <div key={category.id} className="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+                <div className="p-3 lg:p-3 text-center h-16 lg:h-20 flex items-center justify-center">
+                  <h3 className="font-medium text-gray-900 text-sm lg:text-base leading-tight text-center whitespace-nowrap">{category.name}{category.emoji && ` ${category.emoji}`}</h3>
+                </div>
+                <img 
+                  src={category.image}
+                  alt={category.name}
+                  className="w-full h-36 lg:h-48 object-contain bg-gray-50 flex-grow"
+                />
+                <div className="p-3 lg:p-3 text-center mt-auto">
+                  <Button 
+                    onClick={() => handleSeeMore(category
+                    className="w-full py-2 lg:py-2 px-4 lg:px-4 border border-purple-500 text-purple-500 bg-white hover:bg-purple-50 transition-colors text-sm lg:text-sm"
+                    variant="outline"
+                  >
+                    See All Styles →
+                  </Button>
+                </div>
+              </div>
+            )
+          </div>
+
+          {/* See More Categories Button */}
+          {!showAllCategories && categories.length > 6 && (
+            <div className="mt-8 flex justify-center">
+              <Button
+                onClick={() => setShowAllCategories(true
+                className="hover:opacity-90 transition-opacity border-0"
+                style={{ 
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '0px',
+                  gap: '10px',
+                  width: '1156px',
+                  height: '68px',
+                  background: 'rgba(255, 99, 233, 0.1)',
+                  borderRadius: '12px'
+                }}
+                variant="ghost"
+              >
+                <span style={{
+                  margin: '0 auto',
+                  width: '225px',
+                  height: '28px',
+                  fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                  fontStyle: 'normal',
+                  fontWeight: 500,
+                  fontSize: '20px',
+                  lineHeight: '28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#E452E1',
+                  flex: 'none',
+                  order: 0,
+                  flexGrow: 0
+                }}>
+                  See More Categories →
+                </span>
+              </Button>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+      {/* Why Book On TressMee Section */}
+      <div className="bg-white py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-8 md:mb-12">
+            Why Book On TressMee?
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+            {/* Secure Booking */}
+            <div className="text-center">
+              <div 
+                className="mx-auto mb-4"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '0px',
+                  gap: '10px',
+                  width: '62px',
+                  height: '62px',
+                  background: 'rgba(255, 99, 233, 0.2)',
+                  borderRadius: '12px'
+                }}
+              >
+                <CreditCard className="w-8 h-8" style={{ color: '#FF63E9' }} />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Secure Booking</h3>
+              <p className="text-gray-600 text-sm">
+                Pay easily by card or in cash
+              </p>
+            </div>
+
+            {/* At-Home Service */}
+            <div className="text-center">
+              <div 
+                className="mx-auto mb-4"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '0px',
+                  gap: '10px',
+                  width: '62px',
+                  height: '62px',
+                  background: 'rgba(255, 99, 233, 0.2)',
+                  borderRadius: '12px'
+                }}
+              >
+                <HomeIcon className="w-8 h-8" style={{ color: '#FF63E9' }} />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">At-Home Service</h3>
+              <p className="text-gray-600 text-sm">
+                Your stylist comes to you
+              </p>
+            </div>
+
+            {/* Local Stylist */}
+            <div className="text-center">
+              <div 
+                className="mx-auto mb-4"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '0px',
+                  gap: '10px',
+                  width: '62px',
+                  height: '62px',
+                  background: 'rgba(255, 99, 233, 0.2)',
+                  borderRadius: '12px'
+                }}
+              >
+                <MapPin className="w-8 h-8" style={{ color: '#FF63E9' }} />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Local Stylist</h3>
+              <p className="text-gray-600 text-sm">
+                See those near you instantly
+              </p>
+            </div>
+
+            {/* Flexible Schedule */}
+            <div className="text-center">
+              <div 
+                className="mx-auto mb-4"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '0px',
+                  gap: '10px',
+                  width: '62px',
+                  height: '62px',
+                  background: 'rgba(255, 99, 233, 0.2)',
+                  borderRadius: '12px'
+                }}
+              >
+                <Calendar className="w-8 h-8" style={{ color: '#FF63E9' }} />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Flexible Schedule</h3>
+              <p className="text-gray-600 text-sm">
+                Choose the time that fits your day
+              </p>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      {/* Subcategories Modal */}
+      <Dialog open={showCategoryModal} onOpenChange={setShowCategoryModal}>
+        <DialogContent className={`${
+          modalCategory?.subcategories.length === 2 
+            ? 'w-[85vw] max-w-sm sm:max-w-xl'
+            : modalCategory?.subcategories.length === 3 
+            ? 'w-[90vw] max-w-md sm:max-w-2xl' 
+            : modalCategory?.subcategories.length === 4 
+            ? 'w-[85vw] max-w-lg sm:max-w-4xl'
+            : modalCategory?.subcategories.length === 5 
+            ? 'w-[85vw] max-w-lg sm:max-w-4xl'
+            : modalCategory?.subcategories.length === 6 
+            ? 'w-[85vw] max-w-lg sm:max-w-4xl' 
+            : modalCategory?.subcategories.length === 8 ? 'w-[85vw] max-w-lg sm:max-w-5xl' : 'max-w-5xl'
+        } max-h-[85vh] overflow-y-auto bg-white [&>button]:hidden ${
+          modalCategory?.subcategories.length <= 8 ? 'p-0 sm:p-4' : 'p-6'
+        } rounded-2xl shadow-lg border-0`}>
+          {/* Close button at the very top */}
+          <Button
+            variant="ghost"
+            onClick={() => setShowCategoryModal(false
+            className="absolute top-4 right-4 p-2 hover:bg-gray-100 transition-colors duration-200 z-50 bg-gray-50 rounded-full"
+          >
+            <X className="h-5 w-5 text-gray-600" />
+          </Button>
+          <DialogTitle className="sr-only">
+            {modalCategory?.name} Category
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            Browse different styles and services available in the {modalCategory?.name} category
+          </DialogDescription>
+          
+          {/* Simple Header */}
+          <div className="text-center p-6 pb-4">
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-2xl">{modalCategory?.emoji}</span>
+              <h2 className="font-bold text-gray-900 text-xl">
+                {modalCategory?.name}
+              </h2>
+            </div>
+          </div>
+          
+          {/* Services Grid - Responsive */}
+          <div className={`flex flex-col ${modalCategory?.subcategories.length === 3 ? 'gap-2' : 'gap-4'}`}>
+            {/* Desktop: 4 top, 4 bottom for 8 categories OR 3 top, 3 bottom for 6 categories OR single row for 3 categories | Mobile: 2x3 grid */}
+            <div className={`hidden lg:flex flex-row justify-center ${modalCategory?.subcategories.length === 2 ? 'gap-4' : modalCategory?.subcategories.length === 3 ? 'gap-3' : 'gap-4'}`}>
+              {modalCategory?.subcategories.slice(0, modalCategory?.subcategories.length === 3 ? 3 : 4).map((subcategory: any, index: number) => (
+                <div
+                  key={subcategory.id}
+                  className="cursor-pointer overflow-hidden relative bg-gray-50 hover:border-4 hover:border-pink-400 transition-all duration-200"
+                  onClick={() => handleSubcategoryClick(modalCategory.id, subcategory.id
+                  style={{
+                    position: 'relative',
+                    width: modalCategory?.subcategories.length === 2 ? '160px' : modalCategory?.subcategories.length === 3 ? '180px' : '200px',
+                    height: modalCategory?.subcategories.length === 2 ? '160px' : modalCategory?.subcategories.length === 3 ? '180px' : '200px',
+                    borderRadius: '8px'
+                  }}
+                >
+                  <img 
+                    src={subcategory.image} 
+                    alt={subcategory.name}
+                    className="object-contain bg-gray-50"
+                    style={{
+                      position: 'absolute',
+                      width: modalCategory?.subcategories.length === 2 ? '160px' : modalCategory?.subcategories.length === 3 ? '180px' : '200px',
+                      height: modalCategory?.subcategories.length === 2 ? '110px' : modalCategory?.subcategories.length === 3 ? '120px' : '130px',
+                      left: '0px',
+                      top: '0px',
+                      borderRadius: '8px 8px 0 0'
+                    }}
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-white text-center p-2" style={{ borderRadius: '0 0 8px 8px', height: modalCategory?.subcategories.length === 2 ? '50px' : modalCategory?.subcategories.length === 3 ? '60px' : '70px' }}>
+                    <h3 className="font-bold text-sm text-gray-900 mb-1">
+                      {subcategory.name}
+                    </h3>
+                    <p className="text-purple-600 font-medium text-xs">
+                      {subcategory.price}
+                    </p>
+                  </div>
+                </div>
+              )
+            </div>
+            
+            {/* Desktop bottom row - always show for Be Sexy and categories with 5+ items */}
+            {modalCategory?.subcategories.length >= 5 && (
+              <div className="hidden lg:flex flex-row justify-center gap-4">
+                {modalCategory?.subcategories.slice(4).map((subcategory: any, index: number) => (
+                <div
+                  key={subcategory.id}
+                  className="cursor-pointer overflow-hidden relative bg-gray-50 hover:border-4 hover:border-pink-400 transition-all duration-200"
+                  onClick={() => handleSubcategoryClick(modalCategory.id, subcategory.id
+                  style={{
+                    position: 'relative',
+                    width: '200px',
+                    height: '200px',
+                    borderRadius: '8px'
+                  }}
+                >
+                  <img 
+                    src={subcategory.image} 
+                    alt={subcategory.name}
+                    className="object-contain bg-gray-50"
+                    style={{
+                      position: 'absolute',
+                      width: '200px',
+                      height: '130px',
+                      left: '0px',
+                      top: '0px',
+                      borderRadius: '8px 8px 0 0'
+                    }}
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-white text-center p-2" style={{ borderRadius: '0 0 8px 8px', height: '70px' }}>
+                    <h3 className="font-bold text-sm text-gray-900 mb-1">
+                      {subcategory.name}
+                    </h3>
+                    <p className="text-purple-600 font-medium text-xs">
+                      {subcategory.price}
+                    </p>
+                  </div>
+                </div>
+                )
+              </div>
+            
+
+            {/* Mobile: Modern card layout */}
+            <div className={`lg:hidden ${
+              modalCategory?.subcategories.length === 3 
+                ? 'space-y-2 px-3' 
+                : 'grid grid-cols-2 gap-1.5 px-2'
+            }`}>
+              {modalCategory?.subcategories.map((subcategory: any, index: number) => (
+                <div
+                  key={subcategory.id}
+                  className={`cursor-pointer overflow-hidden relative bg-white shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] ${
+                    modalCategory?.subcategories.length === 3 
+                      ? 'rounded-lg flex items-center p-2 border-l-4 border-pink-400' 
+                      : 'rounded-lg'
+                  }`}
+                  onClick={() => handleSubcategoryClick(modalCategory.id, subcategory.id
+                >
+                  {modalCategory?.subcategories.length === 3 ? (
+                    <>
+                      <img 
+                        src={subcategory.image} 
+                        alt={subcategory.name}
+                        className="w-16 h-16 object-cover rounded-lg mr-2 flex-shrink-0"
+                      />
+                      <div className="flex-1">
+                        <h3 className="font-bold text-gray-900 text-sm mb-1">
+                          {subcategory.name}
+                        </h3>
+                        <p className="text-pink-600 font-semibold text-sm">
+                          {subcategory.price}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <img 
+                        src={subcategory.image} 
+                        alt={subcategory.name}
+                        className="w-full h-20 object-contain bg-gray-50 rounded-t-xl"
+                      />
+                      <div className="p-2">
+                        <h3 className="font-bold text-gray-900 text-xs mb-1 leading-tight">
+                          {subcategory.name}
+                        </h3>
+                        <p className="text-pink-600 font-semibold text-xs">
+                          {subcategory.price}
+                        </p>
+                      </div>
+                    </>
+                  
+                </div>
+              )
+            </div>
+            
+            {/* Bottom spacing for mobile */}
+            <div className="h-6 lg:hidden"></div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Footer />
+    </div>
+  );
+}

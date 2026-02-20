@@ -1,0 +1,318 @@
+/* Frame 1261157808 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 31px;
+
+position: absolute;
+width: 360px;
+height: 328.34px;
+left: 540px;
+top: 499px;
+
+
+
+/* successful_icon */
+
+width: 254.59px;
+height: 219.34px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 297 */
+
+position: absolute;
+width: 162px;
+height: 30px;
+left: 63.7px;
+top: 9.02px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 299 */
+
+position: absolute;
+width: 144px;
+height: 30px;
+left: 132.7px;
+top: 122.2px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 300 */
+
+position: absolute;
+width: 40px;
+height: 30px;
+left: 257.7px;
+top: 25.87px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 298 */
+
+position: absolute;
+width: 200px;
+height: 30px;
+left: 79.7px;
+top: 49.13px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* top */
+
+position: absolute;
+width: 246px;
+height: 188px;
+left: calc(50% - 246px/2 - 4.3px);
+top: 0px;
+
+
+
+/* dots */
+
+position: absolute;
+width: 226.41px;
+height: 188px;
+left: calc(50% - 226.41px/2 - 14.09px);
+top: 0px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 16.26%;
+right: 77.94%;
+top: 6%;
+bottom: 87.59%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 75.25%;
+right: 22.47%;
+top: 1.68%;
+bottom: 95.8%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+opacity: 0.6;
+
+
+/* Vector */
+
+position: absolute;
+left: 53.42%;
+right: 44.3%;
+top: 19.55%;
+bottom: 77.94%;
+
+background: #808080;
+
+
+/* Group */
+
+position: absolute;
+left: 20.71%;
+right: 77.01%;
+top: 54.74%;
+bottom: 42.74%;
+
+opacity: 0.4;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.71%;
+right: 77.01%;
+top: 54.74%;
+bottom: 42.74%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Group */
+
+position: absolute;
+left: 14.64%;
+right: 47.16%;
+top: 0%;
+bottom: 55.01%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 50.56%;
+right: 47.16%;
+top: 42.47%;
+bottom: 55.01%;
+
+background: #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.64%;
+right: 83.08%;
+top: 31.36%;
+bottom: 66.13%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.71%;
+right: 64.01%;
+top: 0%;
+bottom: 97.49%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Frame 1261157622 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 138.95px;
+height: 139.87px;
+left: 102.2px;
+top: 41.69px;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+border-radius: 70px;
+
+
+/* charm:tick */
+
+width: 64px;
+height: 64px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 17.19%;
+right: 17.19%;
+top: 29.69%;
+bottom: 23.44%;
+
+border: 8px solid #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+height: 17.92px;
+left: 77.99%;
+right: 17.03%;
+top: calc(50% - 17.92px/2 - 42.55px);
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Text and supporting text */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 16px;
+
+width: 360px;
+height: 78px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 360px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 36px;
+line-height: 38px;
+/* identical to box height, or 106% */
+text-align: center;
+
+color: #101828;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Supporting text */
+
+width: 360px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 22px;
+line-height: 24px;
+/* identical to box height, or 109% */
+text-align: center;
+
+color: #475467;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;

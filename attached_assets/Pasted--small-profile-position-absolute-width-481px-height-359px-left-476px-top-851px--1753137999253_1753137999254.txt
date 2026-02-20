@@ -1,0 +1,255 @@
+/* small profile */
+
+position: absolute;
+width: 481px;
+height: 359px;
+left: 476px;
+top: 851px;
+
+
+
+/* Text */
+
+position: absolute;
+width: 109.39px;
+height: 22px;
+left: 477px;
+top: 851px;
+
+
+
+/* Wig Install */
+
+position: absolute;
+width: 109.39px;
+height: 22px;
+left: 477px;
+top: 851px;
+
+font-family: 'Nunito';
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 22px;
+/* identical to box height */
+
+color: #212121;
+
+
+
+/* Text */
+
+position: absolute;
+width: 481px;
+height: 38px;
+left: 476px;
+top: 1172px;
+
+
+
+/* Closure Wig Install Protective Quickweave in the back and 5-7 braids in the front */
+
+position: absolute;
+width: 481px;
+height: 38px;
+left: 476px;
+top: 1172px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 22px;
+/* or 138% */
+
+color: #212121;
+
+
+
+/* unsplash:WdJkXFQ4VHY */
+
+position: absolute;
+width: 480px;
+height: 256px;
+left: 476px;
+top: 895px;
+
+background: url(.jpg), #C4C4C4;
+border-radius: 10px;
+
+
+/* Frame 1261157645 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 6px;
+
+position: absolute;
+width: 102px;
+height: 26px;
+left: calc(50% - 102px/2 - 3px);
+top: 1115px;
+
+filter: drop-shadow(0px 2px 15px rgba(0, 0, 0, 0.5));
+
+
+/* Ellipse 4 */
+
+width: 18px;
+height: 18px;
+
+background: rgba(255, 255, 255, 0.4);
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Ellipse 3 */
+
+width: 26px;
+height: 26px;
+
+background: #FFFFFF;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Ellipse 2 */
+
+width: 22px;
+height: 22px;
+
+background: rgba(255, 255, 255, 0.6);
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Ellipse 6 */
+
+width: 18px;
+height: 18px;
+
+background: rgba(255, 255, 255, 0.4);
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Frame 1261157845 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+position: absolute;
+width: 100px;
+height: 32px;
+left: 856px;
+top: 851px;
+
+
+
+/* Frame 1261157651 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 6px 12px;
+gap: 12px;
+
+width: 44px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* iconamoon:edit-light */
+
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 16.68%;
+right: 12.49%;
+top: 15.95%;
+bottom: 16.67%;
+
+border: 1.25px solid #000000;
+
+
+/* Frame 1261157653 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 6px 12px;
+gap: 12px;
+
+width: 44px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* proicons:delete */
+
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 11.45%;
+right: 11.47%;
+top: 12.22%;
+bottom: 12.22%;
+
+border: 1.25px solid #FF3A44;

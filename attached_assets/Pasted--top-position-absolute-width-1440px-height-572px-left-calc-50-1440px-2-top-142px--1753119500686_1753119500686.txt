@@ -1,0 +1,1595 @@
+/* top */
+
+position: absolute;
+width: 1440px;
+height: 572px;
+left: calc(50% - 1440px/2);
+top: 142px;
+
+
+
+/* back-cover */
+
+position: absolute;
+width: 1440px;
+height: 572px;
+left: calc(50% - 1440px/2);
+top: 142px;
+
+background: rgba(255, 99, 233, 0.05);
+border-radius: 10px;
+
+
+/* profile */
+
+position: absolute;
+width: 570px;
+height: 353px;
+left: calc(50% - 570px/2);
+top: 166px;
+
+
+
+/* HairStylist */
+
+position: absolute;
+width: 257px;
+height: 28px;
+left: 625px;
+top: 323px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+
+/* Lorem ipsum ultrices in quis risus id mi dictumst nunc maecenas placerat sit dui ullamcorper. */
+
+position: absolute;
+width: 568px;
+height: 55px;
+left: 437px;
+top: 464px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+
+/* location */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+position: absolute;
+width: 163px;
+height: 26px;
+left: 435px;
+top: 378px;
+
+
+
+/* basil:location-solid */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 36.46%;
+right: 36.46%;
+top: 28.12%;
+bottom: 44.79%;
+
+background: #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 15.59%;
+right: 15.61%;
+top: 6.25%;
+bottom: 9.72%;
+
+background: #000000;
+
+
+/* Brooklyn, NY */
+
+width: 126px;
+height: 26px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* reviews+services */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+position: absolute;
+width: 375px;
+height: 28px;
+left: 435px;
+top: 420px;
+
+
+
+/* Frame 1261157642 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 4px;
+
+width: 160px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157641 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+
+width: 124px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* ic:round-star */
+
+width: 28px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px -4px;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.34%;
+right: 14.35%;
+top: 14.89%;
+bottom: 16.97%;
+
+background: #FBBC05;
+
+
+/* ic:round-star */
+
+width: 28px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+margin: 0px -4px;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.34%;
+right: 14.35%;
+top: 14.89%;
+bottom: 16.97%;
+
+background: #FBBC05;
+
+
+/* ic:round-star */
+
+width: 28px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px -4px;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.34%;
+right: 14.35%;
+top: 14.89%;
+bottom: 16.97%;
+
+background: #FBBC05;
+
+
+/* ic:round-star */
+
+width: 28px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+margin: 0px -4px;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.34%;
+right: 14.35%;
+top: 14.89%;
+bottom: 16.97%;
+
+background: #FBBC05;
+
+
+/* ic:round-star */
+
+width: 28px;
+height: 28px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 14.34%;
+right: 14.35%;
+top: 14.89%;
+bottom: 16.97%;
+
+background: #FBBC05;
+
+
+/* 5.0 */
+
+width: 32px;
+height: 26px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* (112 Reviews) */
+
+width: 103px;
+height: 16px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 100%;
+/* identical to box height, or 16px */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 42 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 4px 10px;
+gap: 10px;
+
+width: 88px;
+height: 27px;
+
+background: rgba(18, 18, 18, 0.05);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Booked 7 */
+
+width: 68px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Name */
+
+position: absolute;
+width: 103px;
+height: 35px;
+left: 624px;
+top: 275px;
+
+
+
+/* Paule B */
+
+position: absolute;
+width: 103px;
+height: 35px;
+left: 624px;
+top: 275px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 30px;
+line-height: 35px;
+
+color: #000000;
+
+
+
+/* Ellipse 1 */
+
+position: absolute;
+width: 180px;
+height: 180px;
+left: 435px;
+top: 166px;
+
+background: url(.jpg), #D9D9D9;
+
+
+/* fluent-emoji:crown */
+
+position: absolute;
+width: 46px;
+height: 46px;
+left: 751px;
+top: 264px;
+
+
+
+/* Group */
+
+position: absolute;
+left: 6.69%;
+right: 6.49%;
+top: 18.26%;
+bottom: 10.66%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 11.96%;
+right: 78.35%;
+top: 64.69%;
+bottom: 25.62%;
+
+background: radial-gradient(67.59% 54.9% at 49.99% 82.11%, #395DE0 0%, #2C68A3 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 78.38%;
+right: 11.93%;
+top: 64.72%;
+bottom: 25.58%;
+
+background: radial-gradient(91.3% 91.3% at 80.97% 8.71%, #3DB3F3 24.9%, #5B73F4 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 78.38%;
+right: 11.93%;
+top: 64.72%;
+bottom: 25.58%;
+
+background: radial-gradient(42.82% 27.15% at 97.03% 30.37%, #5FBEFF 25.8%, rgba(95, 190, 255, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 24.44%;
+right: 62.64%;
+top: 36.43%;
+bottom: 48.86%;
+
+background: radial-gradient(74.08% 162.39% at 20.22% 40.43%, #FBC96E 0%, #FAC567 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 24.44%;
+right: 62.64%;
+top: 36.43%;
+bottom: 48.86%;
+
+background: radial-gradient(69.34% 141.77% at 65.58% 55.02%, rgba(216, 159, 58, 0) 76.5%, #DAA139 91.1%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 62.65%;
+right: 24.43%;
+top: 36.43%;
+bottom: 48.86%;
+
+background: radial-gradient(51.17% 43.82% at 92.63% 81.57%, #BF812A 25.4%, #CE9333 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 62.65%;
+right: 24.43%;
+top: 36.43%;
+bottom: 48.86%;
+
+background: radial-gradient(54.16% 111.56% at 45.38% 55.34%, rgba(233, 187, 97, 0) 73.4%, #E9BB61 92.9%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 62.65%;
+right: 24.43%;
+top: 36.43%;
+bottom: 48.86%;
+
+background: radial-gradient(84.81% 98.56% at 76.77% 68.62%, rgba(193, 135, 57, 0) 77.3%, #C18739 94.8%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Group */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+box-shadow: inset -0.575px -0.14375px 0.71875px #E4AF4D, inset 0.575px -0.14375px 0.71875px #CD9443;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: linear-gradient(259.85deg, #FFBC5D 27.7%, #FCAD6A 46.35%, #CB7547 89.06%);
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: radial-gradient(77.86% 52.13% at 34.98% 116.55%, #F67B4E 0%, rgba(246, 123, 78, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: linear-gradient(80.99deg, #C2794C 10.21%, rgba(224, 118, 72, 0) 19.72%);
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: linear-gradient(279.99deg, #FFBB5B 11.44%, rgba(255, 187, 91, 0) 25.44%);
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: linear-gradient(0deg, #FF6F8C -0.32%, rgba(255, 122, 106, 0) 4.59%);
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: radial-gradient(7.44% 11.7% at 96.85% 18.07%, #DD9049 37.7%, rgba(248, 191, 96, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: radial-gradient(3.92% 9.33% at 3.58% 18.79%, #D7783D 19.6%, rgba(215, 120, 61, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.77%;
+right: 9.77%;
+top: 27.6%;
+bottom: 10.66%;
+
+background: radial-gradient(9.63% 5.73% at 50% 0.01%, #D48C33 38.2%, rgba(254, 177, 106, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Group */
+
+position: absolute;
+left: 66.03%;
+right: 25.44%;
+top: 64.95%;
+bottom: 25.69%;
+
+box-shadow: inset 0.215625px -0.215625px 0.71875px #FB3841;
+filter: drop-shadow(-0.359375px 0.359375px 1.07812px #FF8C4E);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.03%;
+right: 25.44%;
+top: 64.95%;
+bottom: 25.69%;
+
+background: radial-gradient(52.65% 60.5% at 32.94% 75.95%, #FF196C 0%, #FF1F4A 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 66.03%;
+right: 25.44%;
+top: 64.95%;
+bottom: 25.69%;
+
+background: radial-gradient(54.94% 31.71% at 91.32% 35.23%, #FF5873 22.3%, rgba(255, 88, 115, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Group */
+
+position: absolute;
+left: 25.68%;
+right: 65.79%;
+top: 64.95%;
+bottom: 25.69%;
+
+box-shadow: inset 0.43125px 0.43125px 0.8625px #CB2439;
+filter: drop-shadow(-0.359375px 0.359375px 1.07812px #E77047);
+
+
+/* Vector */
+
+position: absolute;
+left: 25.68%;
+right: 65.79%;
+top: 64.95%;
+bottom: 25.69%;
+
+background: radial-gradient(60.28% 57.37% at 58.54% 78.01%, #F6196C 0%, #E42047 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 25.68%;
+right: 65.79%;
+top: 64.95%;
+bottom: 25.69%;
+
+background: radial-gradient(29.19% 23.3% at 85.44% 42.04%, #FE536F 0%, rgba(254, 83, 111, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 6.69%;
+right: 84.62%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(78.37% 78.93% at 90.43% 15.82%, #E7C04E 17.2%, #D9972A 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 6.69%;
+right: 84.62%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(61.24% 56.55% at 38.76% 106.53%, #DF8089 6.5%, rgba(223, 128, 137, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 6.69%;
+right: 84.62%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(39.33% 31.83% at 94.43% 18.13%, #FFDE71 0%, rgba(255, 222, 113, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 6.69%;
+right: 84.62%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(67.42% 70.09% at 67.42% 53.19%, rgba(225, 173, 61, 0) 48.8%, #B9894B 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 25.58%;
+right: 65.74%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(75.88% 81.98% at 90.48% 15.78%, #E7C04E 17.2%, #D9972A 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 25.58%;
+right: 65.74%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(39.34% 31.85% at 94.41% 18.11%, #FFDE71 0%, rgba(255, 222, 113, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 25.58%;
+right: 65.74%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(60.72% 47.33% at 50.02% 106.33%, #E4A122 0%, rgba(228, 161, 34, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 25.58%;
+right: 65.74%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(67.45% 70.11% at 67.43% 53.15%, rgba(225, 173, 61, 0) 48.8%, #B9894B 100%);
+
+
+/* Group */
+
+position: absolute;
+left: 65.73%;
+right: 25.59%;
+top: 29.97%;
+bottom: 61.67%;
+
+box-shadow: inset 0px 0px 0.359375px #C19E52;
+
+
+/* Vector */
+
+position: absolute;
+left: 65.73%;
+right: 25.59%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(62.39% 67.41% at 87.63% 32.74%, #F0C950 17.2%, #C8861F 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 65.73%;
+right: 25.59%;
+top: 29.97%;
+bottom: 61.67%;
+
+background: radial-gradient(40.47% 27.17% at 94.94% 22.79%, #FFDE71 18.4%, rgba(255, 222, 113, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Group */
+
+position: absolute;
+left: 42.41%;
+right: 42.17%;
+top: 62.06%;
+bottom: 22.52%;
+
+box-shadow: inset 1.07812px -1.07812px 2.15625px #5062FF;
+filter: drop-shadow(-0.71875px 0.71875px 1.79688px #EF7160);
+
+
+/* Vector */
+
+position: absolute;
+left: 42.41%;
+right: 42.17%;
+top: 62.06%;
+bottom: 22.52%;
+
+background: radial-gradient(42.42% 42.42% at 72.01% 34.46%, #5FBFFF 0%, #3E94FF 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Group */
+
+position: absolute;
+left: 50.66%;
+right: 14.57%;
+top: 29.23%;
+bottom: 50%;
+
+filter: blur(0.107813px);
+
+
+/* Vector */
+
+position: absolute;
+left: 50.66%;
+right: 14.57%;
+top: 29.23%;
+bottom: 50%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 50.66%;
+right: 14.57%;
+top: 29.23%;
+bottom: 50%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 44.36%;
+right: 44.38%;
+top: 18.26%;
+bottom: 70.48%;
+
+background: radial-gradient(65.83% 77.54% at 90.05% 22.46%, #F3D154 37.6%, #CC9848 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 44.36%;
+right: 44.38%;
+top: 18.26%;
+bottom: 70.48%;
+
+background: radial-gradient(59.43% 49.99% at 40.56% 100%, #E78F5E 0%, rgba(231, 143, 94, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 44.36%;
+right: 44.38%;
+top: 18.26%;
+bottom: 70.48%;
+
+background: radial-gradient(83.29% 99.62% at 70.93% 66.71%, rgba(233, 194, 81, 0) 55.7%, #B49858 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 44.36%;
+right: 44.38%;
+top: 18.26%;
+bottom: 70.48%;
+
+background: radial-gradient(50.32% 38.72% at 107.38% 27.65%, #FFED77 0%, rgba(255, 237, 119, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 84.82%;
+right: 6.49%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(78.37% 78.93% at 90.44% 15.86%, #F8CB54 17.2%, #EAA34B 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 84.82%;
+right: 6.49%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(76.42% 56.55% at 38.8% 106.53%, #F1907C 16%, rgba(241, 144, 124, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 84.82%;
+right: 6.49%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(39.33% 31.83% at 94.46% 18.16%, #FFDE71 0%, rgba(255, 222, 113, 0) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
+
+/* Vector */
+
+position: absolute;
+left: 84.82%;
+right: 6.49%;
+top: 32.92%;
+bottom: 58.39%;
+
+background: radial-gradient(67.42% 70.09% at 67.42% 53.19%, rgba(224, 164, 68, 0) 48.8%, #C6924D 100%);
+
+
+/* Frame 1261157847 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 32px;
+
+position: absolute;
+width: 328px;
+height: 46px;
+left: calc(50% - 328px/2);
+top: 543px;
+
+
+
+/* message_button */
+
+width: 46px;
+height: 46px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* bg */
+
+position: absolute;
+width: 46px;
+height: 46px;
+left: 0px;
+top: 0px;
+
+
+
+/* Ellipse 117 */
+
+position: absolute;
+width: 46px;
+height: 46px;
+left: 0px;
+top: 0px;
+
+background: #000000;
+
+
+/* message */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 11px;
+top: 13px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* ri:instagram-line */
+
+width: 46px;
+height: 46px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.34%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* schedule_button */
+
+width: 172px;
+height: 46px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* bg */
+
+position: absolute;
+width: 172px;
+height: 46px;
+left: 156px;
+top: 0px;
+
+
+
+/* Rectangle 71 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 172px;
+height: 46px;
+left: 156px;
+top: 0px;
+
+border: 1px solid #E452E1;
+border-radius: 10px;
+
+
+/* text */
+
+position: absolute;
+width: 144px;
+height: 20px;
+left: 170px;
+top: 13px;
+
+
+
+/* Book Now */
+
+position: absolute;
+width: 144px;
+height: 20px;
+left: 170px;
+top: 13px;
+
+font-family: 'Nunito';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 22px;
+text-align: center;
+
+color: #E452E1;
+
+
+
+/* Frame 1261157653 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 18px;
+
+position: absolute;
+width: 321px;
+height: 32px;
+left: calc(50% - 321px/2 + 0.5px);
+top: 611px;
+
+
+
+/* Frame 1261157650 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 94px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* iconoir:hand-cash */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 18.75%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 39.44%;
+top: 27.08%;
+bottom: 18.75%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 37.5%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 43.75%;
+right: 18.71%;
+top: 33.33%;
+bottom: 50%;
+
+border: 1.5px solid #000000;
+
+
+/* Cash */
+
+width: 46px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157651 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 117px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Screenshot 2025-05-19 at 11.26.44 AM 1 */
+
+width: 24px;
+height: 24px;
+
+background: url(Screenshot 2025-05-19 at 11.26.44 AM.png);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Interact */
+
+width: 69px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157652 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px 6px;
+gap: 12px;
+
+width: 74px;
+height: 32px;
+
+background: rgba(217, 217, 217, 0.2);
+border-radius: 4px;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* ion:card-outline */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 18.75%;
+bottom: 18.75%;
+
+border: 1.5px solid #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 37.5%;
+bottom: 37.5%;
+
+border: 2.8125px solid #000000;
+
+
+/* CB */
+
+width: 26px;
+height: 23px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 23px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157844 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 51px;
+
+position: absolute;
+width: 321px;
+height: 26px;
+left: calc(50% - 321px/2 + 0.5px);
+top: 665px;
+
+
+
+/* location */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 192px;
+height: 26px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* basil:location-solid */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 36.46%;
+right: 36.46%;
+top: 28.12%;
+bottom: 44.79%;
+
+background: #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 15.59%;
+right: 15.61%;
+top: 6.25%;
+bottom: 9.72%;
+
+background: #000000;
+
+
+/* Radius: */
+
+width: 75px;
+height: 26px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* 12 Km */
+
+width: 77px;
+height: 26px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* location */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 78px;
+height: 26px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* famicons:car-sport-sharp */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 3.12%;
+right: 3.12%;
+top: 18.75%;
+bottom: 18.75%;
+
+background: #000000;
+
+
+/* Car */
+
+width: 35px;
+height: 26px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 22px;
+line-height: 26px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(0, 0, 0, 0.6);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;

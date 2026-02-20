@@ -1,0 +1,397 @@
+/* Group 9 */
+
+position: absolute;
+width: 626px;
+height: 327px;
+left: 410px;
+top: 961px;
+
+
+
+/* Frame 1261157683 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 620px;
+height: 78px;
+left: calc(50% - 620px/2);
+top: 1210px;
+
+/* pinkColor */
+background: #FF63E9;
+border-radius: 14px;
+
+
+/* Continue */
+
+width: 97px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+
+/* whiteColor */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group 7 */
+
+position: absolute;
+width: 626px;
+height: 60px;
+left: 410px;
+top: 1108px;
+
+
+
+/* Rectangle 1255 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 304px;
+height: 60px;
+left: 410px;
+top: 1108px;
+
+border: 1px solid #FF63E9;
+border-radius: 12px;
+
+
+/* Rectangle 1256 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 304px;
+height: 60px;
+left: 732px;
+top: 1108px;
+
+border: 1px solid #CECECE;
+border-radius: 12px;
+
+
+/* Ellipse 286 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 430px;
+top: 1126px;
+
+border: 1px solid #FF63E9;
+
+
+/* Yes, I’m Interested */
+
+position: absolute;
+width: 149px;
+height: 21px;
+left: 465px;
+top: 1128px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 18px;
+line-height: 21px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: #000000;
+
+
+
+/* No, I’m not Interested */
+
+position: absolute;
+width: 176px;
+height: 21px;
+left: 788px;
+top: 1127px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 18px;
+line-height: 21px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: #000000;
+
+
+
+/* Group 8 */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 752px;
+top: 1126px;
+
+
+
+/* Ellipse 287 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 752px;
+top: 1126px;
+
+background: #898989;
+
+
+/* remix-icons/fill/system/check-fill */
+
+position: absolute;
+width: 16px;
+height: 16px;
+left: 756px;
+top: 1130px;
+
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 15.15%;
+right: 14.14%;
+top: 24.91%;
+bottom: 25%;
+
+background: #FFFFFF;
+
+
+/* Frame 1261157689 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+padding: 8px;
+gap: 10px;
+
+position: absolute;
+width: 625px;
+height: 55px;
+left: calc(50% - 625px/2 + 2.5px);
+top: 1023px;
+
+background: #F7F2FC;
+border-radius: 8px;
+
+
+/* Frame 5 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px 24px;
+gap: 109px;
+
+width: 609px;
+height: 21px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Marie L Offers Quality Products */
+
+width: 253px;
+height: 21px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 18px;
+line-height: 21px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: #E452E1;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group 20287 */
+
+position: absolute;
+width: 414px;
+height: 24px;
+left: 410px;
+top: 961px;
+
+
+
+/* Need a Product for your service */
+
+position: absolute;
+width: 376px;
+height: 20px;
+left: calc(50% - 376px/2 - 84px);
+top: 963px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 20px;
+/* identical to box height, or 91% */
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+
+
+/* Group 20286 */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 410px;
+top: 961px;
+
+
+
+/* remix-icons/line/user/user-3-line */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 410px;
+top: 961px;
+
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* Group 20286 */
+
+position: absolute;
+width: 18px;
+left: calc(50% - 18px/2);
+top: 8.34%;
+bottom: 8%;
+
+
+
+/* Group 20285 */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.34%;
+bottom: 8%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.34%;
+bottom: 8.34%;
+
+border: 2px solid #FF63E9;
+
+
+/* Vector */
+
+position: absolute;
+left: 13.62%;
+right: 13.63%;
+top: 29%;
+bottom: 49.95%;
+
+border: 2px solid #FF63E9;
+
+
+/* Vector */
+
+position: absolute;
+left: 50%;
+right: 50%;
+top: 50%;
+bottom: 8%;
+
+border: 2px solid #FF63E9;

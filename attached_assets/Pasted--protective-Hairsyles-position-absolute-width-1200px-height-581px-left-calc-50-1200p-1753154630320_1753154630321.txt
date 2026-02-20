@@ -1,0 +1,572 @@
+/* protective Hairsyles */
+
+position: absolute;
+width: 1200px;
+height: 581px;
+left: calc(50% - 1200px/2);
+top: 209px;
+
+
+
+/* Rectangle 3 */
+
+position: absolute;
+width: 1200px;
+height: 581px;
+left: 120px;
+top: 209px;
+
+/* whiteColor */
+background: #FFFFFF;
+box-shadow: 0px 0px 25px 5px rgba(0, 0, 0, 0.05);
+border-radius: 12px;
+
+
+/* Frame 20 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 17px;
+
+position: absolute;
+width: 1156px;
+height: 417px;
+left: 142px;
+top: 231px;
+
+
+
+/* pick your style */
+
+width: 217px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 22 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 1156px;
+height: 362px;
+overflow-x: scroll;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 0px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* Screenshot 2025-05-13 at 1.37.27 AM 1 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 4px;
+top: 4px;
+
+background: url(Screenshot 2025-05-13 at 1.37.27 AM.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 12px;
+top: 273px;
+
+
+
+/* Closure Wig Install */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 293px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border: 3px solid #FF63E9;
+border-radius: 12px;
+
+
+/* Screenshot 2025-05-13 at 1.38.15 AM 1 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 297px;
+top: 4px;
+
+background: url(Screenshot 2025-05-13 at 1.38.15 AM.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 305px;
+top: 273px;
+
+
+
+/* Lace Frontal Wig Install */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 586px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 85 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 590px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 598px;
+top: 273px;
+
+
+
+/* Full Lace Wig Install */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 879px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 84 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 883px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 891px;
+top: 273px;
+
+
+
+/* sew in wig Install */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* SearchforStylist-btn */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 1156px;
+height: 68px;
+left: calc(50% - 1156px/2);
+top: 700px;
+
+background: rgba(255, 99, 233, 0.1);
+border: 1px solid #FF63E9;
+border-radius: 12px;
+
+
+/* Frame 23 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 262px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Find Your Beauty Pro */
+
+margin: 0 auto;
+width: 225px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+
+color: #E452E1;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* si:arrow-left-fill */
+
+margin: 0 auto;
+width: 32px;
+height: 32px;
+
+transform: rotate(180deg);
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 29.22%;
+bottom: 29.22%;
+
+background: #E452E1;
+transform: rotate(180deg);

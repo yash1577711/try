@@ -1,0 +1,220 @@
+3. Language
+These Terms are provided in English and French. In case of any conflict or discrepancy between the two versions, the English version shall prevail.
+
+4. Description of Services
+TressMee operates an online marketplace connecting individuals seeking beauty services (“Clients”) with independent beauty professionals (“Professionals”).
+
+Through the Platform:
+
+Professionals can create profiles, list services, set prices, display availability, upload photos, and receive payments for services rendered.
+
+Clients can discover Professionals, view profiles, book appointments, and pay for services through secure online payments.
+
+TressMee does not provide beauty services directly. All services are performed solely by independent Professionals. TressMee’s role is limited to facilitating connections and processing payments. TressMee does not guarantee the quality, safety, legality, or outcomes of services performed.
+
+Users acknowledge that all bookings and services are made at their own risk.
+
+5. Eligibility and Age Restrictions
+The Platform is intended for individuals aged eighteen (18) years and older. By using the Platform, you represent and warrant that you:
+
+Are at least 18 years old.
+
+Have the legal capacity to enter into these Terms.
+
+Will provide accurate, current, and complete information at all times.
+
+TressMee accepts no liability for misrepresentations of age.
+
+6. Intellectual Property Rights
+All content on the Platform, including but not limited to text, images, logos, icons, graphics, videos, and software (“Content”), is owned or licensed by TressMee and protected by intellectual property laws.
+
+You agree not to:
+
+Copy, reproduce, modify, distribute, or create derivative works based on the Platform’s Content without TressMee’s express written consent.
+
+Use TressMee’s trademarks without permission.
+
+Remove copyright notices or proprietary labels from the Platform.
+
+Users retain ownership of content they upload but grant TressMee a perpetual, worldwide, royalty-free license to display, promote, and distribute such content for operating and marketing the Platform.
+
+7. User Accounts
+To access certain Platform features, you must create an account. You agree to:
+
+Maintain the confidentiality of your login credentials.
+
+Be responsible for all activity that occurs under your account.
+
+Provide accurate, current, and truthful information.
+
+TressMee reserves the right to suspend or terminate any account for violations of these Terms or applicable laws.
+
+8. Acceptable Use Policy
+By using the Platform, you agree not to:
+
+Harass, threaten, or harm other users.
+
+Violate the intellectual property or privacy rights of TressMee or third parties.
+
+Post false, misleading, or deceptive information.
+
+Upload viruses, malware, or harmful code.
+
+Circumvent TressMee to conduct transactions or arrangements off-platform.
+
+Spam, post unsolicited promotions, or engage in illegal activity.
+
+TressMee reserves the right to investigate and suspend accounts for suspected misuse.
+
+9. User Content and Reviews
+Users may post:
+
+Service listings and descriptions.
+
+Photos and videos of work.
+
+Public reviews, comments, and ratings.
+
+By submitting content, you confirm that:
+
+You own or have rights to the content.
+
+The content is truthful and complies with applicable laws.
+
+You grant TressMee permission to display and promote your content on the Platform.
+
+TressMee may remove content violating these Terms.
+
+10. Bookings and Payments
+Booking Requests
+Clients may request services from Professionals via the Platform.
+
+Professionals must confirm or decline booking requests:
+
+Within 2 hours for same-day appointments.
+
+Within 24 hours for future appointments.
+
+Unconfirmed bookings may expire automatically.
+
+Payments
+Payments for bookings are processed via TressMee’s payment partners.
+
+TressMee deducts applicable fees or commissions before transferring funds to Professionals.
+
+TressMee does not guarantee acceptance of any specific booking request.
+
+11. Travel Fees
+Some Professionals may offer services at the Client’s location. For such services:
+
+Professionals may charge an additional travel fee, determined at their sole discretion.
+
+Travel fees will be displayed to Clients before booking confirmation.
+
+Clients agree to pay any applicable travel fees in addition to service prices.
+
+TressMee is not responsible for setting or controlling travel fees.
+
+12. Subscription Plans
+Free Plan
+No monthly subscription fee.
+
+TressMee charges a 15% commission on each booking.
+
+Professionals have access to standard profile visibility and basic analytics.
+
+Pro Plan
+Monthly fee of $19.99 CAD.
+
+Zero commission fees on bookings.
+
+Access to advanced analytics (profile views, peak activity times, conversion rates).
+
+Enhanced visibility in search results.
+
+Eligibility to appear in TressMee’s marketing promotions.
+
+13. Free Trial
+TressMee offers Professionals a 15-day free trial of the Pro Plan. The free trial begins when:
+
+The Professional completes and activates their profile.
+
+TressMee verifies the Professional’s credentials.
+
+At the end of the trial:
+
+Accounts convert to the paid Pro Plan unless canceled.
+
+Professionals may cancel to revert to the Free Plan.
+
+14. Deposits and No-Show Fees
+Deposits
+For cash bookings under the Free Plan, Clients may be required to pay a non-refundable deposit via TressMee to secure appointments.
+
+No-Show Fees
+Clients who fail to show up for a confirmed booking without timely cancellation may be charged a no-show fee equal to 50% of the total booking value.
+
+25% of the fee is paid to the Professional.
+
+25% is retained by TressMee.
+
+TressMee reserves discretion to apply or waive no-show fees in specific cases.
+
+15. Refund Policy
+Service Refunds
+More than 24 hours before the appointment: Clients may receive a full refund of prepaid service fees, minus non-refundable processing fees.
+
+Less than 24 hours before the appointment: Clients may be charged a cancellation fee equal to 50% of the service price.
+
+No-shows: Clients may be charged a 50% no-show fee.
+
+Refunds exclude non-refundable payment processing fees charged by third parties such as Stripe.
+
+Subscription Refunds
+Pro Plan fees are non-refundable.
+
+No refunds are issued for partially used subscription periods.
+
+After cancellation, accounts revert to the Free Plan.
+
+16. Disclaimers
+TressMee provides the Platform “as is” and does not:
+
+Guarantee uninterrupted or error-free operation.
+
+Guarantee any specific outcomes of services booked.
+
+Accept liability for services performed by Professionals.
+
+All Users assume the risk of using the Platform and booking services.
+
+17. Limitation of Liability
+To the fullest extent permitted by law, TressMee shall not be liable for:
+
+Indirect, incidental, or consequential damages.
+
+Lost profits, lost data, or reputational harm.
+
+Claims arising from services performed by Professionals.
+
+18. Indemnification
+You agree to indemnify and hold harmless TressMee, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from:
+
+Your use of the Platform.
+
+Your violation of these Terms.
+
+Your breach of any applicable laws or third-party rights.
+
+19. No Partnership
+These Terms do not create a partnership, joint venture, employment, or agency relationship between TressMee and Users.
+
+20. Third-Party Websites
+The Platform may contain links to third-party sites or services. TressMee is not responsible for the content or policies of those third-party sites. Users access such sites at their own risk.
+
+21. Changes to Terms
+TressMee reserves the right to update these Terms at any time. Material changes will be notified by email or Platform notice. Continued use of the Platform constitutes acceptance of updated Terms.
+
+22. Governing Law
+These Terms are governed by the laws of the Province of Quebec and the federal laws of Canada.
+

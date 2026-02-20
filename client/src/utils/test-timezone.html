@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Timezone Test</title>
+</head>
+<body>
+    <h1>Browser Timezone Detection Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        function getBrowserTimezone() {
+            try {
+                const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                return timezone || 'America/Toronto';
+            } catch (error) {
+                console.warn('Failed to detect browser timezone, using default:', error);
+                return 'America/Toronto';
+            }
+        }
+        
+        function formatTimeInTimezone(date, timezone, options) {
+            const dateObj = typeof date === 'string' ? new Date(date) : date;
+            const tz = timezone || getBrowserTimezone();
+            
+            const defaultOptions = {
+                timeZone: tz,
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true,
+                ...options
+            };
+            
+            return new Intl.DateTimeFormat('en-US', defaultOptions).format(dateObj);
+        }
+        
+        // Test data
+        const testSlots = [
+            '2025-11-30T14:00:00.000Z', // 14:00 UTC = 9:00 AM EST
+            '2025-11-30T15:00:00.000Z', // 15:00 UTC = 10:00 AM EST
+            '2025-11-30T22:00:00.000Z', // 22:00 UTC = 5:00 PM EST
+        ];
+        
+        const detectedTimezone = getBrowserTimezone();
+        const timezoneOffset = new Date().getTimezoneOffset();
+        const offsetHours = Math.abs(timezoneOffset / 60);
+        const offsetSign = timezoneOffset <= 0 ? '+' : '-';
+        
+        let html = '<h2>Detected Timezone Information:</h2>';
+        html += `<p><strong>Timezone:</strong> ${detectedTimezone}</p>`;
+        html += `<p><strong>Timezone Offset:</strong> UTC${offsetSign}${offsetHours}:${String(Math.abs(timezoneOffset % 60)).padStart(2, '0')}</p>`;
+        html += `<p><strong>Current Local Time:</strong> ${new Date().toLocaleString()}</p>`;
+        html += `<p><strong>Current UTC Time:</strong> ${new Date().toISOString()}</p>`;
+        
+        html += '<h2>Test Slot Conversions:</h2>';
+        html += '<table border="1" cellpadding="5">';
+        html += '<tr><th>UTC Time</th><th>Displayed Time</th><th>Expected (EST)</th></tr>';
+        
+        testSlots.forEach(slot => {
+            const slotDate = new Date(slot);
+            const displayed = formatTimeInTimezone(slotDate, detectedTimezone, {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            // Calculate expected time for EST (UTC-5)
+            const utcHours = slotDate.getUTCHours();
+            const estHours = (utcHours - 5 + 24) % 24;
+            const expected = `${estHours === 0 ? 12 : estHours > 12 ? estHours - 12 : estHours}:00 ${estHours >= 12 ? 'PM' : 'AM'}`;
+            
+            html += `<tr>`;
+            html += `<td>${slot}</td>`;
+            html += `<td>${displayed}</td>`;
+            html += `<td>${expected} (if EST)</td>`;
+            html += `</tr>`;
+        });
+        
+        html += '</table>';
+        
+        document.getElementById('results').innerHTML = html;
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,172 @@
+
+
+I want you to build a complete, fully functional mental health support web app called NeuroChat.
+
+🔹 Stack
+* Frontend: React + Vite + Tailwind
+* Routing: React Router v6
+* Backend: Node.js + Express
+* Database: PostgreSQL (Replit persistent Postgres)
+* Auth: JWT-based authentication with hashed passwords
+* Payments: Stripe (Subscriptions + Customer Portal)
+* AI: OpenAI API for chat
+* Charts: Chart.js
+* Live2D: pixi-live2d-display
+
+🔹 Features & Pages
+1. Home (Chat) /
+* AI-powered chat using OpenAI API.
+* Sidebar with recent chats (fetched from Postgres).
+* Export chat to TXT & PDF.
+* Typing indicator with streaming responses.
+* Background supports Live2D character using pixi-live2d-display (loaded from /assets/models).
+2. Authentication /login & /signup
+* User registration & login with Postgres.
+* Passwords hashed with bcrypt.
+* JWT session tokens.
+* Auth context for session persistence.
+* Redirect after login.
+3. Mood Tracker /mood
+* Log daily moods (rating + text note).
+* Store entries in Postgres per user.
+* Show trends with Chart.js (line chart).
+* Allow exporting mood history as CSV.
+4. Tools /tools
+* Box Breathing: animated timer (user can start/stop).
+* 5-4-3-2-1 Grounding: interactive checklist (saved in Postgres).
+* Gratitude Journal: save entries per user in Postgres.
+5. Resources /resources
+* Crisis hotlines list (stored in Postgres or static JSON).
+* Global resource search.
+* Quick “Call Now” button (tel://).
+6. Neurodivergent Toolkit /neurodivergent
+* Visual timers (adjustable).
+* Routine reminders (saved in Postgres, trigger browser notifications).
+* Sensory break alerts (countdown + alert).
+7. Pricing /pricing
+* Free vs Pro plan.
+* Stripe Checkout integration for subscriptions.
+* Stripe Customer Portal for managing billing.
+
+🔹 Global Features
+* Navbar with links + Dark/Light mode toggle.
+* Responsive & mobile-friendly design.
+* Persistent data per authenticated user (Postgres).
+* Local caching for offline mode.
+* Export options for chats & moods.
+* Framer Motion animations.
+
+🔹 Backend (Express + Postgres)
+Create an Express API with routes:
+Auth
+* POST /api/auth/signup → register user (hash password, store in Postgres).
+* POST /api/auth/login → validate credentials, return JWT.
+* GET /api/auth/me → get current user from JWT.
+Chat
+* POST /api/chat → send user message to OpenAI API, save user msg + AI reply in Postgres, return response.
+* GET /api/chat/history → fetch past conversations for logged-in user.
+Mood Tracker
+* POST /api/mood → save mood entry {rating, note}.
+* GET /api/mood → fetch moods for logged-in user.
+Journals & Tools
+* POST /api/journal → save gratitude entry.
+* GET /api/journal → fetch journals.
+* POST /api/tools/routines → save user routines/reminders.
+* GET /api/tools/routines → fetch user routines.
+Resources
+* GET /api/resources → return crisis resources.
+Stripe
+* POST /api/stripe/checkout → create Checkout session.
+* POST /api/stripe/webhook → handle subscription updates (sync with Postgres).
+* GET /api/stripe/portal → return Customer Portal link.
+
+🔹 Database Schema (Postgres)
+users (
+  id SERIAL PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  name TEXT,
+  subscription_status TEXT DEFAULT 'free',
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+chats (
+  id SERIAL PRIMARY KEY,
+  user_id INT REFERENCES users(id),
+  message TEXT,
+  response TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+moods (
+  id SERIAL PRIMARY KEY,
+  user_id INT REFERENCES users(id),
+  rating INT,
+  note TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+journals (
+  id SERIAL PRIMARY KEY,
+  user_id INT REFERENCES users(id),
+  entry TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+routines (
+  id SERIAL PRIMARY KEY,
+  user_id INT REFERENCES users(id),
+  title TEXT,
+  reminder_time TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+resources (
+  id SERIAL PRIMARY KEY,
+  country TEXT,
+  hotline TEXT
+);
+
+🔹 Libraries to Use
+Frontend:
+* react-router-dom
+* react-chartjs-2 + chart.js
+* framer-motion
+* pixi-live2d-display
+* file-saver
+* uuid
+Backend:
+* express
+* pg
+* bcrypt
+* jsonwebtoken
+* stripe
+* openai
+* cors, dotenv, morgan
+
+🔹 Deliverables
+* Fully functional React + Vite + Tailwind frontend.
+* Express backend with Postgres integration.
+* JWT Auth (signup/login/logout).
+* Postgres persistence for chat logs, moods, journals, and routines.
+* OpenAI integration for AI chat.
+* Stripe Checkout & Customer Portal integration.
+* Live2D character as animated chat background.
+* Ready to run in Replit without extra setup (just add API keys in .env).
+
+🔹 Environment Variables
+* DATABASE_URL (Replit Postgres)
+* OPENAI_API_KEY
+* STRIPE_SECRET_KEY
+* STRIPE_WEBHOOK_SECRET
+* STRIPE_PUBLIC_KEY
+* JWT_SECRET
+
+👉 Please generate the entire project code in one go:
+* Full Express backend (all routes, DB models, JWT auth).
+* Full React frontend (all pages with API integration).
+* SQL schema + seed data (resources table).
+* Stripe webhook handler.
+* Live2D integration in frontend.
+
+

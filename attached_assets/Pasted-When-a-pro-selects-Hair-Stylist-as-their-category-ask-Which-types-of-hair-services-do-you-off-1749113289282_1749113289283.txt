@@ -1,0 +1,187 @@
+When a pro selects “Hair Stylist” as their category, ask:
+🔹 Which types of hair services do you offer?
+(Allow multiple selections — use checkboxes)
+
+Braids
+
+Cornrows
+
+Twists
+
+Locs
+
+Weaves / Sew-ins
+
+Wig Install
+
+Hair Extensions
+
+Hair Coloring
+
+Balayage
+
+Hair Straightening / Blowout
+
+Kids Hairstyles
+
+Special Occasion Styling
+
+Bantu Knots
+
+🟣 Then, based on each selection, ask follow-up questions like this:
+→ If they select “Braids”
+Question:
+“Which braid styles do you offer?”
+Options:
+
+Bob Braids
+
+Fringe Braids
+
+French Curl Braids
+
+Braids Takedown
+
+Short
+
+Mid-Length
+
+Long
+
+→ If they select “Cornrows”
+Question:
+“Specify the cornrow styles you offer:”
+Options:
+
+Without Extensions
+
+With Extensions
+
+Simple Cornrows
+
+High Bun
+
+Zigzag
+
+Other
+
+→ If they select “Twists”
+Question:
+“What twist styles do you provide?”
+Options:
+
+Micro Twists
+
+Short Twists
+
+Mid-Length
+
+Long
+
+Jumbo Twists
+
+Twists Takedown
+
+→ If they select “Locs”
+Question:
+“Which types of loc services do you offer?”
+Options:
+
+Starter Locs
+
+Locs Extensions
+
+Loc Roots Retouch
+
+→ If they select “Weaves / Sew-ins”
+Question:
+“Which weave styles do you install?”
+Options:
+
+Open Weave
+
+Sew-In With Closure
+
+Sew-In Without Closure
+
+→ If they select “Wig Install”
+Question:
+“What wig services do you offer?”
+Options:
+
+Lace Frontal
+
+360 Lace
+
+Lace Wig
+
+Sew-In Wig
+
+→ If they select “Hair Extensions”
+Question:
+“Select the extension methods you provide:”
+Options:
+
+Keratin Bond
+
+Micro / Nano-Ring
+
+Tape-In
+
+Sew-In (Weave)
+
+→ If they select “Hair Coloring”
+Question:
+“Which color services do you offer?”
+Options:
+
+Full Color
+
+Root Touch-Up
+
+Highlights
+
+Color Correction
+
+→ If they select “Balayage”
+Question:
+“Which balayage styles do you offer?”
+Options:
+
+Classic
+
+Babylights
+
+Reverse
+
+→ If they select “Hair Straightening / Blowout”
+Question:
+“What smoothing treatments do you provide?”
+Options:
+
+Brazilian Straightening
+
+Keratin Straightening
+
+Blowout
+
+→ If they select “Kids Hairstyles”
+Question:
+“Do you offer kids styles with or without extensions?”
+Options:
+
+With Extensions
+
+Without Extensions
+
+→ If they select “Special Occasion Styling”
+Question:
+“Which event styles do you offer?”
+Options:
+
+Prom Hairstyles
+
+Wedding Hairstyles
+
+Eccentric Hairstyles
+

@@ -1,0 +1,3595 @@
+/* In a Rush / Bantu Knots */
+
+position: relative;
+width: 1440px;
+height: 1628px;
+
+background: #FFFFFF;
+
+
+/* Rectangle 2 */
+
+position: absolute;
+width: 1440px;
+height: 142px;
+left: 0px;
+top: 0px;
+
+background: rgba(255, 99, 233, 0.2);
+
+
+/* Frame 35 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 280px;
+
+position: absolute;
+width: 1200px;
+height: 49px;
+left: 120px;
+top: 42px;
+
+
+
+/* Frame 3 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 42px;
+
+margin: 0 auto;
+width: 427px;
+height: 48px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* logo */
+
+width: 103px;
+height: 48px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 83.89%;
+right: 0%;
+top: 46.61%;
+bottom: 31.71%;
+
+background: linear-gradient(191.82deg, #EEE1CD -38.78%, #E452E1 110.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 38.71%;
+right: 52.02%;
+top: 20.89%;
+bottom: 73.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.14%;
+right: 55.97%;
+top: 16.24%;
+bottom: 77.2%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 31.6%;
+right: 60.41%;
+top: 12.61%;
+bottom: 80.17%;
+
+background: linear-gradient(90deg, #EEE1CD 3.81%, #E452E1 99.81%);
+
+
+/* Vector */
+
+position: absolute;
+left: 28.54%;
+right: 64.4%;
+top: 9.8%;
+bottom: 82.61%;
+
+background: linear-gradient(90deg, #EEE1CD 3.87%, #E452E1 99.97%);
+
+
+/* Vector */
+
+position: absolute;
+left: 24.09%;
+right: 69.09%;
+top: 8.94%;
+bottom: 82.85%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 24.74%;
+right: 66.62%;
+top: 0%;
+bottom: 90.59%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.11%);
+
+
+/* Vector */
+
+position: absolute;
+left: 30.89%;
+right: 62.09%;
+top: 0.19%;
+bottom: 87.89%;
+
+background: linear-gradient(90deg, #EEE1CD 4.16%, #E452E1 100.15%);
+
+
+/* Vector */
+
+position: absolute;
+left: 36.99%;
+right: 58.02%;
+top: 2.15%;
+bottom: 83.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4.11%, #E452E1 100.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.05%;
+right: 54.83%;
+top: 5.24%;
+bottom: 80.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.02%;
+right: 51.24%;
+top: 10.76%;
+bottom: 74.73%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 20.09%;
+right: 73.5%;
+top: 7.22%;
+bottom: 78.06%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.98%;
+right: 78.57%;
+top: 10.43%;
+bottom: 72.63%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.76%;
+right: 82.75%;
+top: 16.04%;
+bottom: 67.36%;
+
+background: linear-gradient(90deg, #EEE1CD 3.77%, #E452E1 99.73%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.87%;
+right: 86.23%;
+top: 21.48%;
+bottom: 62.91%;
+
+background: linear-gradient(90deg, #EEE1CD 4.17%, #E452E1 100.4%);
+
+
+/* Vector */
+
+position: absolute;
+left: 8.19%;
+right: 89.09%;
+top: 29.3%;
+bottom: 54.84%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 100.12%);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.56%;
+right: 88.84%;
+top: 23.28%;
+bottom: 64.81%;
+
+background: linear-gradient(90deg, #EEE1CD 3.7%, #E452E1 99.82%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.39%;
+right: 85.56%;
+top: 15.02%;
+bottom: 75.72%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.99%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.76%;
+right: 81.07%;
+top: 8.88%;
+bottom: 85.1%;
+
+background: linear-gradient(90deg, #EEE1CD 3.77%, #E452E1 99.77%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.11%;
+right: 78.45%;
+top: 4.03%;
+bottom: 89.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.54%;
+right: 74.06%;
+top: 0.42%;
+bottom: 92.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4.18%, #E452E1 100.08%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.3%;
+right: 90.4%;
+top: 36.64%;
+bottom: 44.41%;
+
+background: linear-gradient(90deg, #EEE1CD 3.96%, #E452E1 99.71%);
+
+
+/* Vector */
+
+position: absolute;
+left: 5.07%;
+right: 90.91%;
+top: 45.86%;
+bottom: 36.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.02%, #E452E1 100.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.58%;
+right: 90.96%;
+top: 56.37%;
+bottom: 28.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.17%, #E452E1 100.16%);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.65%;
+right: 90.76%;
+top: 66.26%;
+bottom: 20.64%;
+
+background: linear-gradient(90deg, #EEE1CD 4.32%, #E452E1 100.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 7.57%;
+right: 85.41%;
+top: 79.23%;
+bottom: 13.63%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.95%;
+right: 89.04%;
+top: 82.85%;
+bottom: 3.09%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.81%);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.27%;
+right: 93.33%;
+top: 75.28%;
+bottom: 11%;
+
+background: linear-gradient(90deg, #EEE1CD 4.07%, #E452E1 99.94%);
+
+
+/* Vector */
+
+position: absolute;
+left: 1.24%;
+right: 95.74%;
+top: 62.3%;
+bottom: 21.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4.44%, #E452E1 100.19%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0.29%;
+right: 95.35%;
+top: 52.33%;
+bottom: 32.1%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.99%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 95.5%;
+top: 45.08%;
+bottom: 41.61%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 1.33%;
+right: 93.54%;
+top: 35.02%;
+bottom: 53.15%;
+
+background: linear-gradient(90deg, #EEE1CD 4.46%, #E452E1 100.25%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.92%;
+right: 82.47%;
+top: 85.05%;
+bottom: 10.26%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.53%;
+right: 79.58%;
+top: 85.42%;
+bottom: 8.35%;
+
+background: linear-gradient(90deg, #EEE1CD 4.2%, #E452E1 100.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.01%;
+right: 76.92%;
+top: 85.83%;
+bottom: 7.33%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 22.16%;
+right: 73.54%;
+top: 84.22%;
+bottom: 8.75%;
+
+background: linear-gradient(90deg, #EEE1CD 3.78%, #E452E1 99.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 22.88%;
+right: 70.54%;
+top: 92.7%;
+bottom: 2.1%;
+
+background: linear-gradient(90deg, #EEE1CD 4.15%, #E452E1 100.15%);
+
+
+/* Vector */
+
+position: absolute;
+left: 25.98%;
+right: 67.67%;
+top: 88.95%;
+bottom: 5.04%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.44%;
+right: 74.75%;
+top: 93.07%;
+bottom: 0.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.23%, #E452E1 100.23%);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.33%;
+right: 78.99%;
+top: 92.27%;
+bottom: 0%;
+
+background: linear-gradient(90deg, #EEE1CD 4.16%, #E452E1 100.2%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.07%;
+right: 82.03%;
+top: 91.8%;
+bottom: 0.38%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 11.15%;
+right: 85.24%;
+top: 89.78%;
+bottom: 1.77%;
+
+background: linear-gradient(90deg, #EEE1CD 3.81%, #E452E1 99.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 28.93%;
+right: 63.52%;
+top: 87.07%;
+bottom: 6.06%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33%;
+right: 59.45%;
+top: 85.84%;
+bottom: 7.3%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.76%;
+right: 55.99%;
+top: 85.45%;
+bottom: 9.17%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.94%;
+right: 52.28%;
+top: 84.04%;
+bottom: 10.61%;
+
+background: linear-gradient(90deg, #EEE1CD 4.21%, #E452E1 100.53%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.69%;
+right: 48.54%;
+top: 82.1%;
+bottom: 12.54%;
+
+background: linear-gradient(90deg, #EEE1CD 4.01%, #E452E1 100.33%);
+
+
+/* Vector */
+
+position: absolute;
+left: 49.84%;
+right: 44.52%;
+top: 81.42%;
+bottom: 12.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 53.62%;
+right: 41.29%;
+top: 80.96%;
+bottom: 13.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4.32%, #E452E1 99.92%);
+
+
+/* Vector */
+
+position: absolute;
+left: 57.22%;
+right: 38.35%;
+top: 80.99%;
+bottom: 14.82%;
+
+background: linear-gradient(90deg, #EEE1CD 4.08%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.64%;
+right: 35.75%;
+top: 81.05%;
+bottom: 15.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4.42%, #E452E1 100.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.32%;
+right: 54.14%;
+top: 77.66%;
+bottom: 16.25%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 36.46%;
+right: 58%;
+top: 78.37%;
+bottom: 15.55%;
+
+background: linear-gradient(90deg, #EEE1CD 4.15%, #E452E1 100.34%);
+
+
+/* Vector */
+
+position: absolute;
+left: 31.6%;
+right: 62.85%;
+top: 79.65%;
+bottom: 14.28%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 26.36%;
+right: 68.09%;
+top: 81.08%;
+bottom: 12.83%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.19%;
+right: 49.09%;
+top: 75.95%;
+bottom: 18.46%;
+
+background: linear-gradient(90deg, #EEE1CD 4.01%, #E452E1 100.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 49.59%;
+right: 44.9%;
+top: 74.49%;
+bottom: 19.29%;
+
+background: linear-gradient(90deg, #EEE1CD 4.21%, #E452E1 100.35%);
+
+
+/* Vector */
+
+position: absolute;
+left: 53.39%;
+right: 41.64%;
+top: 75%;
+bottom: 19.4%;
+
+background: linear-gradient(90deg, #EEE1CD 4.27%, #E452E1 100.27%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.99%;
+right: 38.65%;
+top: 75.61%;
+bottom: 19.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.43%;
+right: 36.03%;
+top: 75.97%;
+bottom: 20.54%;
+
+background: linear-gradient(90deg, #EEE1CD 3.59%, #E452E1 100.22%);
+
+
+/* Vector */
+
+position: absolute;
+left: 62.74%;
+right: 33.72%;
+top: 77.58%;
+bottom: 18.95%;
+
+background: linear-gradient(90deg, #EEE1CD 3.32%, #E452E1 99.95%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.2%;
+right: 31.21%;
+top: 82.49%;
+bottom: 9.52%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.02%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.81%;
+right: 28.77%;
+top: 81.11%;
+bottom: 15.76%;
+
+background: linear-gradient(90deg, #EEE1CD 4.44%, #E452E1 100.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.92%;
+right: 33.28%;
+top: 79.42%;
+bottom: 14.83%;
+
+background: linear-gradient(90deg, #EEE1CD 3.73%, #E452E1 100.21%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.36%;
+right: 12.3%;
+top: 20.03%;
+bottom: 21.06%;
+
+background: linear-gradient(210.47deg, #EEE1CD -0.47%, #E452E1 91.18%);
+
+
+/* Frame 1 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 32px;
+
+width: 282px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* hairstyle inspiration */
+
+width: 144px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157874 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 6px;
+
+width: 106px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Resources */
+
+width: 76px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* system-uicons:chevron-down */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 30.95%;
+right: 30.95%;
+top: 40.47%;
+bottom: 40.48%;
+
+border: 1.14286px solid #000000;
+
+
+/* Frame 4 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+margin: 0 auto;
+width: 439px;
+height: 49px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Sign up */
+
+width: 59px;
+height: 18px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 2 */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 14px 16px;
+gap: 10px;
+
+width: 76px;
+height: 47px;
+
+background: rgba(255, 255, 255, 0.6);
+/* pinkColor */
+border: 1px solid #FF63E9;
+border-radius: 35px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Log in */
+
+width: 44px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+
+/* pinkColor */
+color: #FF63E9;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 3 */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 14px 16px;
+gap: 10px;
+
+width: 259px;
+height: 47px;
+
+background: rgba(255, 255, 255, 0.6);
+/* pinkColor */
+border: 1px solid #FF63E9;
+border-radius: 35px;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Become a TressMee beauty Pro */
+
+width: 227px;
+height: 19px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 19px;
+/* identical to box height */
+display: flex;
+align-items: center;
+
+/* pinkColor */
+color: #FF63E9;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 3 */
+
+position: absolute;
+width: 1200px;
+height: 581px;
+left: 120px;
+top: 209px;
+
+/* whiteColor */
+background: #FFFFFF;
+box-shadow: 0px 0px 25px 5px rgba(0, 0, 0, 0.05);
+border-radius: 12px;
+
+
+/* SearchforStylist-btn */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 1156px;
+height: 68px;
+left: 142px;
+top: 700px;
+
+background: rgba(255, 99, 233, 0.1);
+border: 1px solid #FF63E9;
+border-radius: 12px;
+
+
+/* Frame 23 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 262px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Find Your Beauty Pro */
+
+margin: 0 auto;
+width: 225px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+
+color: #E452E1;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* si:arrow-left-fill */
+
+margin: 0 auto;
+width: 32px;
+height: 32px;
+
+transform: rotate(180deg);
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 29.22%;
+bottom: 29.22%;
+
+background: #E452E1;
+transform: rotate(180deg);
+
+
+/* Frame 34 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 358px;
+height: 390px;
+left: calc(50% - 358px/2);
+top: 228px;
+
+
+
+/* image 147 */
+
+width: 358px;
+height: 342px;
+
+background: url(image.png);
+border-radius: 8px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Bantu Knots */
+
+width: 358px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Our stylists will bring your style to life, knot by knot */
+
+position: absolute;
+width: 405px;
+height: 21px;
+left: calc(50% - 405px/2 + 0.5px);
+top: 631px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+/* identical to box height */
+display: flex;
+align-items: center;
+
+color: #000000;
+
+
+
+/* Footer */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 32px 0px 30px;
+gap: 32px;
+
+position: absolute;
+width: 1440px;
+height: 420px;
+left: 0px;
+bottom: 0px;
+
+background: rgba(255, 99, 233, 0.2);
+
+
+/* Container */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px 32px;
+gap: 48px;
+
+width: 1280px;
+max-width: 1280px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Content */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+gap: 32px;
+
+width: 1216px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Logo and links */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 32px;
+
+width: 1216px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 1;
+
+
+/* Footer links */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 32px;
+
+width: 1216px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 1261157871 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 99px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* _Footer link */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 77px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Buttons/Button */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 77px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 77px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 18px;
+line-height: 24px;
+/* identical to box height, or 133% */
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157882 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+width: 99px;
+height: 96px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157872 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 99px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* _Footer link */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 65px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Buttons/Button */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 65px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 65px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 18px;
+line-height: 24px;
+/* identical to box height, or 133% */
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157883 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+width: 99px;
+height: 96px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157873 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 136px;
+height: 142px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* _Footer link */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 45px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Buttons/Button */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 45px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 45px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 18px;
+line-height: 24px;
+/* identical to box height, or 133% */
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* placeholder
+
+<p>placeholder, circle</p>
+*/
+
+display: none;
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157884 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+width: 136px;
+height: 96px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 120px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 99px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 136px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Container */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 32px;
+gap: 32px;
+
+width: 1280px;
+max-width: 1280px;
+height: 184px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Content */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 32px 0px 0px;
+gap: 32px;
+
+width: 1216px;
+height: 120px;
+
+border-top: 1px solid rgba(42, 42, 42, 0.2);
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 1261157881 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+margin: 0 auto;
+width: 307px;
+height: 120px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* logo */
+
+width: 103px;
+height: 48px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 83.89%;
+right: 0%;
+top: 46.61%;
+bottom: 31.71%;
+
+background: linear-gradient(191.82deg, #EEE1CD -38.78%, #E452E1 110.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 38.71%;
+right: 52.02%;
+top: 20.89%;
+bottom: 73.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.14%;
+right: 55.97%;
+top: 16.24%;
+bottom: 77.2%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 31.6%;
+right: 60.41%;
+top: 12.61%;
+bottom: 80.17%;
+
+background: linear-gradient(90deg, #EEE1CD 3.81%, #E452E1 99.81%);
+
+
+/* Vector */
+
+position: absolute;
+left: 28.54%;
+right: 64.4%;
+top: 9.8%;
+bottom: 82.61%;
+
+background: linear-gradient(90deg, #EEE1CD 3.87%, #E452E1 99.97%);
+
+
+/* Vector */
+
+position: absolute;
+left: 24.09%;
+right: 69.09%;
+top: 8.94%;
+bottom: 82.85%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 24.74%;
+right: 66.62%;
+top: 0%;
+bottom: 90.59%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.11%);
+
+
+/* Vector */
+
+position: absolute;
+left: 30.89%;
+right: 62.09%;
+top: 0.19%;
+bottom: 87.89%;
+
+background: linear-gradient(90deg, #EEE1CD 4.16%, #E452E1 100.15%);
+
+
+/* Vector */
+
+position: absolute;
+left: 36.99%;
+right: 58.02%;
+top: 2.15%;
+bottom: 83.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4.11%, #E452E1 100.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.05%;
+right: 54.83%;
+top: 5.24%;
+bottom: 80.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.02%;
+right: 51.24%;
+top: 10.76%;
+bottom: 74.73%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 20.09%;
+right: 73.5%;
+top: 7.22%;
+bottom: 78.06%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.98%;
+right: 78.57%;
+top: 10.43%;
+bottom: 72.63%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.76%;
+right: 82.75%;
+top: 16.04%;
+bottom: 67.36%;
+
+background: linear-gradient(90deg, #EEE1CD 3.77%, #E452E1 99.73%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.87%;
+right: 86.23%;
+top: 21.48%;
+bottom: 62.91%;
+
+background: linear-gradient(90deg, #EEE1CD 4.17%, #E452E1 100.4%);
+
+
+/* Vector */
+
+position: absolute;
+left: 8.19%;
+right: 89.09%;
+top: 29.3%;
+bottom: 54.84%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 100.12%);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.56%;
+right: 88.84%;
+top: 23.28%;
+bottom: 64.81%;
+
+background: linear-gradient(90deg, #EEE1CD 3.7%, #E452E1 99.82%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.39%;
+right: 85.56%;
+top: 15.02%;
+bottom: 75.72%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.99%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.76%;
+right: 81.07%;
+top: 8.88%;
+bottom: 85.1%;
+
+background: linear-gradient(90deg, #EEE1CD 3.77%, #E452E1 99.77%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.11%;
+right: 78.45%;
+top: 4.03%;
+bottom: 89.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.54%;
+right: 74.06%;
+top: 0.42%;
+bottom: 92.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4.18%, #E452E1 100.08%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.3%;
+right: 90.4%;
+top: 36.64%;
+bottom: 44.41%;
+
+background: linear-gradient(90deg, #EEE1CD 3.96%, #E452E1 99.71%);
+
+
+/* Vector */
+
+position: absolute;
+left: 5.07%;
+right: 90.91%;
+top: 45.86%;
+bottom: 36.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.02%, #E452E1 100.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.58%;
+right: 90.96%;
+top: 56.37%;
+bottom: 28.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.17%, #E452E1 100.16%);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.65%;
+right: 90.76%;
+top: 66.26%;
+bottom: 20.64%;
+
+background: linear-gradient(90deg, #EEE1CD 4.32%, #E452E1 100.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 7.57%;
+right: 85.41%;
+top: 79.23%;
+bottom: 13.63%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 6.95%;
+right: 89.04%;
+top: 82.85%;
+bottom: 3.09%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 99.81%);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.27%;
+right: 93.33%;
+top: 75.28%;
+bottom: 11%;
+
+background: linear-gradient(90deg, #EEE1CD 4.07%, #E452E1 99.94%);
+
+
+/* Vector */
+
+position: absolute;
+left: 1.24%;
+right: 95.74%;
+top: 62.3%;
+bottom: 21.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4.44%, #E452E1 100.19%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0.29%;
+right: 95.35%;
+top: 52.33%;
+bottom: 32.1%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.99%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 95.5%;
+top: 45.08%;
+bottom: 41.61%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 1.33%;
+right: 93.54%;
+top: 35.02%;
+bottom: 53.15%;
+
+background: linear-gradient(90deg, #EEE1CD 4.46%, #E452E1 100.25%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.92%;
+right: 82.47%;
+top: 85.05%;
+bottom: 10.26%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.53%;
+right: 79.58%;
+top: 85.42%;
+bottom: 8.35%;
+
+background: linear-gradient(90deg, #EEE1CD 4.2%, #E452E1 100.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.01%;
+right: 76.92%;
+top: 85.83%;
+bottom: 7.33%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 22.16%;
+right: 73.54%;
+top: 84.22%;
+bottom: 8.75%;
+
+background: linear-gradient(90deg, #EEE1CD 3.78%, #E452E1 99.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 22.88%;
+right: 70.54%;
+top: 92.7%;
+bottom: 2.1%;
+
+background: linear-gradient(90deg, #EEE1CD 4.15%, #E452E1 100.15%);
+
+
+/* Vector */
+
+position: absolute;
+left: 25.98%;
+right: 67.67%;
+top: 88.95%;
+bottom: 5.04%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.44%;
+right: 74.75%;
+top: 93.07%;
+bottom: 0.22%;
+
+background: linear-gradient(90deg, #EEE1CD 4.23%, #E452E1 100.23%);
+
+
+/* Vector */
+
+position: absolute;
+left: 16.33%;
+right: 78.99%;
+top: 92.27%;
+bottom: 0%;
+
+background: linear-gradient(90deg, #EEE1CD 4.16%, #E452E1 100.2%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.07%;
+right: 82.03%;
+top: 91.8%;
+bottom: 0.38%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 11.15%;
+right: 85.24%;
+top: 89.78%;
+bottom: 1.77%;
+
+background: linear-gradient(90deg, #EEE1CD 3.81%, #E452E1 99.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 28.93%;
+right: 63.52%;
+top: 87.07%;
+bottom: 6.06%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33%;
+right: 59.45%;
+top: 85.84%;
+bottom: 7.3%;
+
+background: linear-gradient(90deg, #EEE1CD 3.99%, #E452E1 99.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.76%;
+right: 55.99%;
+top: 85.45%;
+bottom: 9.17%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.94%;
+right: 52.28%;
+top: 84.04%;
+bottom: 10.61%;
+
+background: linear-gradient(90deg, #EEE1CD 4.21%, #E452E1 100.53%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.69%;
+right: 48.54%;
+top: 82.1%;
+bottom: 12.54%;
+
+background: linear-gradient(90deg, #EEE1CD 4.01%, #E452E1 100.33%);
+
+
+/* Vector */
+
+position: absolute;
+left: 49.84%;
+right: 44.52%;
+top: 81.42%;
+bottom: 12.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 53.62%;
+right: 41.29%;
+top: 80.96%;
+bottom: 13.67%;
+
+background: linear-gradient(90deg, #EEE1CD 4.32%, #E452E1 99.92%);
+
+
+/* Vector */
+
+position: absolute;
+left: 57.22%;
+right: 38.35%;
+top: 80.99%;
+bottom: 14.82%;
+
+background: linear-gradient(90deg, #EEE1CD 4.08%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.64%;
+right: 35.75%;
+top: 81.05%;
+bottom: 15.65%;
+
+background: linear-gradient(90deg, #EEE1CD 4.42%, #E452E1 100.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.32%;
+right: 54.14%;
+top: 77.66%;
+bottom: 16.25%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 36.46%;
+right: 58%;
+top: 78.37%;
+bottom: 15.55%;
+
+background: linear-gradient(90deg, #EEE1CD 4.15%, #E452E1 100.34%);
+
+
+/* Vector */
+
+position: absolute;
+left: 31.6%;
+right: 62.85%;
+top: 79.65%;
+bottom: 14.28%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 26.36%;
+right: 68.09%;
+top: 81.08%;
+bottom: 12.83%;
+
+background: linear-gradient(90deg, #EEE1CD 4.28%, #E452E1 100.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.19%;
+right: 49.09%;
+top: 75.95%;
+bottom: 18.46%;
+
+background: linear-gradient(90deg, #EEE1CD 4.01%, #E452E1 100.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 49.59%;
+right: 44.9%;
+top: 74.49%;
+bottom: 19.29%;
+
+background: linear-gradient(90deg, #EEE1CD 4.21%, #E452E1 100.35%);
+
+
+/* Vector */
+
+position: absolute;
+left: 53.39%;
+right: 41.64%;
+top: 75%;
+bottom: 19.4%;
+
+background: linear-gradient(90deg, #EEE1CD 4.27%, #E452E1 100.27%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.99%;
+right: 38.65%;
+top: 75.61%;
+bottom: 19.94%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.43%;
+right: 36.03%;
+top: 75.97%;
+bottom: 20.54%;
+
+background: linear-gradient(90deg, #EEE1CD 3.59%, #E452E1 100.22%);
+
+
+/* Vector */
+
+position: absolute;
+left: 62.74%;
+right: 33.72%;
+top: 77.58%;
+bottom: 18.95%;
+
+background: linear-gradient(90deg, #EEE1CD 3.32%, #E452E1 99.95%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.2%;
+right: 31.21%;
+top: 82.49%;
+bottom: 9.52%;
+
+background: linear-gradient(90deg, #EEE1CD 4%, #E452E1 100.02%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.81%;
+right: 28.77%;
+top: 81.11%;
+bottom: 15.76%;
+
+background: linear-gradient(90deg, #EEE1CD 4.44%, #E452E1 100.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.92%;
+right: 33.28%;
+top: 79.42%;
+bottom: 14.83%;
+
+background: linear-gradient(90deg, #EEE1CD 3.73%, #E452E1 100.21%);
+
+
+/* Vector */
+
+position: absolute;
+left: 10.36%;
+right: 12.3%;
+top: 20.03%;
+bottom: 21.06%;
+
+background: linear-gradient(210.47deg, #EEE1CD -0.47%, #E452E1 91.18%);
+
+
+/* Footer text */
+
+width: 307px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Footer text */
+
+width: 267px;
+height: 24px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Social icons */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 24px;
+
+margin: 0 auto;
+width: 256px;
+height: 66px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* fa:youtube */
+
+width: 32px;
+height: 37px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 1.77%;
+right: 1.77%;
+top: 0%;
+bottom: 0%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* lineicons:tiktok-alt */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+height: 28px;
+left: 6.25%;
+right: 6.25%;
+top: calc(50% - 28px/2);
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* uiw:linkedin */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #000000;
+
+
+/* raphael:facebook */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 7.6%;
+right: 7.6%;
+top: 7.6%;
+bottom: 7.6%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* ph:instagram-logo-fill */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* Frame 1261157720 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 32px;
+
+position: absolute;
+width: 1200px;
+height: 294px;
+left: 120px;
+top: 852px;
+
+
+
+/* Why Book on TressMee? */
+
+width: 1200px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 31 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 24px;
+gap: 20px;
+
+width: 1200px;
+height: 224px;
+
+background: rgba(217, 217, 217, 0.1);
+border-radius: 14px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 1261157724 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+width: 1152px;
+height: 176px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 27 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 260px;
+height: 176px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 1261157715 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+width: 62px;
+height: 62px;
+
+background: rgba(255, 99, 233, 0.2);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* fluent:payment-24-regular */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 20.83%;
+
+background: #E452E1;
+
+
+/* Frame 1261157723 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 260px;
+height: 92px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Secure Booking */
+
+width: 170px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Pay easily by card or in cash */
+
+width: 180px;
+height: 52px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 32 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 260px;
+height: 176px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 1261157715 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+width: 62px;
+height: 62px;
+
+background: rgba(255, 99, 233, 0.2);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* healthicons:home-outline */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group */
+
+position: absolute;
+left: 8.33%;
+right: 11.73%;
+top: 20.83%;
+bottom: 20.83%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 11.73%;
+right: 11.73%;
+top: 20.83%;
+bottom: 35.42%;
+
+background: #E452E1;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 12.5%;
+top: 29.17%;
+bottom: 20.83%;
+
+background: #E452E1;
+
+
+/* Frame 1261157723 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 260px;
+height: 92px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* At-Home Service */
+
+width: 185px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Your stylist comes to you */
+
+width: 186px;
+height: 52px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 33 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 260px;
+height: 176px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Frame 1261157715 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+width: 62px;
+height: 62px;
+
+background: rgba(255, 99, 233, 0.2);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* mingcute:location-line */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Group */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.33%;
+bottom: 0.77%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 50.32%;
+right: 46.2%;
+top: 96.44%;
+bottom: 0.77%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.33%;
+bottom: 7.64%;
+
+background: #E452E1;
+
+
+/* Frame 1261157723 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 260px;
+height: 92px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Local Stylist */
+
+width: 133px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* See those near you instantly */
+
+width: 192px;
+height: 52px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 34 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+margin: 0 auto;
+width: 260px;
+height: 176px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Frame 1261157715 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+width: 62px;
+height: 62px;
+
+background: rgba(255, 99, 233, 0.2);
+border-radius: 12px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* bx:calendar */
+
+width: 32px;
+height: 32px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 29.17%;
+right: 29.17%;
+top: 45.83%;
+bottom: 29.17%;
+
+background: #E452E1;
+
+
+/* Vector */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #E452E1;
+
+
+/* Frame 1261157723 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+width: 260px;
+height: 92px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Flexible Schedule */
+
+width: 190px;
+height: 28px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 24px;
+line-height: 28px;
+display: flex;
+align-items: center;
+text-align: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Choose the time that fits your day */
+
+width: 210px;
+height: 52px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-align: center;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 30 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 22px;
+
+display: none;
+width: 726px;
+height: 48px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* proicons:chat */
+
+width: 48px;
+height: 48px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 11.45%;
+right: 11.47%;
+top: 11.46%;
+bottom: 11.46%;
+
+border: 3px solid #000000;
+
+
+/* Message Your stylist - ask questions before booking */
+
+width: 654px;
+height: 33px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 28px;
+line-height: 33px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+color: rgba(42, 42, 42, 0.8);
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;

@@ -1,0 +1,805 @@
+/* protective Hairsyles */
+
+position: absolute;
+width: 1200px;
+height: 961px;
+left: calc(50% - 1200px/2);
+top: 209px;
+
+
+
+/* Rectangle 3 */
+
+position: absolute;
+width: 1200px;
+height: 961px;
+left: 120px;
+top: 209px;
+
+/* whiteColor */
+background: #FFFFFF;
+box-shadow: 0px 0px 25px 5px rgba(0, 0, 0, 0.05);
+border-radius: 12px;
+
+
+/* Frame 20 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 17px;
+
+position: absolute;
+width: 1156px;
+height: 417px;
+left: 142px;
+top: 231px;
+
+
+
+/* pick your style */
+
+width: 217px;
+height: 38px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 22 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+width: 1156px;
+height: 362px;
+overflow-x: scroll;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 0px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border: 3px solid #FF63E9;
+border-radius: 12px;
+
+
+/* image 70 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 4px;
+top: 3.68px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 12px;
+top: 273px;
+
+
+
+/* Bob braids */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 600;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 291.67px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 71 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 296px;
+top: 3.68px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 303.67px;
+top: 273px;
+
+
+
+/* Short */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 583.33px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 81 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 587px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 595.33px;
+top: 273px;
+
+
+
+/* Mid-Length */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+margin: 0 auto;
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 875px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 74 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 879px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 887px;
+top: 273px;
+
+
+
+/* Long */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame 23 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+width: 1156px;
+height: 362px;
+overflow-x: scroll;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 0px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* Screenshot 2025-05-13 at 12.59.04 AM 1 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 4px;
+top: 4px;
+
+background: url(Screenshot 2025-05-13 at 12.59.04 AM.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 12px;
+top: 273px;
+
+
+
+/* French curl braids */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 297px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* image 95 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 301px;
+top: 4px;
+
+background: url(image.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 309px;
+top: 273px;
+
+
+
+/* fringe braids */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+text-transform: capitalize;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Hairstyles */
+
+width: 281px;
+height: 362px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Rectangle 4 */
+
+position: absolute;
+width: 281px;
+height: 362px;
+left: 594px;
+top: 0px;
+
+/* greyColor */
+background: #F5F5F5;
+border-radius: 12px;
+
+
+/* Screenshot 2025-05-12 at 6.08.24 PM 1 */
+
+position: absolute;
+width: 273px;
+height: 261px;
+left: 598px;
+top: 4px;
+
+background: url(Screenshot 2025-05-12 at 6.08.24 PM.png);
+border-radius: 8px;
+
+
+/* Frame 18 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 2px;
+
+position: absolute;
+width: 257px;
+height: 68px;
+left: 606px;
+top: 273px;
+
+
+
+/* Braids Takedown */
+
+width: 257px;
+height: 41px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 700;
+font-size: 22px;
+line-height: 26px;
+display: flex;
+align-items: center;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Starting at 50 CAD */
+
+width: 257px;
+height: 25px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 21px;
+display: flex;
+align-items: center;
+
+/* purpleColor */
+color: #A347DD;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;

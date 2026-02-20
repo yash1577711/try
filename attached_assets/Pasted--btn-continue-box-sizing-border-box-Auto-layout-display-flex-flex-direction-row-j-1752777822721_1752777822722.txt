@@ -1,0 +1,190 @@
+/* btn-continue */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px 16px;
+gap: 10px;
+
+position: absolute;
+width: 620px;
+height: 78px;
+left: calc(50% - 620px/2);
+top: 1064px;
+
+background: rgba(217, 217, 217, 0.15);
+border-radius: 14px;
+
+
+/* Frame 44 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+margin: 0 auto;
+width: 255px;
+height: 18px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* ai-magic */
+
+width: 18px;
+height: 18px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* elements */
+
+position: absolute;
+width: 14.62px;
+height: 14.62px;
+left: 1.69px;
+top: 1.69px;
+
+transform: matrix(1, 0, 0, -1, 0, 0);
+
+
+/* Star 25 (Stroke) */
+
+position: absolute;
+left: 9.38%;
+right: 26.04%;
+top: 26.04%;
+bottom: 9.38%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* Star 27 (Stroke) */
+
+position: absolute;
+left: 59.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 59.38%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* Message... */
+
+width: 229px;
+height: 16px;
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 145%;
+/* or 20px */
+display: flex;
+align-items: center;
+
+color: #021D14;
+
+opacity: 0.6;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 45 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 0px;
+gap: 76px;
+
+margin: 0 auto;
+width: 64px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* solar:camera-bold */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 12.5%;
+bottom: 12.5%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;
+
+
+/* sent */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* elements */
+
+position: absolute;
+width: 20.5px;
+height: 20.5px;
+left: 1.75px;
+top: 1.75px;
+
+
+
+/* Subtract */
+
+position: absolute;
+left: 7.29%;
+right: 7.29%;
+top: 7.29%;
+bottom: 7.29%;
+
+/* blackColor */
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #2A2A2A;

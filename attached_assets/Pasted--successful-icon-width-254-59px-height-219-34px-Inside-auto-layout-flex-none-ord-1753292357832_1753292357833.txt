@@ -1,0 +1,235 @@
+/* successful_icon */
+
+width: 254.59px;
+height: 219.34px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 297 */
+
+position: absolute;
+width: 162px;
+height: 30px;
+left: 349.7px;
+top: 9.02px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 299 */
+
+position: absolute;
+width: 144px;
+height: 30px;
+left: 418.7px;
+top: 122.2px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 300 */
+
+position: absolute;
+width: 40px;
+height: 30px;
+left: 543.7px;
+top: 25.87px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* Rectangle 298 */
+
+position: absolute;
+width: 200px;
+height: 30px;
+left: 365.7px;
+top: 49.13px;
+
+background: rgba(255, 99, 233, 0.4);
+border-radius: 45px;
+transform: rotate(-29.56deg);
+
+
+/* top */
+
+position: absolute;
+width: 246px;
+height: 188px;
+left: calc(50% - 246px/2 - 4.3px);
+top: 0px;
+
+
+
+/* dots */
+
+position: absolute;
+width: 226.41px;
+height: 188px;
+left: calc(50% - 226.41px/2 - 14.09px);
+top: 0px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 36.97%;
+right: 60.79%;
+top: 4.52%;
+bottom: 90.67%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 59.75%;
+right: 39.37%;
+top: 1.26%;
+bottom: 96.84%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+opacity: 0.6;
+
+
+/* Vector */
+
+position: absolute;
+left: 51.32%;
+right: 47.8%;
+top: 14.71%;
+bottom: 83.4%;
+
+background: #808080;
+
+
+/* Group */
+
+position: absolute;
+left: 38.69%;
+right: 60.43%;
+top: 41.19%;
+bottom: 56.91%;
+
+opacity: 0.4;
+
+
+/* Vector */
+
+position: absolute;
+left: 38.69%;
+right: 60.43%;
+top: 41.19%;
+bottom: 56.91%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Group */
+
+position: absolute;
+left: 36.34%;
+right: 48.9%;
+top: 0%;
+bottom: 66.15%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 50.22%;
+right: 48.9%;
+top: 31.96%;
+bottom: 66.15%;
+
+background: #000000;
+
+
+/* Vector */
+
+position: absolute;
+left: 36.34%;
+right: 62.78%;
+top: 23.6%;
+bottom: 74.51%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 43.71%;
+right: 55.41%;
+top: 0%;
+bottom: 98.11%;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+
+
+/* Frame 1261157622 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 10px;
+
+position: absolute;
+width: 138.95px;
+height: 139.87px;
+left: 388.2px;
+top: 41.69px;
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);
+border-radius: 70px;
+
+
+/* charm:tick */
+
+width: 64px;
+height: 64px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 17.19%;
+right: 17.19%;
+top: 29.69%;
+bottom: 23.44%;
+
+border: 8px solid #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+height: 17.92px;
+left: 60.81%;
+right: 37.26%;
+top: calc(50% - 17.92px/2 - 96.55px);
+
+background: linear-gradient(153.76deg, #E452E1 9.43%, #FF78EC 92.69%);

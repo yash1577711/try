@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    
+    <!-- Resource Hints for Performance Optimization -->
+    <!-- Preconnect to critical third-party domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://maps.googleapis.com" />
+    <link rel="preconnect" href="https://js.stripe.com" />
+    <link rel="preconnect" href="https://m.stripe.network" />
+    <link rel="preconnect" href="https://pub-578746ac665d4b0fa9687c905abf2de1.r2.dev" />
+    <link rel="preconnect" href="https://tressme-backend-shwh.onrender.com" />
+    
+    <!-- DNS prefetch for analytics domains -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://analytics.tiktok.com" />
+    <link rel="dns-prefetch" href="https://replit.com" />
+    
+    <!-- Preload LCP hero image -->
+    <link rel="preload" as="image" href="https://pub-578746ac665d4b0fa9687c905abf2de1.r2.dev/categories/openart-image_4jzDKRDp_1752592022177_raw_1752593656366.jpg" fetchpriority="high" />
+    
+    <!-- Load Roboto font with display=swap -->
+    <!-- Google Fonts CSS will handle font loading and preloading automatically -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    
+    <!-- Google Maps API - Loaded by @react-google-maps/api useJsApiLoader hook -->
+    <!-- Removed script tag to avoid double loading -->
+    <!-- Analytics scripts moved to React useEffect to load after page load -->
+    <style>
+      /* Critical CSS for above-the-fold content */
+      /* Hero section background and layout */
+      .hero-section {
+        position: relative;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 99, 233, 0.2);
+      }
+      @media (min-width: 640px) {
+        .hero-section {
+          min-height: 500px;
+        }
+      }
+      @media (min-width: 768px) {
+        .hero-section {
+          min-height: 714px;
+        }
+      }
+      
+      /* Hero title typography */
+      .hero-title {
+        max-width: 100%;
+        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.1;
+        color: #374151;
+      }
+      
+      /* Search form container */
+      .search-form-container {
+        width: 100%;
+        max-width: 500px;
+      }
+      
+      /* Search button critical styles */
+      .search-button-critical {
+        background-color: #FF63E9;
+        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        border-radius: 8px;
+        color: white;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      @keyframes fold-out-left {
+        from { transform: rotateY(0deg); opacity: 1; }
+        to { transform: rotateY(90deg); opacity: 0; }
+      }
+      @keyframes fold-in-right {
+        from { transform: rotateY(-90deg); opacity: 0; }
+        to { transform: rotateY(0deg); opacity: 1; }
+      }
+      @keyframes fold-out-right {
+        from { transform: rotateY(0deg); opacity: 1; }
+        to { transform: rotateY(-90deg); opacity: 0; }
+      }
+      @keyframes fold-in-left {
+        from { transform: rotateY(90deg); opacity: 0; }
+        to { transform: rotateY(0deg); opacity: 1; }
+      }
+
+      .calendar-container {
+        perspective: 1000px;
+      }
+      
+      .calendar-grid {
+        transform-style: preserve-3d;
+        transform-origin: center;
+      }
+
+      .animate-fold-out-left {
+        animation: fold-out-left 0.3s ease-in-out forwards;
+        transform-origin: left center;
+      }
+      .animate-fold-in-right {
+        animation: fold-in-right 0.3s ease-in-out forwards;
+        transform-origin: right center;
+      }
+      .animate-fold-out-right {
+        animation: fold-out-right 0.3s ease-in-out forwards;
+        transform-origin: right center;
+      }
+      .animate-fold-in-left {
+        animation: fold-in-left 0.3s ease-in-out forwards;
+        transform-origin: left center;
+      }
+      /* -- NEW STYLES FOR HELP GUIDES -- */
+      .guide-nav-link.active {
+        background-color: #FDF2F8; /* tailwind pink-50 */
+        color: #DB2777; /* tailwind pink-600 */
+        font-weight: 600;
+        border-left: 3px solid #DB2777;
+      }
+      .guide-prose h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        padding-bottom: 0.75rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+       .guide-prose h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+       .guide-prose p, .guide-prose li {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #374151; /* gray-700 */
+      }
+      .guide-prose a {
+        color: #DB2777; /* pink-600 */
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .guide-prose a:hover {
+        text-decoration: underline;
+      }
+       .guide-prose ul, .guide-prose ol {
+        padding-left: 1.5rem;
+        margin-top: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+       .guide-prose li {
+        margin-bottom: 0.5rem;
+      }
+      .guide-prose ul > li::before {
+        content: "";
+        position: absolute;
+        left: -1.5rem;
+        top: 0.625rem;
+        width: 6px;
+        height: 6px;
+        background-color: #F472B6; /* pink-400 */
+        border-radius: 50%;
+      }
+
+    </style>
+    <link rel="icon" type="image/png" href="/FavIcon2.png" />
+    <link rel="shortcut icon" type="image/png" href="/FavIcon2.png" />
+    <link rel="apple-touch-icon" href="/FavIcon2.png" />
+    
+    <!-- SEO Meta Tags -->
+    <title>TressMee | Book Beauty Salon Services Across Canada</title>
+    <meta name="description" content="Book trusted beauty services across Canada with TressMee. Find salons, stylists, braids, makeup artists, and beauty pros near you." />
+    <meta name="keywords" content="beauty salon, hair stylist, nail artist, makeup artist, beauty professional, hair salon, beauty services, book beauty appointment, find stylist, beauty marketplace, hair braiding, hair extensions, wig installation, nail services, makeup services, beauty booking, professional stylist, beauty platform, hair care, nail care, beauty inspiration, hairstyle inspiration, nail art, beauty trends, beauty professionals near me, local beauty services" />
+    <meta name="author" content="TressMee" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tressmee.com/" />
+    <meta property="og:title" content="TressMee - Find Professional Beauty & Hair Stylists Near You" />
+    <meta property="og:description" content="Connect with professional beauty stylists, hair specialists, nail artists, and makeup professionals. Book appointments and discover your perfect beauty professional today." />
+    <meta property="og:image" content="https://tressmee.com/FavIcon2.png" />
+    <meta property="og:site_name" content="TressMee" />
+    <meta property="og:locale" content="en_CA" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://tressmee.com/" />
+    <meta name="twitter:title" content="TressMee - Find Professional Beauty & Hair Stylists Near You" />
+    <meta name="twitter:description" content="Connect with professional beauty stylists, hair specialists, nail artists, and makeup professionals. Book appointments and discover your perfect beauty professional today." />
+    <meta name="twitter:image" content="https://tressmee.com/FavIcon2.png" />
+    
+    <!-- Additional SEO -->
+    <meta name="theme-color" content="#DB2777" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TressMee" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://tressmee.com/" />
+    
+    <!-- Language / Region alternates (hreflang) -->
+    <link rel="alternate" hreflang="en-CA" href="https://tressmee.com/en/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://tressmee.com/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://tressmee.com/" />
+    
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TressMee",
+  "alternateName": "TressMee Beauty Marketplace",
+  "url": "https://tressmee.com/"
+}
+</script>
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TressMee",
+  "url": "https://tressmee.com",
+  "logo": "https://tressmee.com/logo.png",
+  "sameAs": [
+    "https://youtube.com/@tressmee",
+    "https://www.tiktok.com/@tressmee.com",
+    "https://www.linkedin.com/company/tressmee/",
+    "https://www.facebook.com/share/1ByN4sHcZo/",
+    "https://www.instagram.com/tressmee_inc"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2595 Park row east",
+    "addressLocality": "Montréal",
+    "postalCode": "H4B2H8",
+    "addressCountry": "CA"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-581-777-9810",
+    "contactType": "Customer Service"
+  }
+}
+</script>
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "TressMee",
+  "url": "https://tressmee.com",
+  "logo": "https://tressmee.com/logo.png",
+  "telephone": "+1-581-777-9810",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2595 Park row east",
+    "addressLocality": "Montréal",
+    "postalCode": "H4B2H8",
+    "addressCountry": "CA"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+  },
+  "sameAs": [
+    "https://youtube.com/@tressmee",
+    "https://www.tiktok.com/@tressmee.com",
+    "https://www.linkedin.com/company/tressmee/",
+    "https://www.facebook.com/share/1ByN4sHcZo/",
+    "https://www.instagram.com/tressmee_inc"
+  ]
+}
+</script>
+    
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx" defer></script>
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <!-- Defer Replit banner to load after page content -->
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,2883 @@
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { 
+  User, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Scissors, 
+  Sparkles, 
+  Hand, 
+  Eye,
+  Upload,
+  CheckCircle,
+  ArrowRight,
+  Briefcase,
+  Star,
+  Crown,
+  Check,
+  Zap,
+  Clock,
+  DollarSign,
+  Users,
+  Info,
+  CreditCard
+} from "lucide-react";
+import { SiGoogle, SiFacebook } from "react-icons/si";
+
+export default function GetStarted() {
+  const [, setLocation] = useLocation();
+  const [step, setStep] = useState(1);
+  
+
+  
+
+  const [selectedService, setSelectedService] = useState<string | null>(null);
+  const [authMethod, setAuthMethod] = useState<'google' | 'facebook' | 'manual' | null>(null);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [isFacebookLoading, setIsFacebookLoading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [lastSaved, setLastSaved] = useState<Date | null>(null);
+  const [showPricingTip, setShowPricingTip] = useState(false);
+  const [hasSeenPricingTip, setHasSeenPricingTip] = useState(false);
+  const [showSmsVerification, setShowSmsVerification] = useState(false);
+  const [smsCode, setSmsCode] = useState("");
+  const [isSmsCodeSent, setIsSmsCodeSent] = useState(false);
+  const [smsTimer, setSmsTimer] = useState(0);
+  const [formData, setFormData] = useState({
+    // Personal Info
+    firstName: "",
+    lastName: "",
+    businessName: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    phoneVerified: false,
+    profilePicture: null as File | null,
+    smsNotifications: false,
+    // Professional Info
+    categories: [] as string[],
+    services: [] as string[],
+    serviceDetails: {} as Record<string, string[]>,
+    streetAddress: "",
+    aptNumber: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    experience: "",
+    bio: "",
+    serviceRadius: "",
+    providesInHomeServices: false,
+    transportationMethod: "",
+    // Payment Methods
+    paymentMethods: [] as string[],
+    // Portfolio Photos
+    portfolioPhotos: [] as Array<{
+      file: File;
+      serviceType: string;
+      description: string;
+      category: string;
+    }>,
+    // Service Pricing
+    servicePricing: {} as Record<string, string>,
+    serviceEstimatedTimes: {} as Record<string, string>,
+    // Product Sales
+    sellsProducts: null as boolean | null,
+    productList: [] as Array<{ name: string; price: string; image: File | null }>,
+    // Availability
+    timezone: "",
+    availability: {
+      monday: { available: false, startTime: "09:00", endTime: "17:00" },
+      tuesday: { available: false, startTime: "09:00", endTime: "17:00" },
+      wednesday: { available: false, startTime: "09:00", endTime: "17:00" },
+      thursday: { available: false, startTime: "09:00", endTime: "17:00" },
+      friday: { available: false, startTime: "09:00", endTime: "17:00" },
+      saturday: { available: false, startTime: "09:00", endTime: "17:00" },
+      sunday: { available: false, startTime: "09:00", endTime: "17:00" },
+    },
+    // Plan Selection
+    selectedPlan: "",
+    // Agreement
+    termsAccepted: false,
+    marketingEmails: false
+  });
+
+  // Load saved progress from localStorage
+  useEffect(() => {
+    const savedData = localStorage.getItem('tressmee_registration_progress');
+    const savedStep = localStorage.getItem('tressmee_registration_step');
+    const savedTimestamp = localStorage.getItem('tressmee_registration_timestamp');
+    
+    if (savedData && savedStep) {
+      try {
+        const parsedData = JSON.parse(savedData);
+        const parsedStep = parseInt(savedStep);
+        
+        // Only load if saved within last 30 days
+        if (savedTimestamp) {
+          const savedDate = new Date(savedTimestamp);
+          const daysDiff = (Date.now() - savedDate.getTime()) / (1000 * 60 * 60 * 24);
+          
+          if (daysDiff <= 30) {
+            setFormData(parsedData);
+            setStep(parsedStep);
+            setLastSaved(savedDate);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading saved progress:', error);
+      }
+    }
+  }, []);
+
+  // Show pricing tip popup when user clicks on price input
+  const handlePriceInputFocus = () => {
+    if (!hasSeenPricingTip && !showPricingTip) {
+      setShowPricingTip(true);
+    }
+  };
+
+  const handlePricingTipClose = () => {
+    setShowPricingTip(false);
+    setHasSeenPricingTip(true);
+  };
+
+  // Auto SMS verification when phone is entered (like Uber)
+  useEffect(() => {
+    if (formData.phone && formData.phone.length >= 10 && !formData.phoneVerified) {
+      const timer = setTimeout(() => {
+        console.log("Auto-sending SMS code to:", formData.phone);
+        setShowSmsVerification(true);
+        setIsSmsCodeSent(true);
+        setSmsTimer(60);
+        
+        // Start countdown
+        const interval = setInterval(() => {
+          setSmsTimer(prev => {
+            if (prev <= 1) {
+              clearInterval(interval);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+      }, 2000); // Auto-trigger after 2 seconds of valid phone
+
+      return () => clearTimeout(timer);
+    }
+  }, [formData.phone, formData.phoneVerified]);
+
+  const handleVerifySmsCode = () => {
+    if (smsCode.length === 6) { // Accept any 6-digit code for design purposes
+      setFormData(prev => ({ ...prev, phoneVerified: true }));
+      setShowSmsVerification(false);
+      setSmsCode("");
+    } else {
+      alert("Please enter a 6-digit verification code.");
+    }
+  };
+
+  const handleSkipSmsVerification = () => {
+    setShowSmsVerification(false);
+    setSmsCode("");
+  };
+
+  // Save progress function
+  const saveProgress = async () => {
+    setIsSaving(true);
+    try {
+      localStorage.setItem('tressmee_registration_progress', JSON.stringify(formData));
+      localStorage.setItem('tressmee_registration_step', step.toString());
+      localStorage.setItem('tressmee_registration_timestamp', new Date().toISOString());
+      
+      const now = new Date();
+      setLastSaved(now);
+      
+      // Simulate API call delay
+      await new Promise(resolve => setTimeout(resolve, 500));
+    } catch (error) {
+      console.error('Error saving progress:', error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  // Clear saved progress
+  const clearSavedProgress = () => {
+    localStorage.removeItem('tressmee_registration_progress');
+    localStorage.removeItem('tressmee_registration_step');
+    localStorage.removeItem('tressmee_registration_timestamp');
+    setLastSaved(null);
+  };
+
+  // Check for Google OAuth return
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const stepParam = urlParams.get('step');
+    const authParam = urlParams.get('auth');
+    const dataParam = urlParams.get('data');
+    const errorParam = urlParams.get('error');
+    
+    if (errorParam) {
+      console.error("Google OAuth error:", errorParam);
+      setIsGoogleLoading(false);
+      return;
+    }
+    
+    if (stepParam === '2' && authParam === 'google' && dataParam) {
+      try {
+        const userData = JSON.parse(decodeURIComponent(dataParam));
+        setAuthMethod('google');
+        setFormData(prev => ({
+          ...prev,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          email: userData.email
+        }));
+        setStep(2);
+        // Clear the URL parameters
+        window.history.replaceState({}, '', '/get-started');
+      } catch (error) {
+        console.error("Error parsing Google user data:", error);
+      }
+    }
+  }, []);
+
+  const categories = [
+    { value: "hair", label: "Hair Stylist", icon: Scissors },
+    { value: "makeup", label: "Makeup Artist", icon: Sparkles },
+    { value: "nails", label: "Nail Artist", icon: Hand },
+    { value: "lashes", label: "Lash Artist", icon: Eye }
+  ];
+
+  const experiences = [
+    "Less than 1 year",
+    "1-3 years",
+    "3-5 years",
+    "5-10 years",
+    "More than 10 years"
+  ];
+
+  const hairServices = [
+    { id: "balayage", name: "Balayage", subServices: ["Babylights", "Classic", "Reverse"] },
+    { id: "bantu", name: "Bantu Knots", subServices: [] },
+    { id: "braids", name: "Braids", subServices: ["Bob Braids", "Braids Takedown", "French Curl Braids", "Fringe Braids", "Goddess Braids", "Knotless Braids", "Long", "Mid-Length", "Short"] },
+    { id: "cornrows", name: "Cornrows", subServices: ["High Bun", "Lemonade Braids", "Other", "Simple Cornrows", "With Extensions", "Without Extensions", "Zigzag"] },
+    { id: "fauxlocs", name: "Goddess Faux Locs", subServices: ["Short", "Mid-Length", "Long"] },
+    { id: "fulanibraids", name: "Fulani Braids", subServices: ["Flip Over Fulani", "Fulani + Curls", "Fulani Heart", "Half-Up", "Other", "Ponytail"] },
+    { id: "coloring", name: "Hair Coloring", subServices: ["Color Correction", "Full Color", "Highlights", "Root Touch-Up"] },
+    { id: "hair-extensions", name: "Hair Extensions", subServices: ["Clip-In", "Keratin Bond", "Micro / Nano-Ring", "Tape-In"] },
+    { id: "straightening", name: "Hair Straightening / Blowout", subServices: ["Blowout", "Brazilian Straightening", "Keratin Straightening", "Silk Press"] },
+    { id: "treatment", name: "Hair Treatment", subServices: ["Deep Conditioning Treatment", "Keratin Treatment", "Other", "Protein Treatment", "Scalp Treatment"] },
+    { id: "kids", name: "Kids Hairstyles", subServices: ["With Extensions", "Without Extensions"] },
+    { id: "locs", name: "Locs", subServices: ["Loc Roots Retouch", "Locs Extensions", "Starter Locs"] },
+    { id: "ponytails", name: "Ponytails", subServices: [] },
+    { id: "occasions", name: "Special Occasion Styling", subServices: ["Eccentric Hairstyles", "Prom Hairstyles", "Wedding Hairstyles"] },
+    { id: "swirlbraids", name: "Swirl Braids", subServices: ["Cornrow Koroba Braids", "Long Koroba Braids", "Mid-length Koroba Braids", "Short Koroba Braids"] },
+    { id: "twists", name: "Twists", subServices: ["Jumbo Twists", "Long", "Micro Twists", "Mid-Length", "Senegalese Twists", "Short Twists"] },
+    { id: "weaves", name: "Weaves / Sew-ins", subServices: ["Full Sew-In (No Leave-Out)", "Leave-Out Sew-In", "Quick weave", "Sew-In with Closure", "Sew-In with Frontal"] },
+    { id: "wigs", name: "Wig Install", subServices: ["360 Lace Wig Install", "Closure Wig Install", "Full Lace Wig Install", "Lace Frontal Wig Install", "Sew-In Wig Install"] },
+    { id: "womenshaircut", name: "Women's Haircut", subServices: ["Bob Cut", "Buzz Cut", "Other", "Pixie Cut", "Tapered Afro", "Undercut / Asymmetrical Cut"] }
+  ];
+
+  const lashServices = [
+    { id: "lash-extensions", name: "Lash Extensions", subServices: ["Classic Lash Extensions", "Hybrid Lash Extensions", "Mega Volume Lash Extensions", "Volume Lash Extensions"] },
+    { id: "lifttint", name: "Lash Lift & Tint", subServices: [] },
+    { id: "refill", name: "Refill", subServices: [] },
+    { id: "removal", name: "Eyelash Extension Removal", subServices: [] }
+  ];
+
+  const makeupServices = [
+    { id: "event", name: "Event Makeup", subServices: ["Bridal Makeup", "Glam Makeup", "Halloween / Costume Makeup", "Party Makeup"] },
+    { id: "traditional", name: "Traditional / Cultural Makeup", subServices: ["African Traditional Makeup", "Arabic Bridal / Glam Makeup", "Henna Application", "Indian Bridal / Festive Makeup"] }
+  ];
+
+  const nailServices = [
+    { id: "manicure", name: "Manicure", subServices: ["Acrylic Fill", "Acrylic Full Set", "Classic Manicure", "Dip Powder", "Gel Extensions", "Gel Manicure"] },
+    { id: "pedicure", name: "Pedicure", subServices: ["Acrylic Toe Extension", "Classic Pedicure", "French Pedicure", "Gel Pedicure (or Shellac Pedicure)", "Gel Toe Extension", "Spa Pedicure"] },
+    { id: "extras", name: "Extras", subServices: ["Advanced Nail Art", "French Tips", "Gel / Acrylic Removal", "Simple Nail Art"] }
+  ];
+
+  const getServicesForCategory = (category: string) => {
+    switch(category) {
+      case "hair": return hairServices;
+      case "lashes": return lashServices;
+      case "makeup": return makeupServices;
+      case "nails": return nailServices;
+      default: return [];
+    }
+  };
+
+  const plans = [
+    {
+      id: "freemium",
+      name: "FREE",
+      price: "",
+      period: "",
+      commission: "15% service fee per booking",
+      features: [
+        "Professional profile",
+        "Showcase services & products",
+        "Booking management",
+        "Secure payments & deposits",
+        "TressMee support",
+        "Shareable profile link",
+        "In-app messaging",
+        "View nearby clients",
+        "Basic stats",
+        "Standard search visibility"
+      ],
+      popular: false
+    },
+    {
+      id: "pro-monthly",
+      name: "PRO",
+      price: "19.99 CAD",
+      period: "per month",
+      commission: "",
+      trialOffer: "15 days free trial",
+      features: [
+        "Free Plan +",
+        "No commission",
+        "Advanced stats",
+        "Top search placement",
+        "Instagram link",
+        "Homepage feature",
+        "Social media promo",
+        "View profile visitors",
+        "Get recommended via email & client alerts"
+      ],
+      popular: false
+    },
+    {
+      id: "pro-quarterly",
+      name: "PRO",
+      price: "39.99 CAD",
+      period: "per 3 months",
+      originalPrice: "59.97 CAD",
+      commission: "",
+      trialOffer: "15 days free trial",
+      savings: "Limited time promo",
+      features: [
+        "Everything in Pro Monthly",
+        "33% savings"
+      ],
+      popular: false
+    }
+  ];
+
+  const nextStep = () => {
+    if (step < 9) setStep(step + 1);
+  };
+
+  const prevStep = () => {
+    if (step > 1) setStep(step - 1);
+  };
+
+  const handleGoogleSignUp = () => {
+    setIsGoogleLoading(true);
+    
+    // Simulate the full Google OAuth flow
+    console.log("🔗 Redirecting to Google account selection...");
+    
+    // Create realistic simulation with timing
+    setTimeout(() => {
+      console.log("📱 User is now on Google account selection page");
+      console.log("👤 User selects their Google account");
+      
+      setTimeout(() => {
+        console.log("✅ Google authentication successful!");
+        console.log("🔄 Redirecting back to TressMee...");
+        
+        const googleUserData = {
+          firstName: "Sophie",
+          lastName: "Martin", 
+          email: "sophie.martin@gmail.com",
+          profilePicture: "https://lh3.googleusercontent.com/a/default-user=s96-c"
+        };
+        
+        console.log("📋 User data received from Google:", googleUserData);
+        
+        setAuthMethod('google');
+        setFormData(prev => ({
+          ...prev,
+          firstName: googleUserData.firstName,
+          lastName: googleUserData.lastName,
+          email: googleUserData.email
+        }));
+        setIsGoogleLoading(false);
+        setStep(3); // Go to phone verification for OAuth users
+      }, 1500); // Simulate time on Google's page
+    }, 1000); // Initial redirect delay
+  };
+
+  const handleFacebookSignUp = () => {
+    setIsFacebookLoading(true);
+    
+    // Simulate the full Facebook Login flow
+    console.log("🔗 Redirecting to Facebook Login...");
+    
+    // Create realistic simulation with timing
+    setTimeout(() => {
+      console.log("📱 User is now on Facebook login page");
+      console.log("👤 User enters Facebook credentials");
+      
+      setTimeout(() => {
+        console.log("✅ Facebook authentication successful!");
+        console.log("🔄 Redirecting back to TressMee...");
+        
+        const facebookUserData = {
+          firstName: "Maria",
+          lastName: "Rodriguez", 
+          email: "maria.rodriguez@facebook.com",
+          profilePicture: "https://scontent.facebook.com/v/default-user-pic.jpg"
+        };
+        
+        console.log("📋 User data received from Facebook:", facebookUserData);
+        
+        setAuthMethod('facebook');
+        setFormData(prev => ({
+          ...prev,
+          firstName: facebookUserData.firstName,
+          lastName: facebookUserData.lastName,
+          email: facebookUserData.email
+        }));
+        setIsFacebookLoading(false);
+        setStep(3); // Go to phone verification for OAuth users
+      }, 1600); // Facebook login timing
+    }, 700); // Initial redirect delay
+  };
+
+  const handleManualSignUp = () => {
+    setAuthMethod('manual');
+    setStep(2); // Go to password creation step
+  };
+
+  const handleSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Handle form submission with authentication method tracking
+    const submissionData = {
+      ...formData,
+      authMethod,
+      registrationComplete: true
+    };
+    
+    // All plans go to confirmation step now
+    setTimeout(() => {
+      console.log("Form submitted:", submissionData);
+      
+      // Clear saved progress after successful submission
+      clearSavedProgress();
+      
+      // Show confirmation step for all plans
+      setStep(9);
+      setIsSubmitting(false);
+    }, 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-white">
+      {/* Header */}
+      <div className="relative pt-8 lg:pt-12 pb-4 lg:pb-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2 lg:mb-4">
+            Join TressMee Today
+          </h1>
+          <p className="text-lg sm:text-xl lg:text-xl text-gray-600 mb-4 lg:mb-6 max-w-4xl mx-auto">
+            Start building your beauty business in just a few steps
+          </p>
+          
+          {/* Progress Indicator */}
+          <div className="flex flex-col items-center mb-8 sm:mb-12">
+            {/* Step Label with Context */}
+            <div className="text-center mb-4">
+              <div className="text-sm font-medium text-gray-600">
+                Step {step} of 9
+              </div>
+              <div className="text-xs text-gray-500 mt-1">
+                {step === 1 && "Account Creation"}
+                {step === 2 && "Authentication"}
+                {step === 3 && "Personal Details"}
+                {step === 4 && "Professional Info"}
+                {step === 5 && "Services & Skills"}
+                {step === 6 && "Location Setup"}
+                {step === 7 && "Availability"}
+                {step === 8 && "Pricing Plan"}
+                {step === 9 && "Final Review"}
+              </div>
+            </div>
+            
+            {/* Enhanced Progress Bar */}
+            <div className="w-full max-w-lg lg:max-w-2xl bg-gray-200 rounded-full h-3 lg:h-4 mb-3 lg:mb-4 shadow-inner">
+              <div 
+                className="bg-gradient-to-r from-pink-500 to-purple-600 h-3 lg:h-4 rounded-full transition-all duration-700 ease-out shadow-sm relative overflow-hidden"
+                style={{ width: `${(step / 9) * 100}%` }}
+              >
+                <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+              </div>
+            </div>
+            
+            {/* Completion Percentage */}
+            <div className="text-xs lg:text-sm font-medium text-purple-600">
+              {Math.round((step / 9) * 100)}% Complete
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Form Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 lg:pb-12">
+        <Card className="shadow-xl border-0 lg:mx-auto lg:max-w-full">
+          <CardHeader className="text-center pb-3 lg:pb-4 px-4 sm:px-6 lg:px-8">
+            {/* Saved Progress Notification */}
+            {lastSaved && step > 1 && (
+              <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-green-800">Progress Saved</p>
+                      <p className="text-xs text-green-600">
+                        Last saved: {lastSaved.toLocaleDateString()} at {lastSaved.toLocaleTimeString()}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={clearSavedProgress}
+                    className="text-xs text-green-600 hover:text-green-800 underline"
+                  >
+                    Start Over
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 space-y-2 sm:space-y-0">
+              <CardTitle className="text-xl sm:text-2xl font-bold text-gray-900">
+                {step === 1 && "Create Your Account"}
+                {step === 2 && authMethod === 'manual' && "Create Password"}
+                {step === 3 && "Personal Information"}
+                {step === 4 && "Professional Details"}
+                {step === 5 && "Services Offered"}
+                {step === 6 && "Address & Preferences"}
+                {step === 7 && "Set Your Availability"}
+                {step === 8 && "Choose Your Plan"}
+                {step === 9 && "Complete Setup"}
+              </CardTitle>
+              
+              {step > 1 && step < 9 && (
+                <button
+                  onClick={saveProgress}
+                  disabled={isSaving}
+                  className="flex items-center space-x-1 px-4 py-2 bg-purple-100 text-purple-700 rounded-lg text-sm hover:bg-purple-200 transition-colors disabled:opacity-50 self-start sm:self-auto whitespace-nowrap"
+                >
+                  {isSaving ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+                      <span>Saving...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Clock className="h-4 w-4" />
+                      <span>Save</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          </CardHeader>
+          
+          <CardContent className="space-y-3 lg:space-y-4 px-4 sm:px-6 lg:px-8">
+            <form onSubmit={handleSubmit}>
+              {/* Step 1: Create Account - Modern Desktop Design */}
+              {step === 1 && (
+                <div className="max-w-2xl mx-auto space-y-8">
+                  {/* Hero Section */}
+                  <div className="text-center mb-12">
+                    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mb-6">
+                      <Crown className="h-10 w-10 text-white" />
+                    </div>
+                    <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                      Join TressMee as a Professional
+                    </h3>
+                    <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                      Transform your beauty skills into a thriving business. Connect with clients, manage bookings, and grow your brand.
+                    </p>
+                    
+                    {/* Benefits Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                      <div className="bg-purple-50 rounded-xl p-6">
+                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                          <Users className="h-6 w-6 text-purple-600" />
+                        </div>
+                        <h4 className="font-semibold text-gray-900 mb-2">Find New Clients</h4>
+                        <p className="text-sm text-gray-600">Get discovered by customers looking for your services</p>
+                      </div>
+                      <div className="bg-blue-50 rounded-xl p-6">
+                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                          <DollarSign className="h-6 w-6 text-blue-600" />
+                        </div>
+                        <h4 className="font-semibold text-gray-900 mb-2">Grow Your Income</h4>
+                        <p className="text-sm text-gray-600">Set your own prices and keep more of what you earn</p>
+                      </div>
+                      <div className="bg-green-50 rounded-xl p-6">
+                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                          <Clock className="h-6 w-6 text-green-600" />
+                        </div>
+                        <h4 className="font-semibold text-gray-900 mb-2">Work Your Way</h4>
+                        <p className="text-sm text-gray-600">Choose your schedule and service preferences</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Registration Options */}
+                  <div className="bg-gray-50 rounded-2xl p-8">
+                    <h4 className="text-xl font-semibold text-gray-900 text-center mb-8">
+                      Get started in less than 2 minutes
+                    </h4>
+                    
+                    <div className="space-y-4">
+                      <Button 
+                        type="button"
+                        onClick={handleGoogleSignUp}
+                        disabled={isGoogleLoading || isFacebookLoading}
+                        className="w-full py-4 text-lg bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 hover:shadow-md transition-all duration-300 group disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
+                      >
+                        {isGoogleLoading ? (
+                          <>
+                            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-red-500 mr-3"></div>
+                            Connecting to Google...
+                          </>
+                        ) : (
+                          <>
+                            <SiGoogle className="mr-3 h-6 w-6 text-red-500" />
+                            Continue with Google
+                          </>
+                        )}
+                      </Button>
+                      
+                      <Button 
+                        type="button"
+                        onClick={handleFacebookSignUp}
+                        disabled={isFacebookLoading || isGoogleLoading}
+                        className="w-full py-4 text-lg bg-blue-600 border-2 border-blue-600 text-white hover:bg-blue-700 hover:border-blue-700 hover:shadow-md transition-all duration-300 group disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
+                      >
+                        {isFacebookLoading ? (
+                          <>
+                            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+                            Connecting to Facebook...
+                          </>
+                        ) : (
+                          <>
+                            <SiFacebook className="mr-3 h-6 w-6 text-white" />
+                            Continue with Facebook
+                          </>
+                        )}
+                      </Button>
+                      
+                      <div className="relative my-6">
+                        <div className="absolute inset-0 flex items-center">
+                          <div className="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div className="relative flex justify-center text-sm">
+                          <span className="px-4 bg-gray-50 text-gray-500">or</span>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        type="button"
+                        onClick={handleManualSignUp}
+                        className="w-full py-4 text-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
+                      >
+                        Create account manually
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </Button>
+                    </div>
+
+                    {/* Login for existing users */}
+                    <div className="mt-8 pt-6 border-t border-gray-200 text-center">
+                      <p className="text-gray-600 mb-4">
+                        Already have a TressMee account?
+                      </p>
+                      <Button 
+                        type="button"
+                        onClick={() => window.location.href = '/login'}
+                        variant="ghost"
+                        className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 px-6 py-2 rounded-lg"
+                      >
+                        Sign in here
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Create Password - Modern Desktop Design */}
+              {step === 2 && authMethod === 'manual' && (
+                <div className="max-w-lg mx-auto">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
+                      <CreditCard className="h-8 w-8 text-blue-600" />
+                    </div>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                      Create Your Account
+                    </h3>
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                      Set up your secure password to access all professional features
+                    </p>
+                  </div>
+
+                  {/* Form Card */}
+                  <div className="bg-gray-50 rounded-2xl p-8">
+                    <div className="space-y-6">
+                    <div className="space-y-2 lg:space-y-3">
+                      <Label htmlFor="email" className="text-sm lg:text-base font-medium text-gray-700">
+                        Email Address *
+                      </Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-3 lg:top-4 h-5 w-5 lg:h-6 lg:w-6 text-gray-400" />
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder="Enter your email address"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          className="pl-10 lg:pl-12 py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 lg:space-y-3">
+                      <Label htmlFor="password" className="text-sm lg:text-base font-medium text-gray-700">
+                        Password *
+                      </Label>
+                      <Input
+                        id="password"
+                        type="password"
+                        placeholder="Create a strong password"
+                        value={formData.password}
+                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                        required
+                        minLength={8}
+                      />
+                      <p className="text-xs lg:text-sm text-gray-500">
+                        Password must be at least 8 characters long
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 lg:space-y-3">
+                      <Label htmlFor="confirmPassword" className="text-sm lg:text-base font-medium text-gray-700">
+                        Confirm Password *
+                      </Label>
+                      <Input
+                        id="confirmPassword"
+                        type="password"
+                        placeholder="Confirm your password"
+                        value={formData.confirmPassword}
+                        onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                        className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                        required
+                      />
+                      {formData.confirmPassword && formData.password !== formData.confirmPassword && (
+                        <p className="text-xs lg:text-sm text-red-500">
+                          Passwords do not match
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Personal Information - Modern Desktop Design */}
+              {step === 3 && (
+                <div className="max-w-4xl mx-auto">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-6">
+                      <Phone className="h-8 w-8 text-green-600" />
+                    </div>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                      Personal Information
+                    </h3>
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                      Complete your profile with personal details and verify your phone number
+                    </p>
+                  </div>
+
+                  {/* Main Content */}
+                  <div className="bg-gray-50 rounded-2xl p-8">
+                    {(authMethod === 'google' || authMethod === 'facebook') && (
+                      <div className="bg-green-50 border border-green-200 rounded-xl p-6 mb-8">
+                        <div className="flex items-center">
+                          <CheckCircle className="h-6 w-6 text-green-500 mr-3" />
+                          <p className="text-green-700 font-medium">
+                            Successfully signed in with {authMethod === 'google' ? 'Google' : 'Facebook'}! Please provide your phone number to complete your profile.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      {/* Left Column - Personal Details */}
+                      <div className="space-y-6">
+                        <h4 className="text-xl font-semibold text-gray-900 mb-4">Basic Information</h4>
+                        
+                        <div className="space-y-6">
+                          <div className="space-y-3">
+                            <Label htmlFor="firstName" className="text-base font-medium text-gray-700">
+                              First Name *
+                            </Label>
+                            <div className="relative">
+                              <User className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                              <Input
+                                id="firstName"
+                                placeholder="Enter your first name"
+                                value={formData.firstName}
+                                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                                className={`pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl ${
+                                  authMethod === 'google' || authMethod === 'facebook' ? 'bg-gray-50 cursor-not-allowed' : ''
+                                }`}
+                                disabled={authMethod === 'google' || authMethod === 'facebook'}
+                                required
+                              />
+                            </div>
+                            {(authMethod === 'google' || authMethod === 'facebook') && (
+                              <p className="text-sm text-gray-500">Pre-filled from {authMethod === 'google' ? 'Google' : 'Facebook'} account</p>
+                            )}
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <Label htmlFor="lastName" className="text-base font-medium text-gray-700">
+                              Last Name *
+                            </Label>
+                            <div className="relative">
+                              <User className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                              <Input
+                                id="lastName"
+                                placeholder="Enter your last name"
+                                value={formData.lastName}
+                                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                                className={`pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl ${
+                                  authMethod === 'google' || authMethod === 'facebook' ? 'bg-gray-50 cursor-not-allowed' : ''
+                                }`}
+                                disabled={authMethod === 'google' || authMethod === 'facebook'}
+                                required
+                              />
+                            </div>
+                            {(authMethod === 'google' || authMethod === 'facebook') && (
+                              <p className="text-sm text-gray-500">Pre-filled from {authMethod === 'google' ? 'Google' : 'Facebook'} account</p>
+                            )}
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <Label htmlFor="email" className="text-base font-medium text-gray-700">
+                              Email Address *
+                            </Label>
+                            <div className="relative">
+                              <Mail className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                              <Input
+                                id="email"
+                                type="email"
+                                placeholder="Enter your email address"
+                                value={formData.email}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                className={`pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl ${
+                                  authMethod === 'google' || authMethod === 'facebook' ? 'bg-gray-50 cursor-not-allowed' : ''
+                                }`}
+                                disabled={authMethod === 'google' || authMethod === 'facebook'}
+                                required
+                              />
+                            </div>
+                            {(authMethod === 'google' || authMethod === 'facebook') && (
+                              <p className="text-sm text-gray-500">Pre-filled from {authMethod === 'google' ? 'Google' : 'Facebook'} account</p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right Column - Phone Verification */}
+                      <div className="space-y-6">
+                        <h4 className="text-xl font-semibold text-gray-900 mb-4">Contact & Verification</h4>
+                        
+                        <div className="bg-white rounded-xl p-6 shadow-sm">
+                          <div className="flex items-center mb-4">
+                            <Phone className="h-5 w-5 text-green-600 mr-2" />
+                            <span className="font-medium text-gray-900">Phone Verification Required</span>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-4">
+                            This helps us keep TressMee safe for everyone and enables SMS notifications.
+                          </p>
+                          
+                          <div className="space-y-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="phoneVerify" className="text-base font-medium text-gray-700">
+                                Phone Number *
+                              </Label>
+                              <div className="relative">
+                                <Phone className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                                <Input
+                                  id="phoneVerify"
+                                  type="tel"
+                                  placeholder="Enter your phone number"
+                                  value={formData.phone}
+                                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                  className="pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl"
+                                  required
+                                />
+                              </div>
+                              <p className="text-sm text-gray-600">
+                                For client communication and booking confirmations
+                              </p>
+                            </div>
+                            
+                            {/* SMS Notifications Choice */}
+                            {formData.phone && (
+                              <div className="pt-3 border-t border-gray-200">
+                                <div className="flex items-start space-x-3 mb-3">
+                                  <Checkbox
+                                    id="smsNotifications"
+                                    checked={formData.smsNotifications}
+                                    onCheckedChange={(checked) => setFormData({ ...formData, smsNotifications: checked as boolean })}
+                                    className="mt-0.5"
+                                  />
+                                  <Label 
+                                    htmlFor="smsNotifications" 
+                                    className="text-sm text-gray-700 leading-relaxed cursor-pointer"
+                                  >
+                                    Yes, I would like to receive SMS notifications from TressMee
+                                  </Label>
+                                </div>
+                                
+                                {/* Auto verification status */}
+                                {formData.phone.length >= 10 && !formData.phoneVerified && (
+                                  <div className="flex items-center gap-2 text-sm text-blue-600">
+                                    <Phone className="w-4 h-4 animate-pulse" />
+                                    <span>Verification code sent</span>
+                                  </div>
+                                )}
+                                
+                                {formData.phoneVerified && (
+                                  <div className="flex items-center gap-2 text-sm text-green-600">
+                                    <CheckCircle className="w-4 h-4" />
+                                    <span>Phone verified</span>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Professional Details - Modern Desktop Design */}
+              {step === 4 && (
+                <div className="max-w-4xl mx-auto">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-6">
+                      <User className="h-8 w-8 text-purple-600" />
+                    </div>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                      Professional Details
+                    </h3>
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                      Set up your professional profile to attract the right clients
+                    </p>
+                  </div>
+
+                  {/* Main Content */}
+                  <div className="bg-gray-50 rounded-2xl p-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      {/* Left Column - Business Information */}
+                      <div className="space-y-6">
+                        <h4 className="text-xl font-semibold text-gray-900 mb-4">Business Information</h4>
+                        
+                        <div className="space-y-6">
+                          <div className="space-y-3">
+                            <Label htmlFor="businessName" className="text-base font-medium text-gray-700">
+                              Profile Display Name *
+                            </Label>
+                            <p className="text-sm text-gray-600 mb-3">
+                              Choose a nickname or business name you'd like to display on your profile (e.g., HairByLina, BeautyByAlex)
+                            </p>
+                            <div className="relative">
+                              <User className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                              <Input
+                                id="businessName"
+                                placeholder="Enter your display name"
+                                value={formData.businessName}
+                                onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                                className="pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl"
+                                required
+                              />
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <Label htmlFor="location" className="text-base font-medium text-gray-700">
+                              City/Location *
+                            </Label>
+                            <p className="text-sm text-gray-600 mb-3">
+                              Where do you primarily serve clients? (e.g., Toronto, Montreal)
+                            </p>
+                            <div className="relative">
+                              <MapPin className="absolute left-3 top-4 h-5 w-5 text-gray-400" />
+                              <Input
+                                id="location"
+                                placeholder="Enter your city or area"
+                                value={formData.location}
+                                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                                className="pl-11 py-4 border-2 focus:border-purple-500 text-lg rounded-xl"
+                                required
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right Column - Professional Focus */}
+                      <div className="space-y-6">
+                        <h4 className="text-xl font-semibold text-gray-900 mb-4">Professional Focus</h4>
+                        
+                        <div className="bg-white rounded-xl p-6 shadow-sm">
+                          <div className="flex items-center mb-4">
+                            <Sparkles className="h-5 w-5 text-purple-600 mr-2" />
+                            <span className="font-medium text-gray-900">Service Categories</span>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-4">
+                            Select all categories that best describe your services to help clients find you.
+                          </p>
+                          
+                          <div className="grid grid-cols-1 gap-3">
+                            {categories.map((category) => {
+                              const IconComponent = category.icon;
+                              const isSelected = formData.categories.includes(category.value);
+                              return (
+                                <div
+                                  key={category.value}
+                                  className={`border-2 rounded-lg p-4 cursor-pointer transition-all hover:shadow-sm ${
+                                    isSelected
+                                      ? "border-purple-500 bg-purple-50"
+                                      : "border-gray-200 hover:border-purple-300"
+                                  }`}
+                                  onClick={() => {
+                                    const updatedCategories = isSelected
+                                      ? formData.categories.filter(cat => cat !== category.value)
+                                      : [...formData.categories, category.value];
+                                    setFormData({ ...formData, categories: updatedCategories });
+                                  }}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <IconComponent className="h-6 w-6 text-purple-600" />
+                                    <span className="font-medium text-gray-900">{category.label}</span>
+                                    {isSelected && (
+                                      <div className="ml-auto w-5 h-5 bg-purple-500 rounded-full flex items-center justify-center">
+                                        <Check className="h-3 w-3 text-white" />
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 5: Services & Pricing - Modern Desktop Design */}
+              {step === 5 && (
+                <div className="max-w-5xl mx-auto">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-6">
+                      <Scissors className="h-8 w-8 text-purple-600" />
+                    </div>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                      Services & Pricing
+                    </h3>
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                      Select your services and set competitive pricing to start attracting clients
+                    </p>
+                  </div>
+
+                  {/* Pricing Tip */}
+                  <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-8">
+                    <div className="flex items-center">
+                      <div className="flex-shrink-0">
+                        <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                          <span className="text-blue-600 text-lg">💡</span>
+                        </div>
+                      </div>
+                      <div className="ml-3">
+                        <p className="text-blue-800 font-medium">Pricing Tip</p>
+                        <p className="text-blue-700 text-sm">Set prices 5-15% higher than usual to account for platform commission and processing fees.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Service Categories */}
+                  <div className="space-y-8">
+
+                  {formData.categories.map((categoryValue) => {
+                    const services = getServicesForCategory(categoryValue);
+                    if (services.length === 0) return null;
+                    
+                    const selectedCount = services.filter(service => formData.services.includes(service.id)).length;
+                    
+                    return (
+                      <div key={categoryValue} className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-md font-medium text-gray-800 capitalize">
+                            {categoryValue} Services
+                          </h4>
+                          {selectedCount > 0 && (
+                            <span className="text-sm text-purple-600 font-medium">
+                              {selectedCount} selected
+                            </span>
+                          )}
+                        </div>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
+                          {services.map((service) => {
+                            const isSelected = formData.services.includes(service.id);
+                            return (
+                              <div
+                                key={service.id}
+                                className={`border-2 rounded-lg p-3 lg:p-4 cursor-pointer transition-all hover:shadow-sm ${
+                                  isSelected
+                                    ? "border-purple-500 bg-purple-50"
+                                    : "border-gray-200 hover:border-purple-300"
+                                }`}
+                                onClick={() => {
+                                  const updatedServices = isSelected
+                                    ? formData.services.filter(s => s !== service.id)
+                                    : [...formData.services, service.id];
+                                  setFormData({ ...formData, services: updatedServices });
+                                  
+                                  if (!isSelected) {
+                                    setSelectedService(service.id);
+                                  }
+                                }}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="font-medium text-gray-900 text-sm">{service.name}</span>
+                                  {isSelected && (
+                                    <Check className="h-4 w-4 text-purple-500 flex-shrink-0" />
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Sub-service selection */}
+                        {formData.services.some(serviceId => {
+                          const service = services.find(s => s.id === serviceId);
+                          return service && service.subServices.length > 0;
+                        }) && (
+                          <div className="space-y-4 mt-6">
+                            {formData.services.map(serviceId => {
+                              const service = services.find(s => s.id === serviceId);
+                              if (!service || service.subServices.length === 0) return null;
+                              
+                              return (
+                                <div key={serviceId} className="bg-gray-50 rounded-lg p-4">
+                                  <h5 className="font-medium text-gray-800 mb-2">
+                                    Which {service.name.toLowerCase()} do you offer?
+                                  </h5>
+
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-3">
+                                    {service.subServices.map((subService) => {
+                                      const isSubSelected = formData.serviceDetails[serviceId]?.includes(subService);
+                                      return (
+                                        <div
+                                          key={subService}
+                                          className={`text-xs sm:text-sm p-2 sm:p-3 rounded border cursor-pointer transition-all ${
+                                            isSubSelected
+                                              ? "border-purple-500 bg-purple-100 text-purple-700"
+                                              : "border-gray-300 hover:border-purple-300"
+                                          }`}
+                                          onClick={() => {
+                                            const currentDetails = formData.serviceDetails[serviceId] || [];
+                                            const updatedDetails = isSubSelected
+                                              ? currentDetails.filter(detail => detail !== subService)
+                                              : [...currentDetails, subService];
+                                            
+                                            setFormData({
+                                              ...formData,
+                                              serviceDetails: {
+                                                ...formData.serviceDetails,
+                                                [serviceId]: updatedDetails
+                                              }
+                                            });
+                                          }}
+                                        >
+                                          {subService}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  
+                  {/* Warning for categories without selected services */}
+                  {formData.categories.some(categoryValue => {
+                    const services = getServicesForCategory(categoryValue);
+                    const selectedCount = services.filter(service => formData.services.includes(service.id)).length;
+                    return selectedCount === 0;
+                  }) && (
+                    <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                      <div className="flex items-start space-x-3">
+                        <Info className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-sm font-medium text-amber-900 mb-1">
+                            Missing Services Selection
+                          </p>
+                          <p className="text-sm text-amber-700">
+                            Please select at least one service for each category you chose:
+                            {formData.categories.filter(categoryValue => {
+                              const services = getServicesForCategory(categoryValue);
+                              const selectedCount = services.filter(service => formData.services.includes(service.id)).length;
+                              return selectedCount === 0;
+                            }).map(cat => ` ${cat}`).join(', ')}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Service Pricing Section */}
+                  {formData.services.length > 0 && (
+                    <div className="mt-8 space-y-6">
+                      <div className="text-center">
+                        <h4 className="text-lg lg:text-2xl font-semibold text-gray-900 mb-2 lg:mb-4">Set Your Prices & Time Estimates</h4>
+                        <p className="text-sm lg:text-base text-gray-600 mb-4 lg:mb-6">
+                          Price your services competitively and set realistic time estimates to attract clients
+                        </p>
+                      </div>
+                      
+                      {/* Price Input Fields */}
+                      <div className="space-y-6">
+                        {formData.services.map(serviceId => {
+                          // Find the service from all categories
+                          let service = null;
+                          let serviceName = "";
+                          formData.categories.forEach(categoryValue => {
+                            const services = getServicesForCategory(categoryValue);
+                            const foundService = services.find(s => s.id === serviceId);
+                            if (foundService) {
+                              service = foundService;
+                              serviceName = foundService.name;
+                            }
+                          });
+                          
+                          const hasSubServices = service && (service as any).subServices && (service as any).subServices.length > 0;
+                          const selectedSubServices = formData.serviceDetails[serviceId] || [];
+                          
+                          return (
+                            <div key={serviceId} className="bg-gray-50 rounded-lg p-4 lg:p-6">
+                              <div className="space-y-3 lg:space-y-4">
+                                <h5 className="font-medium lg:text-lg text-gray-900 mb-4 lg:mb-6">{serviceName}</h5>
+                                
+                                {hasSubServices ? (
+                                  // For services with sub-options, only show the selected sub-options
+                                  selectedSubServices.length > 0 ? (
+                                    selectedSubServices.map((subService: string) => (
+                                      <div key={`${serviceId}-${subService}`} className="space-y-3 mb-4">
+                                        <div className="flex items-center justify-between">
+                                          <span className="text-sm text-gray-700 font-medium">
+                                            {subService}
+                                            <span className="text-red-500 ml-1">*</span>
+                                          </span>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-3">
+                                          <div className="flex items-center space-x-2">
+                                            <DollarSign className="h-4 w-4 text-gray-400" />
+                                            <Input
+                                              type="number"
+                                              placeholder="5.00"
+                                              value={formData.servicePricing[`${serviceId}-${subService}`] || ""}
+                                              onFocus={handlePriceInputFocus}
+                                              onChange={(e) => setFormData({
+                                                ...formData,
+                                                servicePricing: {
+                                                  ...formData.servicePricing,
+                                                  [`${serviceId}-${subService}`]: e.target.value
+                                                }
+                                              })}
+                                              className={`w-full text-right ${
+                                                !formData.servicePricing[`${serviceId}-${subService}`] || parseFloat(formData.servicePricing[`${serviceId}-${subService}`]) < 5
+                                                  ? "border-red-300 focus:border-red-500"
+                                                  : "border-green-300 focus:border-green-500"
+                                              }`}
+                                              min="5"
+                                              step="1"
+                                              required
+                                            />
+                                          </div>
+                                          <div className="flex items-center space-x-2">
+                                            <Clock className="h-4 w-4 text-gray-400" />
+                                            <Select
+                                              value={(formData.serviceEstimatedTimes && formData.serviceEstimatedTimes[`${serviceId}-${subService}`]) || ""}
+                                              onValueChange={(value) => setFormData({
+                                                ...formData,
+                                                serviceEstimatedTimes: {
+                                                  ...(formData.serviceEstimatedTimes || {}),
+                                                  [`${serviceId}-${subService}`]: value
+                                                }
+                                              })}
+                                            >
+                                              <SelectTrigger className="w-full">
+                                                <SelectValue placeholder="Time" />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                <SelectItem value="15min">15 min</SelectItem>
+                                                <SelectItem value="30min">30 min</SelectItem>
+                                                <SelectItem value="45min">45 min</SelectItem>
+                                                <SelectItem value="1h">1 hour</SelectItem>
+                                                <SelectItem value="1h15min">1h 15min</SelectItem>
+                                                <SelectItem value="1h30min">1h 30min</SelectItem>
+                                                <SelectItem value="1h45min">1h 45min</SelectItem>
+                                                <SelectItem value="2h">2 hours</SelectItem>
+                                                <SelectItem value="2h30min">2h 30min</SelectItem>
+                                                <SelectItem value="3h">3 hours</SelectItem>
+                                                <SelectItem value="3h30min">3h 30min</SelectItem>
+                                                <SelectItem value="4h">4 hours</SelectItem>
+                                                <SelectItem value="4h30min">4h 30min</SelectItem>
+                                                <SelectItem value="5h">5 hours</SelectItem>
+                                                <SelectItem value="6h">6+ hours</SelectItem>
+                                              </SelectContent>
+                                            </Select>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))
+                                  ) : (
+                                    <div className="opacity-50 pointer-events-none">
+                                      <div className="flex items-center justify-between mb-2">
+                                        <span className="text-sm text-gray-500">No sub-services selected</span>
+                                        <div className="flex items-center space-x-2">
+                                          <span className="text-sm text-gray-400">$</span>
+                                          <Input
+                                            type="number"
+                                            placeholder="5.00"
+                                            disabled
+                                            className="w-24 text-right bg-gray-100"
+                                          />
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )
+                                ) : (
+                                  // For services without sub-options, show the general service price
+                                  <div className="space-y-3">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-sm text-gray-700 font-medium">
+                                        {serviceName}
+                                        <span className="text-red-500 ml-1">*</span>
+                                      </span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-3">
+                                      <div className="flex items-center space-x-2">
+                                        <DollarSign className="h-4 w-4 text-gray-400" />
+                                        <Input
+                                          type="number"
+                                          placeholder="5.00"
+                                          value={formData.servicePricing[serviceId] || ""}
+                                          onFocus={handlePriceInputFocus}
+                                          onChange={(e) => setFormData({
+                                            ...formData,
+                                            servicePricing: {
+                                              ...formData.servicePricing,
+                                              [serviceId]: e.target.value
+                                            }
+                                          })}
+                                          className={`w-full text-right ${
+                                            !formData.servicePricing[serviceId] || parseFloat(formData.servicePricing[serviceId]) < 5
+                                              ? "border-red-300 focus:border-red-500"
+                                              : "border-green-300 focus:border-green-500"
+                                          }`}
+                                          min="5"
+                                          step="1"
+                                          required
+                                        />
+                                      </div>
+                                      <div className="flex items-center space-x-2">
+                                        <Clock className="h-4 w-4 text-gray-400" />
+                                        <Select
+                                          value={(formData.serviceEstimatedTimes && formData.serviceEstimatedTimes[serviceId]) || ""}
+                                          onValueChange={(value) => setFormData({
+                                            ...formData,
+                                            serviceEstimatedTimes: {
+                                              ...(formData.serviceEstimatedTimes || {}),
+                                              [serviceId]: value
+                                            }
+                                          })}
+                                        >
+                                          <SelectTrigger className="w-full">
+                                            <SelectValue placeholder="Time" />
+                                          </SelectTrigger>
+                                          <SelectContent>
+                                            <SelectItem value="15min">15 min</SelectItem>
+                                            <SelectItem value="30min">30 min</SelectItem>
+                                            <SelectItem value="45min">45 min</SelectItem>
+                                            <SelectItem value="1h">1 hour</SelectItem>
+                                            <SelectItem value="1h15min">1h 15min</SelectItem>
+                                            <SelectItem value="1h30min">1h 30min</SelectItem>
+                                            <SelectItem value="1h45min">1h 45min</SelectItem>
+                                            <SelectItem value="2h">2 hours</SelectItem>
+                                            <SelectItem value="2h30min">2h 30min</SelectItem>
+                                            <SelectItem value="3h">3 hours</SelectItem>
+                                            <SelectItem value="3h30min">3h 30min</SelectItem>
+                                            <SelectItem value="4h">4 hours</SelectItem>
+                                            <SelectItem value="4h30min">4h 30min</SelectItem>
+                                            <SelectItem value="5h">5 hours</SelectItem>
+                                            <SelectItem value="6h">6+ hours</SelectItem>
+                                          </SelectContent>
+                                        </Select>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Product Sales Section */}
+                  <div className="mt-8 space-y-6">
+                    <div className="text-center">
+                      <h4 className="text-lg font-semibold text-gray-900 mb-2">Do you sell products?</h4>
+                      <p className="text-sm text-gray-600 mb-4">
+                        This can include: wigs, hair products, skincare, accessories, etc.
+                      </p>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="flex flex-col space-y-3">
+                        <button
+                          type="button"
+                          className={`p-4 border-2 rounded-lg text-left transition-all ${
+                            formData.sellsProducts === false
+                              ? "border-purple-500 bg-purple-50"
+                              : "border-gray-200 hover:border-purple-300"
+                          }`}
+                          onClick={() => setFormData({ 
+                            ...formData, 
+                            sellsProducts: false, 
+                            productList: [] 
+                          })}
+                        >
+                          <div className="flex items-center">
+                            <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
+                              formData.sellsProducts === false ? "border-purple-500 bg-purple-500" : "border-gray-300"
+                            }`}>
+                              {formData.sellsProducts === false && (
+                                <div className="w-full h-full rounded-full bg-white scale-50"></div>
+                              )}
+                            </div>
+                            <span className="font-medium text-gray-900">No, I don't sell products</span>
+                          </div>
+                        </button>
+                        
+                        <button
+                          type="button"
+                          className={`p-4 border-2 rounded-lg text-left transition-all ${
+                            formData.sellsProducts === true
+                              ? "border-purple-500 bg-purple-50"
+                              : "border-gray-200 hover:border-purple-300"
+                          }`}
+                          onClick={() => setFormData({ 
+                            ...formData, 
+                            sellsProducts: true 
+                          })}
+                        >
+                          <div className="flex items-center">
+                            <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
+                              formData.sellsProducts === true ? "border-purple-500 bg-purple-500" : "border-gray-300"
+                            }`}>
+                              {formData.sellsProducts === true && (
+                                <div className="w-full h-full rounded-full bg-white scale-50"></div>
+                              )}
+                            </div>
+                            <span className="font-medium text-gray-900">Yes, I sell products</span>
+                          </div>
+                        </button>
+                      </div>
+                      
+                      {formData.sellsProducts && (
+                        <div className="mt-6 space-y-4">
+                          
+                          <div className="space-y-3">
+                            {formData.productList.map((product, index) => (
+                              <div key={index} className="p-3 sm:p-4 bg-gray-50 rounded-lg space-y-3">
+                                <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-3">
+                                  <div className="flex-1">
+                                    <Label className="text-sm font-medium text-gray-700 mb-1 block">
+                                      Product Name
+                                    </Label>
+                                    <Input
+                                      placeholder="Enter product name"
+                                      value={product.name}
+                                      onChange={(e) => {
+                                        const updatedProducts = [...formData.productList];
+                                        updatedProducts[index].name = e.target.value;
+                                        setFormData({ ...formData, productList: updatedProducts });
+                                      }}
+                                      className="w-full"
+                                    />
+                                  </div>
+                                  <div className="flex items-center space-x-3">
+                                    <div className="flex items-center space-x-2">
+                                      <Label className="text-sm font-medium text-gray-700">Price</Label>
+                                      <span className="text-sm text-gray-600">$</span>
+                                      <Input
+                                        type="number"
+                                        placeholder="5.00"
+                                        value={product.price}
+                                        onChange={(e) => {
+                                          const updatedProducts = [...formData.productList];
+                                          updatedProducts[index].price = e.target.value;
+                                          setFormData({ ...formData, productList: updatedProducts });
+                                        }}
+                                        className="w-20 sm:w-24 text-right"
+                                        min="5"
+                                        step="1"
+                                      />
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const updatedProducts = formData.productList.filter((_, i) => i !== index);
+                                        setFormData({ ...formData, productList: updatedProducts });
+                                      }}
+                                      className="text-red-500 hover:text-red-700 p-1 flex-shrink-0"
+                                    >
+                                      ×
+                                    </button>
+                                  </div>
+                                </div>
+                                
+                                {/* Product Image Upload */}
+                                <div className="space-y-2">
+                                  <Label className="text-sm font-medium text-gray-700">
+                                    Product Photo *
+                                  </Label>
+                                  <div className="flex flex-col sm:flex-row sm:items-start space-y-3 sm:space-y-0 sm:space-x-4">
+                                    {product.image && product.image instanceof File && (
+                                      <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-lg overflow-hidden border-2 border-gray-200 flex-shrink-0 mx-auto sm:mx-0">
+                                        <img
+                                          src={URL.createObjectURL(product.image)}
+                                          alt="Product preview"
+                                          className="w-full h-full object-cover"
+                                        />
+                                      </div>
+                                    )}
+                                    <div className="flex-1">
+                                      <input
+                                        type="file"
+                                        id={`product-image-${index}`}
+                                        accept="image/jpeg,image/png,image/gif"
+                                        onChange={(e) => {
+                                          const file = e.target.files?.[0];
+                                          if (file) {
+                                            const updatedProducts = [...formData.productList];
+                                            updatedProducts[index].image = file;
+                                            setFormData({ ...formData, productList: updatedProducts });
+                                          }
+                                        }}
+                                        className="hidden"
+                                      />
+                                      <label
+                                        htmlFor={`product-image-${index}`}
+                                        className="inline-flex items-center justify-center w-full sm:w-auto px-4 py-3 border border-purple-300 rounded-lg text-sm font-medium text-purple-700 bg-purple-50 hover:bg-purple-100 cursor-pointer transition-colors"
+                                      >
+                                        <Upload className="h-4 w-4 mr-2" />
+                                        {product.image ? 'Changer photo' : 'Ajouter photo'}
+                                      </label>
+                                      <p className="text-xs text-gray-500 mt-2 text-center sm:text-left">
+                                        JPG, PNG ou GIF (max 5MB)
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                            
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFormData({
+                                  ...formData,
+                                  productList: [...formData.productList, { name: "", price: "", image: null }]
+                                });
+                              }}
+                              className="w-full p-3 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-purple-400 hover:text-purple-600 transition-colors"
+                            >
+                              + Add Product
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 6: Address & Preferences */}
+              {step === 6 && (
+                <div className="bg-gray-50 rounded-2xl p-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    {/* Left Column - Content */}
+                    <div className="space-y-6">
+                      <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                        Address & Preferences
+                      </h3>
+                      <p className="text-lg text-gray-600 leading-relaxed">
+                        Set up your business location and service preferences to start attracting local clients
+                      </p>
+
+                      {/* Benefits Section */}
+                      <div className="space-y-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Set your business address</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Choose service preferences</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Reach more clients in your area</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column - Form */}
+                    <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                      <div className="space-y-6">
+                        
+                        {/* Address Section */}
+                        <div>
+                          <Label className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                            <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                              <MapPin className="h-4 w-4 text-purple-600" />
+                            </div>
+                            Business Address <span className="text-red-500 ml-1">*</span>
+                          </Label>
+                    
+                    <div className="space-y-3 lg:space-y-4">
+                      <div className="relative">
+                        <MapPin className="absolute left-3 top-3 lg:top-4 h-5 w-5 lg:h-6 lg:w-6 text-gray-400" />
+                        <Input
+                          id="streetAddress"
+                          placeholder="Street Address"
+                          value={formData.streetAddress}
+                          onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
+                          className="pl-10 lg:pl-12 py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                          required
+                        />
+                      </div>
+                      
+                      <Input
+                        id="aptNumber"
+                        placeholder="Apartment, suite, etc. (optional)"
+                        value={formData.aptNumber}
+                        onChange={(e) => setFormData({ ...formData, aptNumber: e.target.value })}
+                        className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                      />
+                      
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
+                        <Input
+                          id="city"
+                          placeholder="City"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                          required
+                        />
+                        <Input
+                          id="state"
+                          placeholder="State"
+                          value={formData.state}
+                          onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                          className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                          required
+                        />
+                      </div>
+                      
+                      <Input
+                        id="postalCode"
+                        placeholder="Postal Code"
+                        value={formData.postalCode}
+                        onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
+                        className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg"
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2 lg:space-y-3">
+                    <Label className="text-sm lg:text-base font-medium text-gray-700">
+                      Experience Level *
+                    </Label>
+                    <Select value={formData.experience} onValueChange={(value) => setFormData({ ...formData, experience: value })}>
+                      <SelectTrigger className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg">
+                        <SelectValue placeholder="Select your experience level" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {experiences.map((exp) => (
+                          <SelectItem key={exp} value={exp}>
+                            {exp}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div className="space-y-2 lg:space-y-3">
+                    <Label htmlFor="bio" className="text-sm lg:text-base font-medium text-gray-700">
+                      Professional Bio *
+                    </Label>
+                    <Textarea
+                      id="bio"
+                      placeholder="Describe your expertise, qualifications, and what makes your services unique..."
+                      value={formData.bio}
+                      onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                      className="border-2 focus:border-purple-500 min-h-24 lg:min-h-32 text-base lg:text-lg p-3 lg:p-4"
+                      rows={4}
+                      required
+                    />
+                  </div>
+                  
+                  <div className="space-y-3 lg:space-y-4">
+                    <Label className="text-sm lg:text-base font-medium text-gray-700">
+                      Do you provide in-home services? *
+                    </Label>
+                    <p className="text-xs lg:text-sm text-gray-600 mb-3 lg:mb-4">
+                      Would you like to offer beauty services at your clients' homes?
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
+                      <div
+                        className={`border-2 rounded-lg p-4 lg:p-6 cursor-pointer transition-all ${
+                          formData.providesInHomeServices === true
+                            ? "border-purple-500 bg-purple-50"
+                            : "border-gray-200 hover:border-purple-300"
+                        }`}
+                        onClick={() => setFormData({ ...formData, providesInHomeServices: true })}
+                      >
+                        <div className="text-center">
+                          <p className="font-medium lg:text-lg text-gray-900">Yes</p>
+                          <p className="text-xs lg:text-sm text-gray-600 mt-1 lg:mt-2">I offer in-home services</p>
+                        </div>
+                      </div>
+                      <div
+                        className={`border-2 rounded-lg p-4 lg:p-6 cursor-pointer transition-all ${
+                          formData.providesInHomeServices === false
+                            ? "border-purple-500 bg-purple-50"
+                            : "border-gray-200 hover:border-purple-300"
+                        }`}
+                        onClick={() => setFormData({ ...formData, providesInHomeServices: false, serviceRadius: "", transportationMethod: "" })}
+                      >
+                        <div className="text-center">
+                          <p className="font-medium lg:text-lg text-gray-900">No</p>
+                          <p className="text-xs lg:text-sm text-gray-600 mt-1 lg:mt-2">At my address or salon only</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {formData.providesInHomeServices && (
+                    <div className="space-y-2 lg:space-y-3">
+                      <Label className="text-sm lg:text-base font-medium text-gray-700">
+                        Service Area Radius *
+                      </Label>
+                      <p className="text-xs lg:text-sm text-gray-600 mb-3 lg:mb-4">
+                        How far are you willing to travel from your location for client appointments?
+                      </p>
+                      <Select value={formData.serviceRadius} onValueChange={(value) => setFormData({ ...formData, serviceRadius: value })}>
+                        <SelectTrigger className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg">
+                          <SelectValue placeholder="Select your service radius" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="5km">Up to 5 km radius</SelectItem>
+                          <SelectItem value="10km">Up to 10 km radius</SelectItem>
+                          <SelectItem value="15km">Up to 15 km radius</SelectItem>
+                          <SelectItem value="20km">Up to 20 km radius</SelectItem>
+                          <SelectItem value="25km">Up to 25 km radius</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                  
+                  {formData.providesInHomeServices && (
+                    <div className="space-y-2 lg:space-y-3">
+                      <Label className="text-sm lg:text-base font-medium text-gray-700">
+                        Transportation Method *
+                      </Label>
+                      <p className="text-xs lg:text-sm text-gray-600 mb-3 lg:mb-4">
+                        How do you travel to client appointments?
+                      </p>
+                      <Select value={formData.transportationMethod} onValueChange={(value) => setFormData({ ...formData, transportationMethod: value })}>
+                        <SelectTrigger className="py-3 lg:py-4 border-2 focus:border-purple-500 text-base lg:text-lg">
+                          <SelectValue placeholder="Select your transportation method" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="car">Personal Car</SelectItem>
+                          <SelectItem value="public">Public Transportation</SelectItem>
+                          <SelectItem value="bike">Bicycle</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                  
+                  <div className="space-y-2 lg:space-y-3">
+                    <Label className="text-sm lg:text-base font-medium text-gray-700">
+                      Payment Methods *
+                    </Label>
+                    <p className="text-xs lg:text-sm text-gray-600 mb-3 lg:mb-4">
+                      What types of payment do you accept from customers? (Select all that apply)
+                    </p>
+                    <div className="grid grid-cols-1 gap-3 lg:gap-4">
+                      {[
+                        { id: 'cash', label: 'Cash', icon: '💵' },
+                        { id: 'card', label: 'Credit/Debit Card', icon: '💳' },
+                        { id: 'etransfer', label: 'Interac e-Transfer', icon: '📧' }
+                      ].map((method) => (
+                        <div
+                          key={method.id}
+                          className={`border-2 rounded-xl p-4 lg:p-6 cursor-pointer transition-all hover:shadow-md ${
+                            formData.paymentMethods.includes(method.id)
+                              ? "border-purple-500 bg-purple-50"
+                              : "border-gray-200 hover:border-purple-300"
+                          }`}
+                          onClick={() => {
+                            const isSelected = formData.paymentMethods.includes(method.id);
+                            const updatedMethods = isSelected
+                              ? formData.paymentMethods.filter(m => m !== method.id)
+                              : [...formData.paymentMethods, method.id];
+                            setFormData({ ...formData, paymentMethods: updatedMethods });
+                          }}
+                        >
+                          <div className="flex items-center space-x-3">
+                            <span className="text-xl">{method.icon}</span>
+                            <span className="font-medium text-gray-900">{method.label}</span>
+                            {formData.paymentMethods.includes(method.id) && (
+                              <Check className="h-5 w-5 text-purple-500 ml-auto" />
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2 lg:space-y-3">
+                    <Label className="text-sm lg:text-base font-medium text-gray-700">
+                      Add Photos of Your Work
+                    </Label>
+                    <p className="text-xs lg:text-sm text-gray-600 mb-2 lg:mb-3">
+                      Profiles with at least 4 photos are 3x more likely to get a booking
+                    </p>
+                    <p className="text-xs lg:text-sm text-purple-600 font-medium mb-4 lg:mb-6">
+                      💡 Upload high-quality photos showcasing your best work
+                    </p>
+                    
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4">
+                      {Array.from({ length: 6 }, (_, index) => (
+                        <div key={index} className="aspect-square border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50 transition-all">
+                          {formData.portfolioPhotos[index]?.file && formData.portfolioPhotos[index].file instanceof File ? (
+                            <div className="w-full h-full relative">
+                              <img
+                                src={URL.createObjectURL(formData.portfolioPhotos[index].file)}
+                                alt={`Portfolio ${index + 1}`}
+                                className="w-full h-full object-cover rounded-lg"
+                              />
+                              <button
+                                type="button"
+                                className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const updatedPhotos = [...formData.portfolioPhotos];
+                                  updatedPhotos[index] = undefined as any;
+                                  setFormData({ ...formData, portfolioPhotos: updatedPhotos });
+                                }}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ) : (
+                            <label className="w-full h-full flex flex-col items-center justify-center cursor-pointer p-2">
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                    const updatedPhotos = [...formData.portfolioPhotos];
+                                    updatedPhotos[index] = {
+                                      file,
+                                      serviceType: '',
+                                      description: '',
+                                      category: ''
+                                    };
+                                    setFormData({ ...formData, portfolioPhotos: updatedPhotos });
+                                  }
+                                }}
+                                className="hidden"
+                              />
+                              <Upload className="h-6 w-6 sm:h-8 sm:w-8 text-gray-400 mx-auto mb-1 sm:mb-2" />
+                              <span className="text-xs text-gray-500 text-center">
+                                {index < 4 ? 'Required' : 'Optional'}
+                              </span>
+                            </label>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
+                      <div className="flex items-start space-x-2">
+                        <div className="text-blue-600 text-sm">📸</div>
+                        <div className="text-xs text-blue-700">
+                          <p className="font-medium mb-1">Photo Tips:</p>
+                          <ul className="space-y-1">
+                            <li>• Use good lighting and clear, high-resolution images</li>
+                            <li>• Show before/after transformations when possible</li>
+                            <li>• Include variety in your work (different styles, clients)</li>
+                            <li>• Ensure photos are your own work only</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Photo Details Section */}
+                    {formData.portfolioPhotos.filter(photo => photo?.file).length > 0 && (
+                      <div className="mt-6 space-y-4">
+                        <h4 className="text-sm font-medium text-gray-700 mb-4">Add Details for Your Photos</h4>
+                        {formData.portfolioPhotos.map((photo, index) => {
+                          if (!photo?.file) return null;
+                          
+                          return (
+                            <div key={index} className="border border-gray-200 rounded-lg p-4 space-y-4">
+                              <div className="flex items-center space-x-3 mb-3">
+                                <img 
+                                  src={URL.createObjectURL(photo.file)}
+                                  alt={`Photo ${index + 1}`}
+                                  className="w-16 h-16 object-cover rounded-lg"
+                                />
+                                <h5 className="font-medium text-gray-900">Photo {index + 1}</h5>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="space-y-2">
+                                  <Label className="text-sm text-gray-600">Category</Label>
+                                  <Select 
+                                    value={photo.category} 
+                                    onValueChange={(value) => {
+                                      const updatedPhotos = [...formData.portfolioPhotos];
+                                      updatedPhotos[index] = { ...photo, category: value };
+                                      setFormData({ ...formData, portfolioPhotos: updatedPhotos });
+                                    }}
+                                  >
+                                    <SelectTrigger className="border-2 focus:border-purple-500">
+                                      <SelectValue placeholder="Select category" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="hair">Hair</SelectItem>
+                                      <SelectItem value="nails">Nails</SelectItem>
+                                      <SelectItem value="makeup">Makeup</SelectItem>
+                                      <SelectItem value="eyelashes">Eyelashes</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                                
+                                <div className="space-y-2">
+                                  <Label className="text-sm text-gray-600">Service Type</Label>
+                                  <Input
+                                    placeholder="e.g., Balayage, Cut & Style, Smokey Eye"
+                                    value={photo.serviceType}
+                                    onChange={(e) => {
+                                      const updatedPhotos = [...formData.portfolioPhotos];
+                                      updatedPhotos[index] = { ...photo, serviceType: e.target.value };
+                                      setFormData({ ...formData, portfolioPhotos: updatedPhotos });
+                                    }}
+                                    className="border-2 focus:border-purple-500"
+                                  />
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <Label className="text-sm text-gray-600">Description</Label>
+                                <Textarea
+                                  placeholder="Describe this work, techniques used, or any special details..."
+                                  value={photo.description}
+                                  onChange={(e) => {
+                                    const updatedPhotos = [...formData.portfolioPhotos];
+                                    updatedPhotos[index] = { ...photo, description: e.target.value };
+                                    setFormData({ ...formData, portfolioPhotos: updatedPhotos });
+                                  }}
+                                  className="border-2 focus:border-purple-500 min-h-[80px]"
+                                  maxLength={200}
+                                />
+                                <p className="text-xs text-gray-500">{photo.description.length}/200 characters</p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                    
+
+                    
+                    {/* Profile Picture Upload */}
+                    <div className="space-y-2 mt-8 pt-8 border-t border-gray-200">
+                      <Label className="text-sm font-medium text-gray-700">
+                        Profile Picture *
+                      </Label>
+                      <p className="text-xs text-gray-600 mb-3">
+                        Upload a professional photo that represents you
+                      </p>
+                      <div className="flex items-center space-x-4">
+                        {formData.profilePicture && formData.profilePicture instanceof File ? (
+                          <div className="relative">
+                            <img
+                              src={URL.createObjectURL(formData.profilePicture)}
+                              alt="Profile preview"
+                              className="w-20 h-20 rounded-full object-cover border-2 border-gray-300"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setFormData({ ...formData, profilePicture: null })}
+                              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="w-20 h-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                            <Upload className="h-8 w-8 text-gray-400" />
+                          </div>
+                        )}
+                        <div className="flex-1">
+                          <input
+                            type="file"
+                            id="profilePicture"
+                            accept="image/*"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                setFormData({ ...formData, profilePicture: file });
+                              }
+                            }}
+                            className="hidden"
+                            required
+                          />
+                          <label
+                            htmlFor="profilePicture"
+                            className="inline-flex items-center px-4 py-2 border border-purple-300 rounded-lg text-sm font-medium text-purple-700 bg-purple-50 hover:bg-purple-100 cursor-pointer transition-colors"
+                          >
+                            <Upload className="h-4 w-4 mr-2" />
+                            Choose Photo
+                          </label>
+                          <p className="text-xs text-gray-500 mt-1">
+                            JPG, PNG or GIF (max 5MB)
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 7: Set Your Availability */}
+              {step === 7 && (
+                <div className="bg-gray-50 rounded-2xl p-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    {/* Left Column - Content */}
+                    <div className="space-y-6">
+                      <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                        Working Hours
+                      </h3>
+                      <p className="text-lg text-gray-600 leading-relaxed">
+                        Set your availability so clients know when to book with you
+                      </p>
+
+                      {/* Benefits Section */}
+                      <div className="space-y-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Set flexible availability</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Choose hours that work for you</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <span className="text-gray-700 font-medium">Match client schedules</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-purple-50 border border-purple-200 rounded-xl p-4">
+                        <p className="text-purple-700 font-medium text-sm">
+                          Pro Tip: Clients love booking on weekends!
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Right Column - Form */}
+                    <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                      <div className="space-y-6">
+                  
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <Label className="text-sm font-medium text-gray-700">
+                        Your Time Zone *
+                      </Label>
+                      <p className="text-xs text-gray-600 mb-3">
+                        Select your Canadian time zone to ensure accurate booking times
+                      </p>
+                      <Select value={formData.timezone} onValueChange={(value) => setFormData({ ...formData, timezone: value })}>
+                        <SelectTrigger className="py-3 border-2 focus:border-purple-500">
+                          <SelectValue placeholder="Select your time zone" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="AST">Atlantic Time (AST/ADT) - UTC -4/-3</SelectItem>
+                          <SelectItem value="CST">Central Time (CST/CDT) - UTC -6/-5</SelectItem>
+                          <SelectItem value="EST">Eastern Time (EST/EDT) - UTC -5/-4</SelectItem>
+                          <SelectItem value="MST">Mountain Time (MST/MDT) - UTC -7/-6</SelectItem>
+                          <SelectItem value="NST">Newfoundland Time (NST/NDT) - UTC -3:30/-2:30</SelectItem>
+                          <SelectItem value="PST">Pacific Time (PST/PDT) - UTC -8/-7</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <p className="text-xs text-gray-500 mt-1">
+                        This helps clients book appointments at the correct local time
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    {Object.entries({
+                      monday: "Monday",
+                      tuesday: "Tuesday", 
+                      wednesday: "Wednesday",
+                      thursday: "Thursday",
+                      friday: "Friday",
+                      saturday: "Saturday",
+                      sunday: "Sunday"
+                    }).map(([day, label]) => (
+                      <div key={day} className="border-2 border-gray-200 rounded-xl p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center space-x-3">
+                            <Checkbox
+                              id={day}
+                              checked={formData.availability[day as keyof typeof formData.availability].available}
+                              onCheckedChange={(checked) => {
+                                setFormData({
+                                  ...formData,
+                                  availability: {
+                                    ...formData.availability,
+                                    [day]: {
+                                      ...formData.availability[day as keyof typeof formData.availability],
+                                      available: checked as boolean
+                                    }
+                                  }
+                                });
+                              }}
+                            />
+                            <Label htmlFor={day} className="text-base font-medium text-gray-900 cursor-pointer">
+                              {label}
+                            </Label>
+                          </div>
+                          {day === "saturday" || day === "sunday" ? (
+                            <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">
+                              Popular
+                            </span>
+                          ) : null}
+                        </div>
+                        
+                        {formData.availability[day as keyof typeof formData.availability].available && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-3">
+                            <div className="space-y-2">
+                              <Label className="text-sm font-medium text-gray-700">Heure de début</Label>
+                              <Select 
+                                value={formData.availability[day as keyof typeof formData.availability].startTime}
+                                onValueChange={(value) => {
+                                  setFormData({
+                                    ...formData,
+                                    availability: {
+                                      ...formData.availability,
+                                      [day]: {
+                                        ...formData.availability[day as keyof typeof formData.availability],
+                                        startTime: value
+                                      }
+                                    }
+                                  });
+                                }}
+                              >
+                                <SelectTrigger className="border-2 focus:border-purple-500">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Array.from({length: 76}, (_, i) => {
+                                    const hour = Math.floor(i / 4) + 5;
+                                    const minute = (i % 4) * 15;
+                                    const time = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                                    const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
+                                    const ampm = hour >= 12 ? 'PM' : 'AM';
+                                    const displayTime = `${displayHour}:${minute.toString().padStart(2, '0')} ${ampm}`;
+                                    return (
+                                      <SelectItem key={time} value={time}>
+                                        {displayTime}
+                                      </SelectItem>
+                                    );
+                                  })}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            
+                            <div className="space-y-2">
+                              <Label className="text-sm font-medium text-gray-700">Heure de fin</Label>
+                              <Select 
+                                value={formData.availability[day as keyof typeof formData.availability].endTime}
+                                onValueChange={(value) => {
+                                  setFormData({
+                                    ...formData,
+                                    availability: {
+                                      ...formData.availability,
+                                      [day]: {
+                                        ...formData.availability[day as keyof typeof formData.availability],
+                                        endTime: value
+                                      }
+                                    }
+                                  });
+                                }}
+                              >
+                                <SelectTrigger className="border-2 focus:border-purple-500">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Array.from({length: 76}, (_, i) => {
+                                    const hour = Math.floor(i / 4) + 5;
+                                    const minute = (i % 4) * 15;
+                                    const time = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                                    const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
+                                    const ampm = hour >= 12 ? 'PM' : 'AM';
+                                    const displayTime = `${displayHour}:${minute.toString().padStart(2, '0')} ${ampm}`;
+                                    return (
+                                      <SelectItem key={time} value={time}>
+                                        {displayTime}
+                                      </SelectItem>
+                                    );
+                                  })}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                </div>
+              )}
+
+              {/* Step 8: Choose Your Plan */}
+              {step === 8 && (
+                <div className="lg:grid lg:grid-cols-2 lg:gap-12 space-y-4 lg:space-y-0 lg:items-start">
+                  <div className="text-center lg:text-left">
+                    <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2 lg:mb-4">Choose Your Plan</h3>
+                    <p className="text-gray-600 lg:text-xl mb-4 lg:mb-6">Start with any plan and upgrade anytime</p>
+                    <div className="hidden lg:block">
+                      <div className="space-y-3 text-left">
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Flexible pricing options</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Upgrade anytime</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Free trial included</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 max-w-md mx-auto lg:max-w-none">
+                    <div className="grid gap-4 sm:gap-6">
+                    {plans.map((plan) => (
+                      <div
+                        key={plan.id}
+                        className={`relative border-2 rounded-xl p-4 sm:p-6 cursor-pointer transition-all hover:shadow-lg ${
+                          formData.selectedPlan === plan.id
+                            ? "border-purple-500 bg-purple-50"
+                            : "border-gray-200 hover:border-purple-300"
+                        }`}
+                        onClick={() => setFormData({ ...formData, selectedPlan: plan.id })}
+                      >
+                        {plan.popular && (
+                          <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-medium">
+                              Recommended
+                            </div>
+                          </div>
+                        )}
+                        
+                        {plan.savings && (
+                          <div className="absolute -top-3 right-4 sm:right-6">
+                            <div className="bg-green-500 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium">
+                              {plan.savings}
+                            </div>
+                          </div>
+                        )}
+                        
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 space-y-2 sm:space-y-0">
+                          <div>
+                            <h4 className={`font-bold text-gray-900 ${(plan.name === 'FREE' || plan.name === 'PRO') ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'}`}>{plan.name}</h4>
+                            {plan.price && (
+                              <div className="flex items-baseline gap-2 mt-1">
+                                {plan.originalPrice && (
+                                  <span className="text-base sm:text-lg font-bold text-gray-400 line-through">{plan.originalPrice}</span>
+                                )}
+                                <span className="text-lg sm:text-xl font-bold text-gray-900">{plan.price}</span>
+                                <span className="text-sm sm:text-base text-gray-500">{plan.period}</span>
+                              </div>
+                            )}
+                          </div>
+                          
+                          <div className="text-left sm:text-right">
+                            {plan.commission && (
+                              <div className="bg-gray-100 rounded-lg px-2 sm:px-3 py-2">
+                                <div className="text-xs sm:text-sm font-semibold text-gray-900">{plan.commission}</div>
+                              </div>
+                            )}
+                            {plan.trialOffer && (
+                              <div className="bg-green-500 text-white rounded-lg px-2 sm:px-3 py-1 mt-2">
+                                <div className="text-xs font-medium">{plan.trialOffer}</div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          {plan.features.map((feature, index) => (
+                            <div key={index} className="flex items-center text-sm text-gray-600">
+                              <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
+                              {feature}
+                            </div>
+                          ))}
+                        </div>
+
+
+                        
+                        {formData.selectedPlan === plan.id && (
+                          <div className="absolute inset-0 border-2 border-purple-500 rounded-xl pointer-events-none">
+                            <div className="absolute top-4 right-4">
+                              <CheckCircle className="h-6 w-6 text-purple-500" />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Terms and Conditions */}
+                  {formData.selectedPlan && (
+                    <div className="mt-8 pt-6 border-t border-gray-200">
+                      <div className="bg-gray-50 rounded-lg p-6">
+                        <h4 className="text-lg font-semibold text-gray-900 mb-4">Terms & Conditions</h4>
+                        <div className="space-y-4 text-sm text-gray-700 max-h-40 overflow-y-auto">
+                          <p><strong>Service Agreement:</strong> By creating a professional account, you agree to provide beauty services through the TressMee platform.</p>
+                          <p><strong>Commission Structure:</strong> Service fees will be deducted from each completed booking as outlined in your selected plan.</p>
+                          <p><strong>Professional Standards:</strong> You must maintain professional conduct, provide quality services, and respond to client inquiries promptly.</p>
+                          <p><strong>Payment Processing:</strong> Payments will be processed through our secure payment system. Funds are typically available within 2-3 business days.</p>
+                          <p><strong>Profile Requirements:</strong> Your profile must include accurate information, professional photos, and up-to-date availability.</p>
+                          <p><strong>Cancellation Policy:</strong> You may cancel your subscription at any time. Unused portions of paid subscriptions are non-refundable.</p>
+                          <p><strong>Content Guidelines:</strong> All photos and content must be your original work and comply with our community standards.</p>
+                        </div>
+                        
+                        <div className="flex items-start space-x-3 mt-6">
+                          <Checkbox
+                            id="termsAccepted"
+                            checked={formData.termsAccepted}
+                            onCheckedChange={(checked) => setFormData({ ...formData, termsAccepted: checked as boolean })}
+                            className="mt-0.5"
+                          />
+                          <Label 
+                            htmlFor="termsAccepted" 
+                            className="text-sm text-gray-700 leading-relaxed cursor-pointer"
+                          >
+                            I agree to the <Link href="/terms" className="text-purple-600 underline hover:text-purple-800">Terms of Service</Link>, <Link href="/privacy" className="text-purple-600 underline hover:text-purple-800">Privacy Policy</Link>, and <span className="text-purple-600 underline">Professional Guidelines</span>. I understand the commission structure and cancellation policy.
+                          </Label>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 9: Confirmation */}
+              {step === 9 && (
+                <div className="lg:grid lg:grid-cols-2 lg:gap-12 space-y-4 lg:space-y-0 lg:items-start">
+                  <div className="text-center lg:text-left">
+                    <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2 lg:mb-4">Profile Setup Complete!</h3>
+                    <p className="text-gray-600 lg:text-xl mb-4 lg:mb-6">Your professional account has been created successfully</p>
+                    <div className="hidden lg:block">
+                      <div className="space-y-3 text-left">
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Account ready to use</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Dashboard access available</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-purple-600" />
+                          <span className="text-gray-700">Start accepting bookings</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 max-w-md mx-auto lg:max-w-none">
+                  {formData.selectedPlan === 'freemium' ? (
+                    // Free Plan - Complete Setup Page
+                    <div className="max-w-lg mx-auto bg-white rounded-lg shadow-sm p-8">
+                      {/* Header */}
+                      <div className="text-center mb-8">
+                        <div className="w-20 h-20 bg-gradient-to-r from-pink-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                          <Check className="h-10 w-10 text-purple-600" />
+                        </div>
+                        <h2 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-4">
+                          Welcome to TressMee, {formData.firstName}!
+                        </h2>
+                        <p className="text-gray-600">
+                          Your registration is complete. We're reviewing your profile for verification.
+                        </p>
+                      </div>
+
+                      {/* Main Content Cards */}
+                      <div className="space-y-6">
+                        {/* Registration Info */}
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                          <h3 className="text-lg font-bold text-gray-900 mb-4">
+                            Account Created
+                          </h3>
+                          <div className="space-y-2 text-gray-700">
+                            <p>Your free account is ready to use</p>
+                          </div>
+                        </div>
+
+                        {/* Next Steps */}
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                          <h3 className="text-lg font-bold text-gray-900 mb-4">
+                            Next Steps
+                          </h3>
+                          <div className="space-y-2 text-gray-700">
+                            <p>Profile review within 24 hours</p>
+                            <p>Complete your profile in the dashboard</p>
+                            <p>Start accepting bookings once approved</p>
+                          </div>
+                        </div>
+
+                        {/* Status */}
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                          <h3 className="text-lg font-bold text-gray-900 mb-4">
+                            Status
+                          </h3>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-700">Dashboard:</span>
+                              <span className="text-green-600 font-medium bg-green-50 px-3 py-1 rounded-full text-sm">Ready</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-700">Verification:</span>
+                              <span className="text-amber-600 font-medium bg-amber-50 px-3 py-1 rounded-full text-sm">In progress</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-700">Profile:</span>
+                              <span className="text-blue-600 font-medium bg-blue-50 px-3 py-1 rounded-full text-sm">Pending</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      <div className="text-center mt-8">
+                        <Button 
+                          onClick={() => window.location.href = '/dashboard'}
+                          className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 w-full text-lg font-medium rounded-xl shadow-lg transform transition-all duration-200 hover:scale-105"
+                        >
+                          Access Your Dashboard
+                        </Button>
+                        <p className="text-gray-500 mt-4">
+                          Need help? Contact our support team anytime
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    // Pro Plans - Complete Setup Page
+                    <div className="max-w-lg mx-auto bg-white rounded-lg shadow-sm p-8">
+                      {/* Header */}
+                      <div className="mb-8">
+                        <div className="flex items-center mb-4">
+                          <span className="text-2xl mr-2">✨</span>
+                          <h2 className="text-2xl font-bold text-gray-900">Welcome to TressMee, {formData.firstName}!</h2>
+                        </div>
+                        <p className="text-gray-600">
+                          Complete your payment info to start your free trial.
+                        </p>
+                      </div>
+
+                      {/* Trial Info */}
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-center">
+                        <h4 className="font-bold text-gray-900 mb-1">Start Your Free Trial – No Charge Today</h4>
+                        <p className="text-sm text-gray-600">
+                          You'll be charged 0 CAD today. Your subscription starts after 15 days, unless canceled.
+                        </p>
+                      </div>
+
+                      {/* Payment Form */}
+                      <div className="mb-6">
+                        <h4 className="text-lg font-semibold text-gray-900 mb-4">Enter Your Payment Information</h4>
+                        
+                        <div className="grid grid-cols-1 gap-4 mb-4">
+                          <input
+                            type="text"
+                            className="px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                            placeholder="Name on Card"
+                          />
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4 mb-4">
+                          <input
+                            type="text"
+                            className="px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                            placeholder="City"
+                          />
+                          <input
+                            type="text"
+                            className="px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                            placeholder="Postal Code"
+                          />
+                        </div>
+
+                        {/* Payment Method */}
+                        <div className="mb-4">
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Payment Method*</label>
+                          <div className="flex items-center space-x-2 mb-3">
+                            <div className="w-8 h-5 bg-black rounded-sm flex items-center justify-center">
+                              <span className="text-white text-xs font-bold">VISA</span>
+                            </div>
+                            <div className="w-6 h-4 bg-gray-800 rounded-sm flex items-center justify-center">
+                              <span className="text-white text-xs font-bold">M</span>
+                            </div>
+                            <span className="text-sm text-gray-600">Card</span>
+                          </div>
+                          
+                          {/* Card Number Field */}
+                          <div className="mb-3">
+                            <input
+                              type="text"
+                              className="w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                              placeholder="Card Number"
+                              maxLength={19}
+                            />
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-4">
+                            <input
+                              type="text"
+                              className="px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                              placeholder="Card MM(YY)"
+                              maxLength={5}
+                            />
+                            <input
+                              type="text"
+                              className="px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm"
+                              placeholder="CVV"
+                              maxLength={4}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Security Notice */}
+                        <div className="flex items-center space-x-2 text-sm text-gray-600 mb-6">
+                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                          </svg>
+                          <span>Secure checkout. Cancel anytime before your trial ends.</span>
+                        </div>
+                      </div>
+
+                      {/* Submit Button */}
+                      <div className="text-center mb-6">
+                        <Button 
+                          onClick={() => {
+                            localStorage.setItem('tressmee_pending_registration', JSON.stringify({
+                              ...formData,
+                              authMethod,
+                              registrationComplete: true,
+                              plan: 'pro'
+                            }));
+                            window.location.href = '/pro-confirmation';
+                          }}
+                          className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-3 w-full text-lg font-medium rounded-lg"
+                        >
+                          Start my free trial
+                        </Button>
+                        <p className="text-xs text-gray-500 mt-3">
+                          By continuing, you agree to our Terms of Service and Privacy Policy
+                        </p>
+                      </div>
+
+
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Navigation Buttons */}
+              <div className="flex flex-col sm:flex-row justify-between pt-6 lg:pt-10 border-t space-y-3 sm:space-y-0">
+                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 lg:space-x-4">
+                  {step > 1 && (
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-6 lg:px-10 py-3 lg:py-4 text-sm lg:text-lg"
+                    >
+                      Back
+                    </Button>
+                  )}
+                  
+                  {step > 1 && step <= 9 && (
+                    <Button 
+                      type="button" 
+                      variant="ghost" 
+                      onClick={async () => {
+                        await saveProgress();
+                        // Redirect to dedicated profile saved page for better UX
+                        setLocation('/profile-saved');
+                      }}
+                      disabled={isSaving}
+                      className="w-full sm:w-auto px-6 lg:px-10 py-3 lg:py-4 text-sm lg:text-lg text-purple-600 hover:bg-purple-50 border border-purple-200"
+                    >
+                      {isSaving ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-purple-600 border-t-transparent rounded-full animate-spin mr-2"></div>
+                          Saving...
+                        </>
+                      ) : (
+                        <>
+                          <Clock className="mr-2 h-4 w-4 lg:h-5 lg:w-5" />
+                          Continue Later
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+                
+                {step <= 8 ? (
+                  <Button 
+                    type="button" 
+                    onClick={step === 8 ? handleSubmit : nextStep}
+                    className="w-full sm:w-auto bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 lg:px-10 py-3 lg:py-4 text-sm lg:text-lg sm:ml-auto"
+                    disabled={
+                      (step === 2 && authMethod === 'manual' && (!formData.email || !formData.password || !formData.confirmPassword || formData.password !== formData.confirmPassword || formData.password.length < 8)) ||
+                      (step === 3 && (!formData.firstName || !formData.lastName || !formData.email || !formData.phone)) ||
+                      (step === 4 && (!formData.businessName || formData.categories.length === 0)) ||
+                      (step === 5 && (() => {
+                        // Must have at least one service selected
+                        if (formData.services.length === 0) return true;
+                        
+                        // Must answer the "sell products" question
+                        if (formData.sellsProducts === null) return true;
+                        
+                        // Check that all selected services have proper sub-service selections and pricing
+                        const hasInvalidServices = formData.services.some(serviceId => {
+                          let service = null;
+                          formData.categories.forEach(categoryValue => {
+                            const services = getServicesForCategory(categoryValue);
+                            const foundService = services.find(s => s.id === serviceId);
+                            if (foundService) service = foundService;
+                          });
+                          
+                          const hasSubServices = service && (service as any).subServices && (service as any).subServices.length > 0;
+                          const selectedSubServices = formData.serviceDetails[serviceId] || [];
+                          
+                          if (hasSubServices) {
+                            // If service has sub-services, must select at least one
+                            if (selectedSubServices.length === 0) return true;
+                            
+                            // All selected sub-services must have valid prices
+                            return selectedSubServices.some(subService => {
+                              const price = formData.servicePricing[`${serviceId}-${subService}`];
+                              return !price || parseFloat(price) < 5;
+                            });
+                          } else {
+                            // Service without sub-services must have a valid price
+                            const price = formData.servicePricing[serviceId];
+                            return !price || parseFloat(price) < 5;
+                          }
+                        });
+                        
+                        if (hasInvalidServices) return true;
+                        
+                        // If selling products, must have at least one valid product
+                        if (formData.sellsProducts === true) {
+                          if (formData.productList.length === 0) return true;
+                          
+                          const hasInvalidProducts = formData.productList.some(product => 
+                            !product.name.trim() || !product.price || parseFloat(product.price) < 5 || !product.image
+                          );
+                          
+                          if (hasInvalidProducts) return true;
+                        }
+                        
+                        return false;
+                      })()) ||
+                      (step === 6 && (!formData.streetAddress || !formData.city || !formData.state || !formData.postalCode || !formData.experience || !formData.bio || formData.providesInHomeServices === null || (formData.providesInHomeServices && (!formData.serviceRadius || !formData.transportationMethod)) || formData.paymentMethods.length === 0 || formData.portfolioPhotos.filter(photo => photo).length < 4 || !formData.profilePicture)) ||
+                      (step === 7 && (!formData.timezone || !Object.values(formData.availability).some(day => day.available))) ||
+                      (step === 8 && (!formData.selectedPlan || !formData.termsAccepted))
+                    }
+                  >
+                    {step === 8 ? (formData.selectedPlan === 'freemium' ? 'Complete Setup' : 'Start your free trial') : 'Continue'}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                ) : null}
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Pricing Tip Popup */}
+      {showPricingTip && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl">
+            <div className="text-center">
+              <div className="text-4xl mb-4">💡</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Pricing Tip</h3>
+              <p className="text-gray-600 mb-6">
+                Set prices 5-15% higher than usual to account for platform commission and processing fees.
+              </p>
+              <Button 
+                onClick={handlePricingTipClose}
+                className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2"
+              >
+                Got it!
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SMS Verification Modal */}
+      {showSmsVerification && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
+            <div className="text-center mb-6">
+              <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Verify Phone Number</h3>
+              <p className="text-gray-600 text-sm">
+                We'll send a verification code to {formData.phone}
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="smsCode" className="text-sm font-medium text-gray-700">
+                  Enter verification code
+                </Label>
+                <Input
+                  id="smsCode"
+                  type="text"
+                  placeholder="123456"
+                  value={smsCode}
+                  onChange={(e) => setSmsCode(e.target.value)}
+                  className="text-center text-lg tracking-widest mt-2"
+                  maxLength={6}
+                />
+                <p className="text-xs text-gray-500 mt-1 text-center">
+                  Code sent to {formData.phone}
+                </p>
+              </div>
+
+              <Button
+                onClick={handleVerifySmsCode}
+                disabled={smsCode.length !== 6}
+                className="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white py-3 disabled:opacity-50"
+              >
+                Verify Code
+              </Button>
+
+              <Button
+                onClick={() => {
+                  console.log("Resending SMS code to:", formData.phone);
+                }}
+                variant="outline"
+                className="w-full border-purple-600 text-purple-600 hover:bg-purple-50"
+              >
+                Resend code
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
